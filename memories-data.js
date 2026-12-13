@@ -1,9 +1,44 @@
-// Auto-generated manifest of photos from Google Drive folder "Eiu"
-// Total memories: 125
+// Auto-generated manifest of photos from Drive "Eiu" + Google Photos album
+// Total memories: 275
 window.EIU_DRIVE_FOLDER_ID = "1j7BR3v0KLU_0Ge-hmwO5-ZseWfVXa_ke";
 window.EIU_MEMORIES = [
     {
-        "index":  0,
+        "file":  "gp_20230314_181620_AF1QipNYM7Wy0hPBVB.jpg",
+        "thumb":  "images/thumb/gp_20230314_181620_AF1QipNYM7Wy0hPBVB.jpg",
+        "full":  "images/full/gp_20230314_181620_AF1QipNYM7Wy0hPBVB.jpg",
+        "w":  720,
+        "h":  1280,
+        "date":  "2023-03-14 18:16:20",
+        "ms":  1678792580000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  0
+    },
+    {
+        "file":  "gp_20230314_182039_AF1QipO5XQWrXQK3c2.jpg",
+        "thumb":  "images/thumb/gp_20230314_182039_AF1QipO5XQWrXQK3c2.jpg",
+        "full":  "images/full/gp_20230314_182039_AF1QipO5XQWrXQK3c2.jpg",
+        "w":  720,
+        "h":  1280,
+        "date":  "2023-03-14 18:20:39",
+        "ms":  1678792839000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  1
+    },
+    {
+        "file":  "gp_20240630_030149_AF1QipMTWM8a0jAeuG.jpg",
+        "thumb":  "images/thumb/gp_20240630_030149_AF1QipMTWM8a0jAeuG.jpg",
+        "full":  "images/full/gp_20240630_030149_AF1QipMTWM8a0jAeuG.jpg",
+        "w":  720,
+        "h":  1520,
+        "date":  "2024-06-30 03:01:49",
+        "ms":  1719691309853,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  2
+    },
+    {
         "file":  "1796909828087.jpg",
         "thumb":  "images/thumb/1796909828087.jpg",
         "full":  "images/full/1796909828087.jpg",
@@ -12,10 +47,22 @@ window.EIU_MEMORIES = [
         "date":  "2024-09-09 09:18:46",
         "ms":  1725848326000,
         "estimated":  false,
-        "driveId":  "1s3dI9gmKrsFMmuC7j0sNVPg6QubT-xWN"
+        "source":  "drive",
+        "index":  3
     },
     {
-        "index":  1,
+        "file":  "gp_20240916_103121_AF1QipNApALG0mbHin.jpg",
+        "thumb":  "images/thumb/gp_20240916_103121_AF1QipNApALG0mbHin.jpg",
+        "full":  "images/full/gp_20240916_103121_AF1QipNApALG0mbHin.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2024-09-16 10:31:21",
+        "ms":  1726457481197,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  4
+    },
+    {
         "file":  "1796909828118.jpg",
         "thumb":  "images/thumb/1796909828118.jpg",
         "full":  "images/full/1796909828118.jpg",
@@ -24,10 +71,22 @@ window.EIU_MEMORIES = [
         "date":  "2024-09-16 10:31:26",
         "ms":  1726457486000,
         "estimated":  false,
-        "driveId":  "1oPeyzNPJsBTOtNKB2U0_X6uKKxKAVbUC"
+        "source":  "drive",
+        "index":  5
     },
     {
-        "index":  2,
+        "file":  "gp_20241004_104108_AF1QipOK95peqDqB4k.jpg",
+        "thumb":  "images/thumb/gp_20241004_104108_AF1QipOK95peqDqB4k.jpg",
+        "full":  "images/full/gp_20241004_104108_AF1QipOK95peqDqB4k.jpg",
+        "w":  1600,
+        "h":  3379,
+        "date":  "2024-10-04 10:41:08",
+        "ms":  1728013268185,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  6
+    },
+    {
         "file":  "1796909828150.jpg",
         "thumb":  "images/thumb/1796909828150.jpg",
         "full":  "images/full/1796909828150.jpg",
@@ -36,10 +95,58 @@ window.EIU_MEMORIES = [
         "date":  "2024-10-04 10:41:12",
         "ms":  1728013272000,
         "estimated":  false,
-        "driveId":  "1ykpWw7MtJ6KU_XHl9Hh4it1n4XsRRXwg"
+        "source":  "drive",
+        "index":  7
     },
     {
-        "index":  3,
+        "file":  "gp_20241018_093543_AF1QipOG4q2jQGFFzU.jpg",
+        "thumb":  "images/thumb/gp_20241018_093543_AF1QipOG4q2jQGFFzU.jpg",
+        "full":  "images/full/gp_20241018_093543_AF1QipOG4q2jQGFFzU.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2024-10-18 09:35:43",
+        "ms":  1729218943710,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  8
+    },
+    {
+        "file":  "gp_20241214_225052_AF1QipOYIIF266yVAJ.jpg",
+        "thumb":  "images/thumb/gp_20241214_225052_AF1QipOYIIF266yVAJ.jpg",
+        "full":  "images/full/gp_20241214_225052_AF1QipOYIIF266yVAJ.jpg",
+        "w":  720,
+        "h":  992,
+        "date":  "2024-12-14 22:50:52",
+        "ms":  1734191452000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  9
+    },
+    {
+        "file":  "gp_20241214_225055_AF1QipNo9hoWknqF5U.jpg",
+        "thumb":  "images/thumb/gp_20241214_225055_AF1QipNo9hoWknqF5U.jpg",
+        "full":  "images/full/gp_20241214_225055_AF1QipNo9hoWknqF5U.jpg",
+        "w":  720,
+        "h":  960,
+        "date":  "2024-12-14 22:50:55",
+        "ms":  1734191455000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  10
+    },
+    {
+        "file":  "gp_20241218_171046_AF1QipOY4Sf2EhSp3T.jpg",
+        "thumb":  "images/thumb/gp_20241218_171046_AF1QipOY4Sf2EhSp3T.jpg",
+        "full":  "images/full/gp_20241218_171046_AF1QipOY4Sf2EhSp3T.jpg",
+        "w":  720,
+        "h":  1270,
+        "date":  "2024-12-18 17:10:46",
+        "ms":  1734516646000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  11
+    },
+    {
         "file":  "IMG_20241228_201740.jpg",
         "thumb":  "images/thumb/IMG_20241228_201740.jpg",
         "full":  "images/full/IMG_20241228_201740.jpg",
@@ -48,10 +155,34 @@ window.EIU_MEMORIES = [
         "date":  "2024-12-28 20:17:40",
         "ms":  1735391860000,
         "estimated":  false,
-        "driveId":  "1yP4FOTf5DjPny0RqhEIl1LJfkvAYAOyS"
+        "source":  "drive",
+        "index":  12
     },
     {
-        "index":  4,
+        "file":  "gp_20241228_201756_AF1QipNPyuXr9XDkz9.jpg",
+        "thumb":  "images/thumb/gp_20241228_201756_AF1QipNPyuXr9XDkz9.jpg",
+        "full":  "images/full/gp_20241228_201756_AF1QipNPyuXr9XDkz9.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2024-12-28 20:17:56",
+        "ms":  1735391876000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  13
+    },
+    {
+        "file":  "gp_20241228_201805_AF1QipOC7-hl5Y67HV.jpg",
+        "thumb":  "images/thumb/gp_20241228_201805_AF1QipOC7-hl5Y67HV.jpg",
+        "full":  "images/full/gp_20241228_201805_AF1QipOC7-hl5Y67HV.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2024-12-28 20:18:05",
+        "ms":  1735391885000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  14
+    },
+    {
         "file":  "IMG_20241228_202014.jpg",
         "thumb":  "images/thumb/IMG_20241228_202014.jpg",
         "full":  "images/full/IMG_20241228_202014.jpg",
@@ -60,10 +191,10 @@ window.EIU_MEMORIES = [
         "date":  "2024-12-28 20:20:14",
         "ms":  1735392014000,
         "estimated":  false,
-        "driveId":  "1rtX4yJ_0VqkeE1c8vuuIY--QdnUBHxt-"
+        "source":  "drive",
+        "index":  15
     },
     {
-        "index":  5,
         "file":  "IMG_20241228_202017.jpg",
         "thumb":  "images/thumb/IMG_20241228_202017.jpg",
         "full":  "images/full/IMG_20241228_202017.jpg",
@@ -72,10 +203,22 @@ window.EIU_MEMORIES = [
         "date":  "2024-12-28 20:20:17",
         "ms":  1735392017000,
         "estimated":  false,
-        "driveId":  "1zTSEwxJLo1jwL1_MEwEeQNA9OSsv-2bZ"
+        "source":  "drive",
+        "index":  16
     },
     {
-        "index":  6,
+        "file":  "gp_20241228_202028_AF1QipOnQddWbYi79J.jpg",
+        "thumb":  "images/thumb/gp_20241228_202028_AF1QipOnQddWbYi79J.jpg",
+        "full":  "images/full/gp_20241228_202028_AF1QipOnQddWbYi79J.jpg",
+        "w":  854,
+        "h":  1280,
+        "date":  "2024-12-28 20:20:28",
+        "ms":  1735392028000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  17
+    },
+    {
         "file":  "Messenger_creation_F8EBCEA7-10DF-4575-811E-FE03866B6F7A.jpeg",
         "thumb":  "images/thumb/Messenger_creation_F8EBCEA7-10DF-4575-811E-FE03866B6F7A.jpg",
         "full":  "images/full/Messenger_creation_F8EBCEA7-10DF-4575-811E-FE03866B6F7A.jpeg",
@@ -84,10 +227,10 @@ window.EIU_MEMORIES = [
         "date":  "2024-12-28 20:21:09",
         "ms":  1735392069500,
         "estimated":  true,
-        "driveId":  "1P65f1U7Rst9ItExUBLtBTCUu3r9huFdZ"
+        "source":  "drive",
+        "index":  18
     },
     {
-        "index":  7,
         "file":  "IMG_20241228_202202.jpg",
         "thumb":  "images/thumb/IMG_20241228_202202.jpg",
         "full":  "images/full/IMG_20241228_202202.jpg",
@@ -96,10 +239,106 @@ window.EIU_MEMORIES = [
         "date":  "2024-12-28 20:22:02",
         "ms":  1735392122000,
         "estimated":  false,
-        "driveId":  "1IeQGzW7upnS5a8x9TXTMjowipMzI_Hft"
+        "source":  "drive",
+        "index":  19
     },
     {
-        "index":  8,
+        "file":  "gp_20250106_230214_AF1QipOCh9i8X7c6wA.jpg",
+        "thumb":  "images/thumb/gp_20250106_230214_AF1QipOCh9i8X7c6wA.jpg",
+        "full":  "images/full/gp_20250106_230214_AF1QipOCh9i8X7c6wA.jpg",
+        "w":  960,
+        "h":  1280,
+        "date":  "2025-01-06 23:02:14",
+        "ms":  1736179334000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  20
+    },
+    {
+        "file":  "gp_20250106_230334_AF1QipOPsFGoczMRtm.jpg",
+        "thumb":  "images/thumb/gp_20250106_230334_AF1QipOPsFGoczMRtm.jpg",
+        "full":  "images/full/gp_20250106_230334_AF1QipOPsFGoczMRtm.jpg",
+        "w":  1600,
+        "h":  2168,
+        "date":  "2025-01-06 23:03:34",
+        "ms":  1736179414000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  21
+    },
+    {
+        "file":  "gp_20250107_212614_AF1QipNxKEB-bDc5sE.jpg",
+        "thumb":  "images/thumb/gp_20250107_212614_AF1QipNxKEB-bDc5sE.jpg",
+        "full":  "images/full/gp_20250107_212614_AF1QipNxKEB-bDc5sE.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-01-07 21:26:14",
+        "ms":  1736259974000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  22
+    },
+    {
+        "file":  "gp_20250107_212939_AF1QipPbwZGupMckuh.jpg",
+        "thumb":  "images/thumb/gp_20250107_212939_AF1QipPbwZGupMckuh.jpg",
+        "full":  "images/full/gp_20250107_212939_AF1QipPbwZGupMckuh.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-01-07 21:29:39",
+        "ms":  1736260179000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  23
+    },
+    {
+        "file":  "gp_20250107_214049_AF1QipOJFe5tGejQiQ.jpg",
+        "thumb":  "images/thumb/gp_20250107_214049_AF1QipOJFe5tGejQiQ.jpg",
+        "full":  "images/full/gp_20250107_214049_AF1QipOJFe5tGejQiQ.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-01-07 21:40:49",
+        "ms":  1736260849000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  24
+    },
+    {
+        "file":  "gp_20250112_212004_AF1QipOhsELiPhhYmt.jpg",
+        "thumb":  "images/thumb/gp_20250112_212004_AF1QipOhsELiPhhYmt.jpg",
+        "full":  "images/full/gp_20250112_212004_AF1QipOhsELiPhhYmt.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-01-12 21:20:04",
+        "ms":  1736691604000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  25
+    },
+    {
+        "file":  "gp_20250112_212324_AF1QipO4P7PCbJJcxU.jpg",
+        "thumb":  "images/thumb/gp_20250112_212324_AF1QipO4P7PCbJJcxU.jpg",
+        "full":  "images/full/gp_20250112_212324_AF1QipO4P7PCbJJcxU.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-01-12 21:23:24",
+        "ms":  1736691804000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  26
+    },
+    {
+        "file":  "gp_20250112_212834_AF1QipMjqKL9puGsc4.jpg",
+        "thumb":  "images/thumb/gp_20250112_212834_AF1QipMjqKL9puGsc4.jpg",
+        "full":  "images/full/gp_20250112_212834_AF1QipMjqKL9puGsc4.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-01-12 21:28:34",
+        "ms":  1736692114000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  27
+    },
+    {
         "file":  "Messenger_creation_73BE8658-FB14-410E-9454-A4AEC01FE710.png",
         "thumb":  "images/thumb/Messenger_creation_73BE8658-FB14-410E-9454-A4AEC01FE710.jpg",
         "full":  "images/full/Messenger_creation_73BE8658-FB14-410E-9454-A4AEC01FE710.png",
@@ -108,10 +347,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-01-15 03:11:48",
         "ms":  1736885508333,
         "estimated":  true,
-        "driveId":  "1PVSPzzThefqyCo5GnoXAmvYu8dI-Z8sT"
+        "source":  "drive",
+        "index":  28
     },
     {
-        "index":  9,
+        "file":  "gp_20250129_182753_AF1QipMaud0U-OktEK.jpg",
+        "thumb":  "images/thumb/gp_20250129_182753_AF1QipMaud0U-OktEK.jpg",
+        "full":  "images/full/gp_20250129_182753_AF1QipMaud0U-OktEK.jpg",
+        "w":  946,
+        "h":  1920,
+        "date":  "2025-01-29 18:27:53",
+        "ms":  1738150073000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  29
+    },
+    {
         "file":  "Messenger_creation_76AD2F0F-5EBA-4E60-B279-41020119AEE7.jpeg",
         "thumb":  "images/thumb/Messenger_creation_76AD2F0F-5EBA-4E60-B279-41020119AEE7.jpg",
         "full":  "images/full/Messenger_creation_76AD2F0F-5EBA-4E60-B279-41020119AEE7.jpeg",
@@ -120,10 +371,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-02-01 10:01:34",
         "ms":  1738378894667,
         "estimated":  true,
-        "driveId":  "1hc5d1X41DC5xb67Qg1YLsFI079Ax5Zbp"
+        "source":  "drive",
+        "index":  30
     },
     {
-        "index":  10,
         "file":  "Messenger_creation_1DCC6CAE-90C9-402B-A0DE-3613F7B1C6B1.png",
         "thumb":  "images/thumb/Messenger_creation_1DCC6CAE-90C9-402B-A0DE-3613F7B1C6B1.jpg",
         "full":  "images/full/Messenger_creation_1DCC6CAE-90C9-402B-A0DE-3613F7B1C6B1.png",
@@ -132,10 +383,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-02-10 12:00:00",
         "ms":  1739163600000,
         "estimated":  true,
-        "driveId":  "1hlQo3_93DyIpU2BBn3xppBfqHn-tj6ru"
+        "source":  "drive",
+        "index":  31
     },
     {
-        "index":  11,
         "file":  "1796909828192.jpg",
         "thumb":  "images/thumb/1796909828192.jpg",
         "full":  "images/full/1796909828192.jpg",
@@ -144,10 +395,94 @@ window.EIU_MEMORIES = [
         "date":  "2025-02-18 16:51:21",
         "ms":  1739872281000,
         "estimated":  false,
-        "driveId":  "1OD5EDI7l0us4GMgb3O3ewJatjA1seTeH"
+        "source":  "drive",
+        "index":  32
     },
     {
-        "index":  12,
+        "file":  "gp_20250218_165121_AF1QipOC_Tu4fteJaQ.jpg",
+        "thumb":  "images/thumb/gp_20250218_165121_AF1QipOC_Tu4fteJaQ.jpg",
+        "full":  "images/full/gp_20250218_165121_AF1QipOC_Tu4fteJaQ.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-02-18 16:51:21",
+        "ms":  1739872281817,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  33
+    },
+    {
+        "file":  "gp_20250218_165221_AF1QipOGW53AYmR2a_.jpg",
+        "thumb":  "images/thumb/gp_20250218_165221_AF1QipOGW53AYmR2a_.jpg",
+        "full":  "images/full/gp_20250218_165221_AF1QipOGW53AYmR2a_.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-02-18 16:52:21",
+        "ms":  1739872341336,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  34
+    },
+    {
+        "file":  "gp_20250218_165230_AF1QipPjhtyiZmPRA2.jpg",
+        "thumb":  "images/thumb/gp_20250218_165230_AF1QipPjhtyiZmPRA2.jpg",
+        "full":  "images/full/gp_20250218_165230_AF1QipPjhtyiZmPRA2.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-02-18 16:52:30",
+        "ms":  1739872350457,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  35
+    },
+    {
+        "file":  "gp_20250218_165430_AF1QipMG-sloZsFdju.jpg",
+        "thumb":  "images/thumb/gp_20250218_165430_AF1QipMG-sloZsFdju.jpg",
+        "full":  "images/full/gp_20250218_165430_AF1QipMG-sloZsFdju.jpg",
+        "w":  1600,
+        "h":  1200,
+        "date":  "2025-02-18 16:54:30",
+        "ms":  1739872470172,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  36
+    },
+    {
+        "file":  "gp_20250218_165433_AF1QipN_xUX40cvsFp.jpg",
+        "thumb":  "images/thumb/gp_20250218_165433_AF1QipN_xUX40cvsFp.jpg",
+        "full":  "images/full/gp_20250218_165433_AF1QipN_xUX40cvsFp.jpg",
+        "w":  1600,
+        "h":  1200,
+        "date":  "2025-02-18 16:54:33",
+        "ms":  1739872473211,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  37
+    },
+    {
+        "file":  "gp_20250218_165523_AF1QipO8xycoZpYIUR.jpg",
+        "thumb":  "images/thumb/gp_20250218_165523_AF1QipO8xycoZpYIUR.jpg",
+        "full":  "images/full/gp_20250218_165523_AF1QipO8xycoZpYIUR.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-02-18 16:55:23",
+        "ms":  1739872523047,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  38
+    },
+    {
+        "file":  "gp_20250218_165548_AF1QipN4cS-Qb4nRGZ.jpg",
+        "thumb":  "images/thumb/gp_20250218_165548_AF1QipN4cS-Qb4nRGZ.jpg",
+        "full":  "images/full/gp_20250218_165548_AF1QipN4cS-Qb4nRGZ.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-02-18 16:55:48",
+        "ms":  1739872548608,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  39
+    },
+    {
         "file":  "Messenger_creation_3ABDB39B-1331-4E51-B134-1008CF7C23D8.jpeg",
         "thumb":  "images/thumb/Messenger_creation_3ABDB39B-1331-4E51-B134-1008CF7C23D8.jpg",
         "full":  "images/full/Messenger_creation_3ABDB39B-1331-4E51-B134-1008CF7C23D8.jpeg",
@@ -156,10 +491,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-02-25 10:43:05",
         "ms":  1740454985682,
         "estimated":  true,
-        "driveId":  "10dQBAa-rqkN24hlOjygJoHjCysaCrgKM"
+        "source":  "drive",
+        "index":  40
     },
     {
-        "index":  13,
+        "file":  "gp_20250228_205924_AF1QipNdduviM_XRzU.jpg",
+        "thumb":  "images/thumb/gp_20250228_205924_AF1QipNdduviM_XRzU.jpg",
+        "full":  "images/full/gp_20250228_205924_AF1QipNdduviM_XRzU.jpg",
+        "w":  960,
+        "h":  1280,
+        "date":  "2025-02-28 20:59:24",
+        "ms":  1740751164000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  41
+    },
+    {
         "file":  "Messenger_creation_023C7FED-49ED-4676-A21B-DE7FECBAB97C.png",
         "thumb":  "images/thumb/Messenger_creation_023C7FED-49ED-4676-A21B-DE7FECBAB97C.jpg",
         "full":  "images/full/Messenger_creation_023C7FED-49ED-4676-A21B-DE7FECBAB97C.png",
@@ -168,10 +515,34 @@ window.EIU_MEMORIES = [
         "date":  "2025-03-04 04:34:50",
         "ms":  1741037690363,
         "estimated":  true,
-        "driveId":  "1-8kC-qLhJDc666EQgYRvADS301jvxrkZ"
+        "source":  "drive",
+        "index":  42
     },
     {
-        "index":  14,
+        "file":  "gp_20250306_190105_AF1QipOIpswqBpxmWd.jpg",
+        "thumb":  "images/thumb/gp_20250306_190105_AF1QipOIpswqBpxmWd.jpg",
+        "full":  "images/full/gp_20250306_190105_AF1QipOIpswqBpxmWd.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-03-06 19:01:05",
+        "ms":  1741262465445,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  43
+    },
+    {
+        "file":  "gp_20250308_132136_AF1QipOz0N5hTrwSoq.jpg",
+        "thumb":  "images/thumb/gp_20250308_132136_AF1QipOz0N5hTrwSoq.jpg",
+        "full":  "images/full/gp_20250308_132136_AF1QipOz0N5hTrwSoq.jpg",
+        "w":  947,
+        "h":  1920,
+        "date":  "2025-03-08 13:21:36",
+        "ms":  1741414896000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  44
+    },
+    {
         "file":  "FB_IMG_1741620395045.jpg",
         "thumb":  "images/thumb/FB_IMG_1741620395045.jpg",
         "full":  "images/full/FB_IMG_1741620395045.jpg",
@@ -180,10 +551,70 @@ window.EIU_MEMORIES = [
         "date":  "2025-03-10 22:26:35",
         "ms":  1741620395045,
         "estimated":  false,
-        "driveId":  "1uAdX8QzZYvJ8q2D4SXYpTJ2mDqyOuZxy"
+        "source":  "drive",
+        "index":  45
     },
     {
-        "index":  15,
+        "file":  "gp_20250311_220535_AF1QipMQ9Q33hLJ2F1.jpg",
+        "thumb":  "images/thumb/gp_20250311_220535_AF1QipMQ9Q33hLJ2F1.jpg",
+        "full":  "images/full/gp_20250311_220535_AF1QipMQ9Q33hLJ2F1.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-03-11 22:05:35",
+        "ms":  1741705535000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  46
+    },
+    {
+        "file":  "gp_20250311_231727_AF1QipNVmgxAq_MfXA.jpg",
+        "thumb":  "images/thumb/gp_20250311_231727_AF1QipNVmgxAq_MfXA.jpg",
+        "full":  "images/full/gp_20250311_231727_AF1QipNVmgxAq_MfXA.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-03-11 23:17:27",
+        "ms":  1741709847000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  47
+    },
+    {
+        "file":  "gp_20250314_143920_AF1QipMp0yqTJ11-nY.jpg",
+        "thumb":  "images/thumb/gp_20250314_143920_AF1QipMp0yqTJ11-nY.jpg",
+        "full":  "images/full/gp_20250314_143920_AF1QipMp0yqTJ11-nY.jpg",
+        "w":  1600,
+        "h":  1200,
+        "date":  "2025-03-14 14:39:20",
+        "ms":  1741937960551,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  48
+    },
+    {
+        "file":  "gp_20250314_144000_AF1QipPIomBGq1g-B4.jpg",
+        "thumb":  "images/thumb/gp_20250314_144000_AF1QipPIomBGq1g-B4.jpg",
+        "full":  "images/full/gp_20250314_144000_AF1QipPIomBGq1g-B4.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-03-14 14:40:00",
+        "ms":  1741938000258,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  49
+    },
+    {
+        "file":  "gp_20250314_144022_AF1QipMflQ3aVxyQUI.jpg",
+        "thumb":  "images/thumb/gp_20250314_144022_AF1QipMflQ3aVxyQUI.jpg",
+        "full":  "images/full/gp_20250314_144022_AF1QipMflQ3aVxyQUI.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-03-14 14:40:22",
+        "ms":  1741938022714,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  50
+    },
+    {
         "file":  "1796909828221.jpg",
         "thumb":  "images/thumb/1796909828221.jpg",
         "full":  "images/full/1796909828221.jpg",
@@ -192,10 +623,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-03-14 14:41:14",
         "ms":  1741938074000,
         "estimated":  false,
-        "driveId":  "1M2f5mukxws1ZDNskn-kpO4jIYAhC3Rmv"
+        "source":  "drive",
+        "index":  51
     },
     {
-        "index":  16,
+        "file":  "gp_20250314_144114_AF1QipMJeFFj-bRa0M.jpg",
+        "thumb":  "images/thumb/gp_20250314_144114_AF1QipMJeFFj-bRa0M.jpg",
+        "full":  "images/full/gp_20250314_144114_AF1QipMJeFFj-bRa0M.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-03-14 14:41:14",
+        "ms":  1741938074713,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  52
+    },
+    {
         "file":  "1796909828239.jpg",
         "thumb":  "images/thumb/1796909828239.jpg",
         "full":  "images/full/1796909828239.jpg",
@@ -204,10 +647,34 @@ window.EIU_MEMORIES = [
         "date":  "2025-03-28 18:02:03",
         "ms":  1743159723000,
         "estimated":  false,
-        "driveId":  "165oo3qA56Pke8O_YmCh0jAPQAb5dKwYu"
+        "source":  "drive",
+        "index":  53
     },
     {
-        "index":  17,
+        "file":  "gp_20250328_180203_AF1QipMULmEsAK3pjb.jpg",
+        "thumb":  "images/thumb/gp_20250328_180203_AF1QipMULmEsAK3pjb.jpg",
+        "full":  "images/full/gp_20250328_180203_AF1QipMULmEsAK3pjb.jpg",
+        "w":  1600,
+        "h":  1200,
+        "date":  "2025-03-28 18:02:03",
+        "ms":  1743159723077,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  54
+    },
+    {
+        "file":  "gp_20250329_120446_AF1QipNXB1sM4P24Bi.jpg",
+        "thumb":  "images/thumb/gp_20250329_120446_AF1QipNXB1sM4P24Bi.jpg",
+        "full":  "images/full/gp_20250329_120446_AF1QipNXB1sM4P24Bi.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-03-29 12:04:46",
+        "ms":  1743224686000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  55
+    },
+    {
         "file":  "IMG_20250329_120835.jpg",
         "thumb":  "images/thumb/IMG_20250329_120835.jpg",
         "full":  "images/full/IMG_20250329_120835.jpg",
@@ -216,10 +683,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-03-29 12:08:35",
         "ms":  1743224915000,
         "estimated":  false,
-        "driveId":  "1HPKXDVRmCG_N1OdWT-Q48R_ZvMMqgaoV"
+        "source":  "drive",
+        "index":  56
     },
     {
-        "index":  18,
         "file":  "IMG_20250329_120902.jpg",
         "thumb":  "images/thumb/IMG_20250329_120902.jpg",
         "full":  "images/full/IMG_20250329_120902.jpg",
@@ -228,10 +695,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-03-29 12:09:02",
         "ms":  1743224942000,
         "estimated":  false,
-        "driveId":  "1CukVdNxvdLHXfb2s3Md2BwmSw_3iSl7K"
+        "source":  "drive",
+        "index":  57
     },
     {
-        "index":  19,
         "file":  "1796909828274.jpg",
         "thumb":  "images/thumb/1796909828274.jpg",
         "full":  "images/full/1796909828274.jpg",
@@ -240,10 +707,34 @@ window.EIU_MEMORIES = [
         "date":  "2025-04-01 21:10:46",
         "ms":  1743516646000,
         "estimated":  false,
-        "driveId":  "1R4LrIWZ_XbUAXvT-2X2MTdTb7-pcpvGe"
+        "source":  "drive",
+        "index":  58
     },
     {
-        "index":  20,
+        "file":  "gp_20250401_211046_AF1QipNnHDKMOkJ8YX.jpg",
+        "thumb":  "images/thumb/gp_20250401_211046_AF1QipNnHDKMOkJ8YX.jpg",
+        "full":  "images/full/gp_20250401_211046_AF1QipNnHDKMOkJ8YX.jpg",
+        "w":  1600,
+        "h":  1200,
+        "date":  "2025-04-01 21:10:46",
+        "ms":  1743516646794,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  59
+    },
+    {
+        "file":  "gp_20250403_202905_AF1QipMbfTWi9xX4DV.jpg",
+        "thumb":  "images/thumb/gp_20250403_202905_AF1QipMbfTWi9xX4DV.jpg",
+        "full":  "images/full/gp_20250403_202905_AF1QipMbfTWi9xX4DV.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-04-03 20:29:05",
+        "ms":  1743686945000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  60
+    },
+    {
         "file":  "1796909828300.jpg",
         "thumb":  "images/thumb/1796909828300.jpg",
         "full":  "images/full/1796909828300.jpg",
@@ -252,10 +743,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-04-06 19:32:21",
         "ms":  1743942741000,
         "estimated":  false,
-        "driveId":  "1jPhoRcRccrAxMm10ir-mboDfvL8C5Qex"
+        "source":  "drive",
+        "index":  61
     },
     {
-        "index":  21,
+        "file":  "gp_20250406_193221_AF1QipO8hRhFzp-5nz.jpg",
+        "thumb":  "images/thumb/gp_20250406_193221_AF1QipO8hRhFzp-5nz.jpg",
+        "full":  "images/full/gp_20250406_193221_AF1QipO8hRhFzp-5nz.jpg",
+        "w":  1600,
+        "h":  2131,
+        "date":  "2025-04-06 19:32:21",
+        "ms":  1743942741154,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  62
+    },
+    {
         "file":  "1796909828348.jpg",
         "thumb":  "images/thumb/1796909828348.jpg",
         "full":  "images/full/1796909828348.jpg",
@@ -264,10 +767,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-04-24 17:39:49",
         "ms":  1745491189000,
         "estimated":  false,
-        "driveId":  "1WKb46k7Tm2lgzaSg-AQVln_0rhd65S23"
+        "source":  "drive",
+        "index":  63
     },
     {
-        "index":  22,
+        "file":  "gp_20250424_174110_AF1QipOCbX8ukwnSYM.jpg",
+        "thumb":  "images/thumb/gp_20250424_174110_AF1QipOCbX8ukwnSYM.jpg",
+        "full":  "images/full/gp_20250424_174110_AF1QipOCbX8ukwnSYM.jpg",
+        "w":  1600,
+        "h":  3557,
+        "date":  "2025-04-24 17:41:10",
+        "ms":  1745491270182,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  64
+    },
+    {
         "file":  "1796909828319.jpg",
         "thumb":  "images/thumb/1796909828319.jpg",
         "full":  "images/full/1796909828319.jpg",
@@ -276,10 +791,58 @@ window.EIU_MEMORIES = [
         "date":  "2025-04-24 17:41:14",
         "ms":  1745491274000,
         "estimated":  false,
-        "driveId":  "1EWv8v0esYdtHxzGf0Jd1lc8_nkGD41l7"
+        "source":  "drive",
+        "index":  65
     },
     {
-        "index":  23,
+        "file":  "gp_20250424_174114_AF1QipPB00BgllcZyh.jpg",
+        "thumb":  "images/thumb/gp_20250424_174114_AF1QipPB00BgllcZyh.jpg",
+        "full":  "images/full/gp_20250424_174114_AF1QipPB00BgllcZyh.jpg",
+        "w":  1600,
+        "h":  3557,
+        "date":  "2025-04-24 17:41:14",
+        "ms":  1745491274001,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  66
+    },
+    {
+        "file":  "gp_20250424_174212_AF1QipOFP86b0HtC-e.jpg",
+        "thumb":  "images/thumb/gp_20250424_174212_AF1QipOFP86b0HtC-e.jpg",
+        "full":  "images/full/gp_20250424_174212_AF1QipOFP86b0HtC-e.jpg",
+        "w":  1468,
+        "h":  3264,
+        "date":  "2025-04-24 17:42:12",
+        "ms":  1745491332356,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  67
+    },
+    {
+        "file":  "gp_20250426_221004_AF1QipNlQZAN2rp3sC.jpg",
+        "thumb":  "images/thumb/gp_20250426_221004_AF1QipNlQZAN2rp3sC.jpg",
+        "full":  "images/full/gp_20250426_221004_AF1QipNlQZAN2rp3sC.jpg",
+        "w":  963,
+        "h":  1280,
+        "date":  "2025-04-26 22:10:04",
+        "ms":  1745680204000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  68
+    },
+    {
+        "file":  "gp_20250430_194829_AF1QipNVldvviKPHNI.jpg",
+        "thumb":  "images/thumb/gp_20250430_194829_AF1QipNVldvviKPHNI.jpg",
+        "full":  "images/full/gp_20250430_194829_AF1QipNVldvviKPHNI.jpg",
+        "w":  1600,
+        "h":  2317,
+        "date":  "2025-04-30 19:48:29",
+        "ms":  1746017309000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  69
+    },
+    {
         "file":  "1796909828373.jpg",
         "thumb":  "images/thumb/1796909828373.jpg",
         "full":  "images/full/1796909828373.jpg",
@@ -288,10 +851,46 @@ window.EIU_MEMORIES = [
         "date":  "2025-05-04 07:50:09",
         "ms":  1746319809000,
         "estimated":  false,
-        "driveId":  "12L8pMNECvnHXpRVq2ysIWnmbw9lb6JJl"
+        "source":  "drive",
+        "index":  70
     },
     {
-        "index":  24,
+        "file":  "gp_20250504_075012_AF1QipNqHlxJPYwV1O.jpg",
+        "thumb":  "images/thumb/gp_20250504_075012_AF1QipNqHlxJPYwV1O.jpg",
+        "full":  "images/full/gp_20250504_075012_AF1QipNqHlxJPYwV1O.jpg",
+        "w":  1600,
+        "h":  3557,
+        "date":  "2025-05-04 07:50:12",
+        "ms":  1746319812070,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  71
+    },
+    {
+        "file":  "gp_20250508_093406_AF1QipMPhH06YoVGqz.jpg",
+        "thumb":  "images/thumb/gp_20250508_093406_AF1QipMPhH06YoVGqz.jpg",
+        "full":  "images/full/gp_20250508_093406_AF1QipMPhH06YoVGqz.jpg",
+        "w":  1600,
+        "h":  789,
+        "date":  "2025-05-08 09:34:06",
+        "ms":  1746671646000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  72
+    },
+    {
+        "file":  "gp_20250517_115325_AF1QipOhiXP2zaloiQ.jpg",
+        "thumb":  "images/thumb/gp_20250517_115325_AF1QipOhiXP2zaloiQ.jpg",
+        "full":  "images/full/gp_20250517_115325_AF1QipOhiXP2zaloiQ.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-05-17 11:53:25",
+        "ms":  1747457605000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  73
+    },
+    {
         "file":  "retouch_2025051712193123.jpg",
         "thumb":  "images/thumb/retouch_2025051712193123.jpg",
         "full":  "images/full/retouch_2025051712193123.jpg",
@@ -300,10 +899,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-05-17 12:19:31",
         "ms":  1747459171000,
         "estimated":  false,
-        "driveId":  "1CzxYrmvt1h7J76c-FJd5dnAW8GIN9Se1"
+        "source":  "drive",
+        "index":  74
     },
     {
-        "index":  25,
         "file":  "LMC_20250521_1842111790.NIGHT.jpg",
         "thumb":  "images/thumb/LMC_20250521_1842111790.NIGHT.jpg",
         "full":  "images/full/LMC_20250521_1842111790.NIGHT.jpg",
@@ -312,10 +911,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-05-21 18:42:11",
         "ms":  1747827731000,
         "estimated":  false,
-        "driveId":  "16Wk-66OVALOI5-n2uRChiSLzBXNrCN7f"
+        "source":  "drive",
+        "index":  75
     },
     {
-        "index":  26,
         "file":  "LMC_20250521_1842197410.NIGHT.jpg",
         "thumb":  "images/thumb/LMC_20250521_1842197410.NIGHT.jpg",
         "full":  "images/full/LMC_20250521_1842197410.NIGHT.jpg",
@@ -324,10 +923,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-05-21 18:42:19",
         "ms":  1747827739000,
         "estimated":  false,
-        "driveId":  "1Pvnqme43pVTeEPQepockhLlfKoKLXO1w"
+        "source":  "drive",
+        "index":  76
     },
     {
-        "index":  27,
         "file":  "IMG_20250530_181813.jpg",
         "thumb":  "images/thumb/IMG_20250530_181813.jpg",
         "full":  "images/full/IMG_20250530_181813.jpg",
@@ -336,10 +935,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-05-30 18:18:13",
         "ms":  1748603893000,
         "estimated":  false,
-        "driveId":  "1wEvB9z7CazaMOYoQknb3gzFt0N1ks75N"
+        "source":  "drive",
+        "index":  77
     },
     {
-        "index":  28,
         "file":  "retouch_2025053022112023.jpg",
         "thumb":  "images/thumb/retouch_2025053022112023.jpg",
         "full":  "images/full/retouch_2025053022112023.jpg",
@@ -348,10 +947,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-05-30 22:11:20",
         "ms":  1748617880000,
         "estimated":  false,
-        "driveId":  "1EfWiEHVP3y2vgCt3TKxNNgVnKPT-CDLt"
+        "source":  "drive",
+        "index":  78
     },
     {
-        "index":  29,
         "file":  "4bf0fddba01c73090ecd8fd135c11b50_0.jpeg",
         "thumb":  "images/thumb/4bf0fddba01c73090ecd8fd135c11b50_0.jpg",
         "full":  "images/full/4bf0fddba01c73090ecd8fd135c11b50_0.jpeg",
@@ -360,10 +959,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-04 22:36:57",
         "ms":  1749051417750,
         "estimated":  true,
-        "driveId":  "1xx6c2s26K0YOET4VYnhfC5SqNywjTnd9"
+        "source":  "drive",
+        "index":  79
     },
     {
-        "index":  30,
         "file":  "Messenger_creation_55C4AEC6-E268-43B1-A9DD-6B62D84CB532.png",
         "thumb":  "images/thumb/Messenger_creation_55C4AEC6-E268-43B1-A9DD-6B62D84CB532.jpg",
         "full":  "images/full/Messenger_creation_55C4AEC6-E268-43B1-A9DD-6B62D84CB532.png",
@@ -372,10 +971,70 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-09 23:02:35",
         "ms":  1749484955500,
         "estimated":  true,
-        "driveId":  "1aDx4zVhNHRiDF6v5x7T5i72L_-vwmC3P"
+        "source":  "drive",
+        "index":  80
     },
     {
-        "index":  31,
+        "file":  "gp_20250612_221946_AF1QipNmeSnNyJ3tHP.jpg",
+        "thumb":  "images/thumb/gp_20250612_221946_AF1QipNmeSnNyJ3tHP.jpg",
+        "full":  "images/full/gp_20250612_221946_AF1QipNmeSnNyJ3tHP.jpg",
+        "w":  1600,
+        "h":  720,
+        "date":  "2025-06-12 22:19:46",
+        "ms":  1749741586000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  81
+    },
+    {
+        "file":  "gp_20250612_222009_AF1QipN-e7yfXyArpf.jpg",
+        "thumb":  "images/thumb/gp_20250612_222009_AF1QipN-e7yfXyArpf.jpg",
+        "full":  "images/full/gp_20250612_222009_AF1QipN-e7yfXyArpf.jpg",
+        "w":  1600,
+        "h":  720,
+        "date":  "2025-06-12 22:20:09",
+        "ms":  1749741609000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  82
+    },
+    {
+        "file":  "gp_20250613_210450_AF1QipOmNI7jhOa-I-.jpg",
+        "thumb":  "images/thumb/gp_20250613_210450_AF1QipOmNI7jhOa-I-.jpg",
+        "full":  "images/full/gp_20250613_210450_AF1QipOmNI7jhOa-I-.jpg",
+        "w":  1600,
+        "h":  720,
+        "date":  "2025-06-13 21:04:50",
+        "ms":  1749823490000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  83
+    },
+    {
+        "file":  "gp_20250613_210456_AF1QipOcQklgBbp4Rc.jpg",
+        "thumb":  "images/thumb/gp_20250613_210456_AF1QipOcQklgBbp4Rc.jpg",
+        "full":  "images/full/gp_20250613_210456_AF1QipOcQklgBbp4Rc.jpg",
+        "w":  1600,
+        "h":  720,
+        "date":  "2025-06-13 21:04:56",
+        "ms":  1749823496000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  84
+    },
+    {
+        "file":  "gp_20250613_210505_AF1QipM01PagFw-IBC.jpg",
+        "thumb":  "images/thumb/gp_20250613_210505_AF1QipM01PagFw-IBC.jpg",
+        "full":  "images/full/gp_20250613_210505_AF1QipM01PagFw-IBC.jpg",
+        "w":  1600,
+        "h":  720,
+        "date":  "2025-06-13 21:05:05",
+        "ms":  1749823505000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  85
+    },
+    {
         "file":  "Messenger_creation_833CF467-9B17-4BC5-8730-BB0D365FB51B.jpeg",
         "thumb":  "images/thumb/Messenger_creation_833CF467-9B17-4BC5-8730-BB0D365FB51B.jpg",
         "full":  "images/full/Messenger_creation_833CF467-9B17-4BC5-8730-BB0D365FB51B.jpeg",
@@ -384,10 +1043,46 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-14 23:28:13",
         "ms":  1749918493250,
         "estimated":  true,
-        "driveId":  "1Zg2zGVTlEqI1JkeIlHki6yvafx4Dh9M7"
+        "source":  "drive",
+        "index":  86
     },
     {
-        "index":  32,
+        "file":  "gp_20250619_103852_AF1QipMPsJjkuXDcxn.jpg",
+        "thumb":  "images/thumb/gp_20250619_103852_AF1QipMPsJjkuXDcxn.jpg",
+        "full":  "images/full/gp_20250619_103852_AF1QipMPsJjkuXDcxn.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-06-19 10:38:52",
+        "ms":  1750304332000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  87
+    },
+    {
+        "file":  "gp_20250619_161925_AF1QipMsyjzSyaFAW7.jpg",
+        "thumb":  "images/thumb/gp_20250619_161925_AF1QipMsyjzSyaFAW7.jpg",
+        "full":  "images/full/gp_20250619_161925_AF1QipMsyjzSyaFAW7.jpg",
+        "w":  1600,
+        "h":  3557,
+        "date":  "2025-06-19 16:19:25",
+        "ms":  1750324765683,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  88
+    },
+    {
+        "file":  "gp_20250619_215514_AF1QipOkBcCYPeWDrO.jpg",
+        "thumb":  "images/thumb/gp_20250619_215514_AF1QipOkBcCYPeWDrO.jpg",
+        "full":  "images/full/gp_20250619_215514_AF1QipOkBcCYPeWDrO.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-06-19 21:55:14",
+        "ms":  1750344914000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  89
+    },
+    {
         "file":  "IMG_20250619_235349.jpg",
         "thumb":  "images/thumb/IMG_20250619_235349.jpg",
         "full":  "images/full/IMG_20250619_235349.jpg",
@@ -396,10 +1091,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-19 23:53:49",
         "ms":  1750352029000,
         "estimated":  false,
-        "driveId":  "121G_xG5CtbavwbFBNs-p5qDe0hmjncRq"
+        "source":  "drive",
+        "index":  90
     },
     {
-        "index":  33,
         "file":  "IMG_20250619_235351.jpg",
         "thumb":  "images/thumb/IMG_20250619_235351.jpg",
         "full":  "images/full/IMG_20250619_235351.jpg",
@@ -408,10 +1103,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-19 23:53:51",
         "ms":  1750352031000,
         "estimated":  false,
-        "driveId":  "1B3T407HEJ1fbUmheG3Y0_ngpoYrZ2ZuH"
+        "source":  "drive",
+        "index":  91
     },
     {
-        "index":  34,
+        "file":  "gp_20250619_235355_AF1QipPLKA5UC14dHg.jpg",
+        "thumb":  "images/thumb/gp_20250619_235355_AF1QipPLKA5UC14dHg.jpg",
+        "full":  "images/full/gp_20250619_235355_AF1QipPLKA5UC14dHg.jpg",
+        "w":  1600,
+        "h":  2062,
+        "date":  "2025-06-19 23:53:55",
+        "ms":  1750352035000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  92
+    },
+    {
         "file":  "Screenshot_2025-06-20-13-11-14-444_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-06-20-13-11-14-444_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-06-20-13-11-14-444_com.facebook.orca.jpg",
@@ -420,10 +1127,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-20 13:11:14",
         "ms":  1750399874000,
         "estimated":  false,
-        "driveId":  "1z2pmsCWmxl1RvW2YgmW1tBOVEZwHpJif"
+        "source":  "drive",
+        "index":  93
     },
     {
-        "index":  35,
+        "file":  "gp_20250620_221309_AF1QipOXk_ezItdDyW.jpg",
+        "thumb":  "images/thumb/gp_20250620_221309_AF1QipOXk_ezItdDyW.jpg",
+        "full":  "images/full/gp_20250620_221309_AF1QipOXk_ezItdDyW.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-06-20 22:13:09",
+        "ms":  1750432389000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  94
+    },
+    {
         "file":  "Screenshot_2025-06-20-22-13-27-354_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-06-20-22-13-27-354_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-06-20-22-13-27-354_com.facebook.orca.jpg",
@@ -432,10 +1151,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-20 22:13:27",
         "ms":  1750432407000,
         "estimated":  false,
-        "driveId":  "1aWDlZ0ZpYXNLj2nDZoStF6runZHfB_Jt"
+        "source":  "drive",
+        "index":  95
     },
     {
-        "index":  36,
+        "file":  "gp_20250620_221515_AF1QipPtC2g9fAJyBG.jpg",
+        "thumb":  "images/thumb/gp_20250620_221515_AF1QipPtC2g9fAJyBG.jpg",
+        "full":  "images/full/gp_20250620_221515_AF1QipPtC2g9fAJyBG.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-06-20 22:15:15",
+        "ms":  1750432515000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  96
+    },
+    {
         "file":  "Screenshot_2025-06-20-22-15-21-282_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-06-20-22-15-21-282_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-06-20-22-15-21-282_com.facebook.orca.jpg",
@@ -444,10 +1175,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-20 22:15:21",
         "ms":  1750432521000,
         "estimated":  false,
-        "driveId":  "1cfd5l599cOZUighE3GEHI3i8CVZ3Y0CW"
+        "source":  "drive",
+        "index":  97
     },
     {
-        "index":  37,
         "file":  "Screenshot_2025-06-20-22-15-24-604_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-06-20-22-15-24-604_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-06-20-22-15-24-604_com.facebook.orca.jpg",
@@ -456,10 +1187,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-20 22:15:24",
         "ms":  1750432524000,
         "estimated":  false,
-        "driveId":  "1YzNl3kSxlQs1xNMiwxYM6IYKv5F36wK1"
+        "source":  "drive",
+        "index":  98
     },
     {
-        "index":  38,
         "file":  "Messenger_creation_DB348175-51B5-41EC-8F50-CFD60F011B11.png",
         "thumb":  "images/thumb/Messenger_creation_DB348175-51B5-41EC-8F50-CFD60F011B11.jpg",
         "full":  "images/full/Messenger_creation_DB348175-51B5-41EC-8F50-CFD60F011B11.png",
@@ -468,10 +1199,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-06-26 08:27:56",
         "ms":  1750901276000,
         "estimated":  true,
-        "driveId":  "1tbyw7QH1vB1lbH15y2YQS_f8dyQAQI_W"
+        "source":  "drive",
+        "index":  99
     },
     {
-        "index":  39,
         "file":  "Messenger_creation_EDF06D2D-E63C-4BA7-B400-A572C8574EC3.jpeg",
         "thumb":  "images/thumb/Messenger_creation_EDF06D2D-E63C-4BA7-B400-A572C8574EC3.jpg",
         "full":  "images/full/Messenger_creation_EDF06D2D-E63C-4BA7-B400-A572C8574EC3.jpeg",
@@ -480,10 +1211,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-01 18:40:31",
         "ms":  1751370031000,
         "estimated":  true,
-        "driveId":  "1Ti-9MWNmJVroeTKOjRLp_XPsWf_zHxpJ"
+        "source":  "drive",
+        "index":  100
     },
     {
-        "index":  40,
         "file":  "Messenger_creation_CD150CE1-9AC1-4B37-99D6-DFB8615DC14C.jpeg",
         "thumb":  "images/thumb/Messenger_creation_CD150CE1-9AC1-4B37-99D6-DFB8615DC14C.jpg",
         "full":  "images/full/Messenger_creation_CD150CE1-9AC1-4B37-99D6-DFB8615DC14C.jpeg",
@@ -492,10 +1223,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-07 04:53:06",
         "ms":  1751838786000,
         "estimated":  true,
-        "driveId":  "1cPV0aeGsMAsS468lsiyI0LJVNYkfrbYg"
+        "source":  "drive",
+        "index":  101
     },
     {
-        "index":  41,
         "file":  "IMG_20250712_150539.jpg",
         "thumb":  "images/thumb/IMG_20250712_150539.jpg",
         "full":  "images/full/IMG_20250712_150539.jpg",
@@ -504,10 +1235,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-12 15:05:39",
         "ms":  1752307539000,
         "estimated":  false,
-        "driveId":  "1opZDA2pdd7j6MNxbrFdnmwaH6wssRowi"
+        "source":  "drive",
+        "index":  102
     },
     {
-        "index":  42,
         "file":  "IMG_20250712_150541.jpg",
         "thumb":  "images/thumb/IMG_20250712_150541.jpg",
         "full":  "images/full/IMG_20250712_150541.jpg",
@@ -516,10 +1247,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-12 15:05:41",
         "ms":  1752307541000,
         "estimated":  false,
-        "driveId":  "1bphm1xyuLThO3PW-69f_qcG_FU3J_gAB"
+        "source":  "drive",
+        "index":  103
     },
     {
-        "index":  43,
         "file":  "Messenger_creation_47A4AEEB-B75A-4B56-B0CA-619837C4C785.jpeg",
         "thumb":  "images/thumb/Messenger_creation_47A4AEEB-B75A-4B56-B0CA-619837C4C785.jpg",
         "full":  "images/full/Messenger_creation_47A4AEEB-B75A-4B56-B0CA-619837C4C785.jpeg",
@@ -528,10 +1259,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-15 07:32:10",
         "ms":  1752539530000,
         "estimated":  true,
-        "driveId":  "1MmP-1pA1AhAK_-CuYDzbaPnv471VpXHW"
+        "source":  "drive",
+        "index":  104
     },
     {
-        "index":  44,
         "file":  "Messenger_creation_8F87EFFE-DE30-4385-A4D2-21314E85751D.jpeg",
         "thumb":  "images/thumb/Messenger_creation_8F87EFFE-DE30-4385-A4D2-21314E85751D.jpg",
         "full":  "images/full/Messenger_creation_8F87EFFE-DE30-4385-A4D2-21314E85751D.jpeg",
@@ -540,10 +1271,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-17 23:58:41",
         "ms":  1752771521000,
         "estimated":  true,
-        "driveId":  "1QyOpM4Jyy0QZKsS1agVeZHtOP_Nncrc1"
+        "source":  "drive",
+        "index":  105
     },
     {
-        "index":  45,
         "file":  "Messenger_creation_1D419800-C30D-4963-84F8-28760646C948.jpeg",
         "thumb":  "images/thumb/Messenger_creation_1D419800-C30D-4963-84F8-28760646C948.jpg",
         "full":  "images/full/Messenger_creation_1D419800-C30D-4963-84F8-28760646C948.jpeg",
@@ -552,10 +1283,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-20 16:25:12",
         "ms":  1753003512000,
         "estimated":  true,
-        "driveId":  "1voXWQchn0c51xBappkaRPmrOQr5_5uTr"
+        "source":  "drive",
+        "index":  106
     },
     {
-        "index":  46,
         "file":  "IMG_20250723_085143.jpg",
         "thumb":  "images/thumb/IMG_20250723_085143.jpg",
         "full":  "images/full/IMG_20250723_085143.jpg",
@@ -564,10 +1295,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-23 08:51:43",
         "ms":  1753235503000,
         "estimated":  false,
-        "driveId":  "1S7t_piTEicX-nK-Yn85_LSUWcOnBQ-_U"
+        "source":  "drive",
+        "index":  107
     },
     {
-        "index":  47,
+        "file":  "gp_20250723_212832_AF1QipOZXhQ_VR6riL.jpg",
+        "thumb":  "images/thumb/gp_20250723_212832_AF1QipOZXhQ_VR6riL.jpg",
+        "full":  "images/full/gp_20250723_212832_AF1QipOZXhQ_VR6riL.jpg",
+        "w":  1032,
+        "h":  1920,
+        "date":  "2025-07-23 21:28:32",
+        "ms":  1753280912000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  108
+    },
+    {
         "file":  "1796909828461.jpg",
         "thumb":  "images/thumb/1796909828461.jpg",
         "full":  "images/full/1796909828461.jpg",
@@ -576,10 +1319,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-24 19:44:14",
         "ms":  1753361054000,
         "estimated":  false,
-        "driveId":  "1FI2F5NyPFULJGnrWBo1dqeMo6kG5bVdK"
+        "source":  "drive",
+        "index":  109
     },
     {
-        "index":  48,
+        "file":  "gp_20250724_194414_AF1QipMvoxgwtnILIW.jpg",
+        "thumb":  "images/thumb/gp_20250724_194414_AF1QipMvoxgwtnILIW.jpg",
+        "full":  "images/full/gp_20250724_194414_AF1QipMvoxgwtnILIW.jpg",
+        "w":  1600,
+        "h":  2131,
+        "date":  "2025-07-24 19:44:14",
+        "ms":  1753361054828,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  110
+    },
+    {
         "file":  "1796909828481.jpg",
         "thumb":  "images/thumb/1796909828481.jpg",
         "full":  "images/full/1796909828481.jpg",
@@ -588,10 +1343,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-25 11:22:13",
         "ms":  1753417333000,
         "estimated":  false,
-        "driveId":  "1uwpTieRGA7I5RaYpK3U1NAH9R7z3koXB"
+        "source":  "drive",
+        "index":  111
     },
     {
-        "index":  49,
         "file":  "Messenger_creation_FDA3F758-3D8C-4752-9145-98CA3E6BE358.jpeg",
         "thumb":  "images/thumb/Messenger_creation_FDA3F758-3D8C-4752-9145-98CA3E6BE358.jpg",
         "full":  "images/full/Messenger_creation_FDA3F758-3D8C-4752-9145-98CA3E6BE358.jpeg",
@@ -600,10 +1355,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-28 04:05:55",
         "ms":  1753650355500,
         "estimated":  true,
-        "driveId":  "1qpz0sp8clOmgSa0SjLYonlECcLGBGU5m"
+        "source":  "drive",
+        "index":  112
     },
     {
-        "index":  50,
         "file":  "Screenshot_2025-07-30-20-49-38-479_com.facebook.lite.jpg",
         "thumb":  "images/thumb/Screenshot_2025-07-30-20-49-38-479_com.facebook.lite.jpg",
         "full":  "images/full/Screenshot_2025-07-30-20-49-38-479_com.facebook.lite.jpg",
@@ -612,10 +1367,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-30 20:49:38",
         "ms":  1753883378000,
         "estimated":  false,
-        "driveId":  "1XWIgK8kbgZhxDN0H9WrS1-GId5pzrX4W"
+        "source":  "drive",
+        "index":  113
     },
     {
-        "index":  51,
         "file":  "Messenger_creation_A3998E25-B6A2-4B6E-9736-2E5A487EC0DA.jpeg",
         "thumb":  "images/thumb/Messenger_creation_A3998E25-B6A2-4B6E-9736-2E5A487EC0DA.jpg",
         "full":  "images/full/Messenger_creation_A3998E25-B6A2-4B6E-9736-2E5A487EC0DA.jpeg",
@@ -624,10 +1379,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-30 23:27:54",
         "ms":  1753892874974,
         "estimated":  true,
-        "driveId":  "1AID3cvHtUWKxb_falBITW3WPsVzf9QX2"
+        "source":  "drive",
+        "index":  114
     },
     {
-        "index":  52,
         "file":  "Messenger_creation_983BA2DE-7255-49FB-A4B8-2617E754F912.jpeg",
         "thumb":  "images/thumb/Messenger_creation_983BA2DE-7255-49FB-A4B8-2617E754F912.jpg",
         "full":  "images/full/Messenger_creation_983BA2DE-7255-49FB-A4B8-2617E754F912.jpeg",
@@ -636,10 +1391,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 02:06:11",
         "ms":  1753902371948,
         "estimated":  true,
-        "driveId":  "1VDl_ZyAi6f5sngmOBIkrMfT-oDW002aD"
+        "source":  "drive",
+        "index":  115
     },
     {
-        "index":  53,
         "file":  "Messenger_creation_F00961BF-7C6D-441F-9B36-315A0E231606.jpeg",
         "thumb":  "images/thumb/Messenger_creation_F00961BF-7C6D-441F-9B36-315A0E231606.jpg",
         "full":  "images/full/Messenger_creation_F00961BF-7C6D-441F-9B36-315A0E231606.jpeg",
@@ -648,10 +1403,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 04:44:28",
         "ms":  1753911868922,
         "estimated":  true,
-        "driveId":  "1rxg_dnOOMs5fL4HatWDHddJ0Nxew479B"
+        "source":  "drive",
+        "index":  116
     },
     {
-        "index":  54,
         "file":  "Messenger_creation_D27A1DC1-134A-4066-B486-35ADAB2ED064.jpeg",
         "thumb":  "images/thumb/Messenger_creation_D27A1DC1-134A-4066-B486-35ADAB2ED064.jpg",
         "full":  "images/full/Messenger_creation_D27A1DC1-134A-4066-B486-35ADAB2ED064.jpeg",
@@ -660,10 +1415,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 07:22:45",
         "ms":  1753921365896,
         "estimated":  true,
-        "driveId":  "1XR4k4Rdd6LKf4_soAjbkwuGVo_y8Npw7"
+        "source":  "drive",
+        "index":  117
     },
     {
-        "index":  55,
         "file":  "Messenger_creation_F100D9FE-69E9-47DA-A41F-D0DB04838E46.jpeg",
         "thumb":  "images/thumb/Messenger_creation_F100D9FE-69E9-47DA-A41F-D0DB04838E46.jpg",
         "full":  "images/full/Messenger_creation_F100D9FE-69E9-47DA-A41F-D0DB04838E46.jpeg",
@@ -672,10 +1427,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 10:01:02",
         "ms":  1753930862870,
         "estimated":  true,
-        "driveId":  "1FAEE_HUkeN5LabKgEVyw2a3LX6O1dNXZ"
+        "source":  "drive",
+        "index":  118
     },
     {
-        "index":  56,
         "file":  "Messenger_creation_FA35CEFF-93B1-4342-B404-BC5B074C4EE4.jpeg",
         "thumb":  "images/thumb/Messenger_creation_FA35CEFF-93B1-4342-B404-BC5B074C4EE4.jpg",
         "full":  "images/full/Messenger_creation_FA35CEFF-93B1-4342-B404-BC5B074C4EE4.jpeg",
@@ -684,10 +1439,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 12:39:19",
         "ms":  1753940359843,
         "estimated":  true,
-        "driveId":  "1YjXWUTAnMSITY4jBoTCWRRagYnJx1FSe"
+        "source":  "drive",
+        "index":  119
     },
     {
-        "index":  57,
         "file":  "Messenger_creation_AE035040-92DB-4364-A334-887E2F7750DD.png",
         "thumb":  "images/thumb/Messenger_creation_AE035040-92DB-4364-A334-887E2F7750DD.jpg",
         "full":  "images/full/Messenger_creation_AE035040-92DB-4364-A334-887E2F7750DD.png",
@@ -696,10 +1451,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 15:17:36",
         "ms":  1753949856817,
         "estimated":  true,
-        "driveId":  "1fQafuJjwc7pkGLFLlM7-49YnCV_sUS5J"
+        "source":  "drive",
+        "index":  120
     },
     {
-        "index":  58,
         "file":  "Messenger_creation_7AB1A225-00AF-45FD-8468-AF7A8F4CE98E.png",
         "thumb":  "images/thumb/Messenger_creation_7AB1A225-00AF-45FD-8468-AF7A8F4CE98E.jpg",
         "full":  "images/full/Messenger_creation_7AB1A225-00AF-45FD-8468-AF7A8F4CE98E.png",
@@ -708,10 +1463,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 17:55:53",
         "ms":  1753959353791,
         "estimated":  true,
-        "driveId":  "1ABXzeAAUXO4prtDlmW5Z2rotumpd2wd8"
+        "source":  "drive",
+        "index":  121
     },
     {
-        "index":  59,
         "file":  "Messenger_creation_86A8DECD-815D-43AB-A7A5-D037491A70E5.jpeg",
         "thumb":  "images/thumb/Messenger_creation_86A8DECD-815D-43AB-A7A5-D037491A70E5.jpg",
         "full":  "images/full/Messenger_creation_86A8DECD-815D-43AB-A7A5-D037491A70E5.jpeg",
@@ -720,10 +1475,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 20:34:10",
         "ms":  1753968850765,
         "estimated":  true,
-        "driveId":  "1u47rAEVamEioNeMxKEyh-hkgFoBwSrtC"
+        "source":  "drive",
+        "index":  122
     },
     {
-        "index":  60,
         "file":  "1753978347739.jpg",
         "thumb":  "images/thumb/1753978347739.jpg",
         "full":  "images/full/1753978347739.jpg",
@@ -732,10 +1487,34 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 23:12:27",
         "ms":  1753978347739,
         "estimated":  false,
-        "driveId":  "1_apxM8xxh00YK_34F2-7MqAYTv-EWaRO"
+        "source":  "drive",
+        "index":  123
     },
     {
-        "index":  61,
+        "file":  "gp_20250731_231233_AF1QipNrkbWhe5Yx0z.jpg",
+        "thumb":  "images/thumb/gp_20250731_231233_AF1QipNrkbWhe5Yx0z.jpg",
+        "full":  "images/full/gp_20250731_231233_AF1QipNrkbWhe5Yx0z.jpg",
+        "w":  576,
+        "h":  768,
+        "date":  "2025-07-31 23:12:33",
+        "ms":  1753978353000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  124
+    },
+    {
+        "file":  "gp_20250731_231246_AF1QipNwYJHwrRcFeX.jpg",
+        "thumb":  "images/thumb/gp_20250731_231246_AF1QipNwYJHwrRcFeX.jpg",
+        "full":  "images/full/gp_20250731_231246_AF1QipNwYJHwrRcFeX.jpg",
+        "w":  720,
+        "h":  1600,
+        "date":  "2025-07-31 23:12:46",
+        "ms":  1753978366000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  125
+    },
+    {
         "file":  "1753978455787.jpg",
         "thumb":  "images/thumb/1753978455787.jpg",
         "full":  "images/full/1753978455787.jpg",
@@ -744,10 +1523,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-07-31 23:14:15",
         "ms":  1753978455787,
         "estimated":  false,
-        "driveId":  "1fhT5_uXirxdT4x5i2C3uj_0iLGHY1zzC"
+        "source":  "drive",
+        "index":  126
     },
     {
-        "index":  62,
         "file":  "Messenger_creation_8A730B04-1E6D-4359-A8C5-27B09810AC53.jpeg",
         "thumb":  "images/thumb/Messenger_creation_8A730B04-1E6D-4359-A8C5-27B09810AC53.jpg",
         "full":  "images/full/Messenger_creation_8A730B04-1E6D-4359-A8C5-27B09810AC53.jpeg",
@@ -756,10 +1535,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-08-06 15:08:08",
         "ms":  1754467688989,
         "estimated":  true,
-        "driveId":  "1Xq_k0T9P_BJNTpG8Le50cZO94--9WvdA"
+        "source":  "drive",
+        "index":  127
     },
     {
-        "index":  63,
         "file":  "Messenger_creation_BDDE659B-7902-4DCE-8F37-C220A1913134.jpeg",
         "thumb":  "images/thumb/Messenger_creation_BDDE659B-7902-4DCE-8F37-C220A1913134.jpg",
         "full":  "images/full/Messenger_creation_BDDE659B-7902-4DCE-8F37-C220A1913134.jpeg",
@@ -768,10 +1547,34 @@ window.EIU_MEMORIES = [
         "date":  "2025-08-12 07:02:02",
         "ms":  1754956922191,
         "estimated":  true,
-        "driveId":  "1yVoWHVKo45ohLepmkqAiamoCYiIEyBBC"
+        "source":  "drive",
+        "index":  128
     },
     {
-        "index":  64,
+        "file":  "gp_20250813_192924_AF1QipOP0cRl4aD1Ig.jpg",
+        "thumb":  "images/thumb/gp_20250813_192924_AF1QipOP0cRl4aD1Ig.jpg",
+        "full":  "images/full/gp_20250813_192924_AF1QipOP0cRl4aD1Ig.jpg",
+        "w":  921,
+        "h":  2048,
+        "date":  "2025-08-13 19:29:24",
+        "ms":  1755088164000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  129
+    },
+    {
+        "file":  "gp_20250813_210200_AF1QipNDV4uEbXzhhB.jpg",
+        "thumb":  "images/thumb/gp_20250813_210200_AF1QipNDV4uEbXzhhB.jpg",
+        "full":  "images/full/gp_20250813_210200_AF1QipNDV4uEbXzhhB.jpg",
+        "w":  720,
+        "h":  960,
+        "date":  "2025-08-13 21:02:00",
+        "ms":  1755093720000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  130
+    },
+    {
         "file":  "Messenger_creation_B1B911BE-B715-4F53-A4A2-E8AD4B3C24DE.png",
         "thumb":  "images/thumb/Messenger_creation_B1B911BE-B715-4F53-A4A2-E8AD4B3C24DE.jpg",
         "full":  "images/full/Messenger_creation_B1B911BE-B715-4F53-A4A2-E8AD4B3C24DE.png",
@@ -780,10 +1583,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-08-17 22:55:55",
         "ms":  1755446155394,
         "estimated":  true,
-        "driveId":  "13GefkSvZN7g86pK2HYp_BLkTcU8sIWVM"
+        "source":  "drive",
+        "index":  131
     },
     {
-        "index":  65,
+        "file":  "gp_20250820_212558_AF1QipOqKL2eJjqr7S.jpg",
+        "thumb":  "images/thumb/gp_20250820_212558_AF1QipOqKL2eJjqr7S.jpg",
+        "full":  "images/full/gp_20250820_212558_AF1QipOqKL2eJjqr7S.jpg",
+        "w":  720,
+        "h":  960,
+        "date":  "2025-08-20 21:25:58",
+        "ms":  1755699958000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  132
+    },
+    {
         "file":  "Messenger_creation_6206941A-C993-480D-B7BD-3BFBF9193DF0.png",
         "thumb":  "images/thumb/Messenger_creation_6206941A-C993-480D-B7BD-3BFBF9193DF0.jpg",
         "full":  "images/full/Messenger_creation_6206941A-C993-480D-B7BD-3BFBF9193DF0.png",
@@ -792,10 +1607,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-08-23 14:49:48",
         "ms":  1755935388596,
         "estimated":  true,
-        "driveId":  "1j_ZOjEAq_PrYoCfWUlbVH98U7xnVwgcQ"
+        "source":  "drive",
+        "index":  133
     },
     {
-        "index":  66,
         "file":  "Messenger_creation_7E0599E3-FBF1-4541-926F-488FAD3C90FC.jpeg",
         "thumb":  "images/thumb/Messenger_creation_7E0599E3-FBF1-4541-926F-488FAD3C90FC.jpg",
         "full":  "images/full/Messenger_creation_7E0599E3-FBF1-4541-926F-488FAD3C90FC.jpeg",
@@ -804,10 +1619,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-08-29 06:43:41",
         "ms":  1756424621798,
         "estimated":  true,
-        "driveId":  "1rTn4iH6tKxaTZN4FZybAA0opT0yVel1v"
+        "source":  "drive",
+        "index":  134
     },
     {
-        "index":  67,
+        "file":  "gp_20250903_223732_AF1QipN8broFiHv1L_.jpg",
+        "thumb":  "images/thumb/gp_20250903_223732_AF1QipN8broFiHv1L_.jpg",
+        "full":  "images/full/gp_20250903_223732_AF1QipN8broFiHv1L_.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-09-03 22:37:32",
+        "ms":  1756913852000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  135
+    },
+    {
         "file":  "Screenshot_2025-09-03-22-37-35-732_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-09-03-22-37-35-732_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-09-03-22-37-35-732_com.facebook.orca.jpg",
@@ -816,10 +1643,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-03 22:37:35",
         "ms":  1756913855000,
         "estimated":  false,
-        "driveId":  "1plnpDXGion-A1a931OL-aJMzkIO46ix0"
+        "source":  "drive",
+        "index":  136
     },
     {
-        "index":  68,
+        "file":  "gp_20250904_192659_AF1QipNwFib_GQlF_l.jpg",
+        "thumb":  "images/thumb/gp_20250904_192659_AF1QipNwFib_GQlF_l.jpg",
+        "full":  "images/full/gp_20250904_192659_AF1QipNwFib_GQlF_l.jpg",
+        "w":  1440,
+        "h":  1334,
+        "date":  "2025-09-04 19:26:59",
+        "ms":  1756988819000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  137
+    },
+    {
         "file":  "Messenger_creation_E377ABB4-407E-4B25-BA29-968CEE35FCBF.jpeg",
         "thumb":  "images/thumb/Messenger_creation_E377ABB4-407E-4B25-BA29-968CEE35FCBF.jpg",
         "full":  "images/full/Messenger_creation_E377ABB4-407E-4B25-BA29-968CEE35FCBF.jpeg",
@@ -828,10 +1667,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-07 19:30:29",
         "ms":  1757248229000,
         "estimated":  true,
-        "driveId":  "1w4Nj1kAA3AD3wX90twlYiYyQecvkWb_0"
+        "source":  "drive",
+        "index":  138
     },
     {
-        "index":  69,
         "file":  "Screenshot_2025-09-11-16-23-23-474_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-09-11-16-23-23-474_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-09-11-16-23-23-474_com.facebook.orca.jpg",
@@ -840,10 +1679,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-11 16:23:23",
         "ms":  1757582603000,
         "estimated":  false,
-        "driveId":  "15AFXckvlPY6qrvZsoNjKCliGOCbum6Cp"
+        "source":  "drive",
+        "index":  139
     },
     {
-        "index":  70,
+        "file":  "gp_20250914_151601_AF1QipMDF4fpUyi_m1.jpg",
+        "thumb":  "images/thumb/gp_20250914_151601_AF1QipMDF4fpUyi_m1.jpg",
+        "full":  "images/full/gp_20250914_151601_AF1QipMDF4fpUyi_m1.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2025-09-14 15:16:01",
+        "ms":  1757837761000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  140
+    },
+    {
         "file":  "Messenger_creation_CAEE0D42-F78B-40C0-BB7D-FB9E8A0ABB9D.jpeg",
         "thumb":  "images/thumb/Messenger_creation_CAEE0D42-F78B-40C0-BB7D-FB9E8A0ABB9D.jpg",
         "full":  "images/full/Messenger_creation_CAEE0D42-F78B-40C0-BB7D-FB9E8A0ABB9D.jpeg",
@@ -852,10 +1703,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-20 18:28:53",
         "ms":  1758367733500,
         "estimated":  true,
-        "driveId":  "1OVZ87CSA47pdQ2qi_9BLvi33Zvx6ZMOg"
+        "source":  "drive",
+        "index":  141
     },
     {
-        "index":  71,
         "file":  "Screenshot_2025-09-29-20-34-20-517_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-09-29-20-34-20-517_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-09-29-20-34-20-517_com.facebook.orca.jpg",
@@ -864,10 +1715,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-29 20:34:20",
         "ms":  1759152860000,
         "estimated":  false,
-        "driveId":  "1NPP-e9KBCyMR-FN9Yj6HjiGJQ9gbv9vv"
+        "source":  "drive",
+        "index":  142
     },
     {
-        "index":  72,
         "file":  "Screenshot_2025-09-29-20-34-24-831_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-09-29-20-34-24-831_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-09-29-20-34-24-831_com.facebook.orca.jpg",
@@ -876,10 +1727,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-29 20:34:24",
         "ms":  1759152864000,
         "estimated":  false,
-        "driveId":  "1Qh_eODXFLouka1ciA_vpoAIth3wLVpU9"
+        "source":  "drive",
+        "index":  143
     },
     {
-        "index":  73,
         "file":  "Screenshot_2025-09-29-22-25-39-963_com.ss.android.ugc.trill.jpg",
         "thumb":  "images/thumb/Screenshot_2025-09-29-22-25-39-963_com.ss.android.ugc.trill.jpg",
         "full":  "images/full/Screenshot_2025-09-29-22-25-39-963_com.ss.android.ugc.trill.jpg",
@@ -888,10 +1739,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-29 22:25:39",
         "ms":  1759159539000,
         "estimated":  false,
-        "driveId":  "1BjHmi0NrTc6k2521VdejZx48oZyig2RI"
+        "source":  "drive",
+        "index":  144
     },
     {
-        "index":  74,
         "file":  "Screenshot_2025-09-29-22-26-17-748_com.ss.android.ugc.trill.jpg",
         "thumb":  "images/thumb/Screenshot_2025-09-29-22-26-17-748_com.ss.android.ugc.trill.jpg",
         "full":  "images/full/Screenshot_2025-09-29-22-26-17-748_com.ss.android.ugc.trill.jpg",
@@ -900,10 +1751,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-29 22:26:17",
         "ms":  1759159577000,
         "estimated":  false,
-        "driveId":  "1v1g9rBrWlbV3Kc0l6c7TyhdTsbC8IBZM"
+        "source":  "drive",
+        "index":  145
     },
     {
-        "index":  75,
         "file":  "IMG_20250929_224859.jpg",
         "thumb":  "images/thumb/IMG_20250929_224859.jpg",
         "full":  "images/full/IMG_20250929_224859.jpg",
@@ -912,10 +1763,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-29 22:48:59",
         "ms":  1759160939000,
         "estimated":  false,
-        "driveId":  "1vu0eFd39Pgnf5a3FeqWLfU4iFHq7443s"
+        "source":  "drive",
+        "index":  146
     },
     {
-        "index":  76,
         "file":  "IMG_20250929_224900.jpg",
         "thumb":  "images/thumb/IMG_20250929_224900.jpg",
         "full":  "images/full/IMG_20250929_224900.jpg",
@@ -924,10 +1775,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-09-29 22:49:00",
         "ms":  1759160940000,
         "estimated":  false,
-        "driveId":  "1OetWHGm1pAb8Qr4rSAKbVcUJKOp7aX54"
+        "source":  "drive",
+        "index":  147
     },
     {
-        "index":  77,
         "file":  "Messenger_creation_78DBF401-4C77-4AE6-9D03-9AC7F818A995.jpeg",
         "thumb":  "images/thumb/Messenger_creation_78DBF401-4C77-4AE6-9D03-9AC7F818A995.jpg",
         "full":  "images/full/Messenger_creation_78DBF401-4C77-4AE6-9D03-9AC7F818A995.jpeg",
@@ -936,10 +1787,46 @@ window.EIU_MEMORIES = [
         "date":  "2025-10-27 22:15:18",
         "ms":  1761578118500,
         "estimated":  true,
-        "driveId":  "1mvqAeF8Q9ywaXGeN4QbBGBudorBucdCI"
+        "source":  "drive",
+        "index":  148
     },
     {
-        "index":  78,
+        "file":  "gp_20251112_232808_AF1QipNBVh-mw3UlNv.jpg",
+        "thumb":  "images/thumb/gp_20251112_232808_AF1QipNBVh-mw3UlNv.jpg",
+        "full":  "images/full/gp_20251112_232808_AF1QipNBVh-mw3UlNv.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-11-12 23:28:08",
+        "ms":  1762964888000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  149
+    },
+    {
+        "file":  "gp_20251115_105524_AF1QipPljORk2jy-La.jpg",
+        "thumb":  "images/thumb/gp_20251115_105524_AF1QipPljORk2jy-La.jpg",
+        "full":  "images/full/gp_20251115_105524_AF1QipPljORk2jy-La.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-11-15 10:55:24",
+        "ms":  1763178924000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  150
+    },
+    {
+        "file":  "gp_20251116_211053_AF1QipMr_Qei0r29Re.jpg",
+        "thumb":  "images/thumb/gp_20251116_211053_AF1QipMr_Qei0r29Re.jpg",
+        "full":  "images/full/gp_20251116_211053_AF1QipMr_Qei0r29Re.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-11-16 21:10:53",
+        "ms":  1763302253000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  151
+    },
+    {
         "file":  "IMG_20251124_214138.jpg",
         "thumb":  "images/thumb/IMG_20251124_214138.jpg",
         "full":  "images/full/IMG_20251124_214138.jpg",
@@ -948,10 +1835,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-11-24 21:41:38",
         "ms":  1763995298000,
         "estimated":  false,
-        "driveId":  "1lHYvUO1GgYGXDX27JDdvsIb-fL5xdnAU"
+        "source":  "drive",
+        "index":  152
     },
     {
-        "index":  79,
         "file":  "IMG_20251124_214139.jpg",
         "thumb":  "images/thumb/IMG_20251124_214139.jpg",
         "full":  "images/full/IMG_20251124_214139.jpg",
@@ -960,10 +1847,310 @@ window.EIU_MEMORIES = [
         "date":  "2025-11-24 21:41:39",
         "ms":  1763995299000,
         "estimated":  false,
-        "driveId":  "1P5jMNOar1JDFu0RJkfgzQNfm7JXyz71W"
+        "source":  "drive",
+        "index":  153
     },
     {
-        "index":  80,
+        "file":  "gp_20251126_193900_AF1QipM3EYlwbdElPx.jpg",
+        "thumb":  "images/thumb/gp_20251126_193900_AF1QipM3EYlwbdElPx.jpg",
+        "full":  "images/full/gp_20251126_193900_AF1QipM3EYlwbdElPx.jpg",
+        "w":  1080,
+        "h":  1440,
+        "date":  "2025-11-26 19:39:00",
+        "ms":  1764160740000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  154
+    },
+    {
+        "file":  "gp_20251126_210522_AF1QipP1JmO-GI8Rc7.jpg",
+        "thumb":  "images/thumb/gp_20251126_210522_AF1QipP1JmO-GI8Rc7.jpg",
+        "full":  "images/full/gp_20251126_210522_AF1QipP1JmO-GI8Rc7.jpg",
+        "w":  1320,
+        "h":  2868,
+        "date":  "2025-11-26 21:05:22",
+        "ms":  1764165922000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  155
+    },
+    {
+        "file":  "gp_20251126_210612_AF1QipNWc1nnrv4Gzg.jpg",
+        "thumb":  "images/thumb/gp_20251126_210612_AF1QipNWc1nnrv4Gzg.jpg",
+        "full":  "images/full/gp_20251126_210612_AF1QipNWc1nnrv4Gzg.jpg",
+        "w":  1320,
+        "h":  2868,
+        "date":  "2025-11-26 21:06:12",
+        "ms":  1764165972000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  156
+    },
+    {
+        "file":  "gp_20251202_234311_AF1QipMNQoE3rm17fr.jpg",
+        "thumb":  "images/thumb/gp_20251202_234311_AF1QipMNQoE3rm17fr.jpg",
+        "full":  "images/full/gp_20251202_234311_AF1QipMNQoE3rm17fr.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:11",
+        "ms":  1764693791000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  157
+    },
+    {
+        "file":  "gp_20251202_234316_AF1QipO1zcL_D1eKza.jpg",
+        "thumb":  "images/thumb/gp_20251202_234316_AF1QipO1zcL_D1eKza.jpg",
+        "full":  "images/full/gp_20251202_234316_AF1QipO1zcL_D1eKza.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:16",
+        "ms":  1764693796000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  158
+    },
+    {
+        "file":  "gp_20251202_234320_AF1QipORbwrFFISjcy.jpg",
+        "thumb":  "images/thumb/gp_20251202_234320_AF1QipORbwrFFISjcy.jpg",
+        "full":  "images/full/gp_20251202_234320_AF1QipORbwrFFISjcy.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:20",
+        "ms":  1764693800000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  159
+    },
+    {
+        "file":  "gp_20251202_234324_AF1QipO1sUPfbz-_Vu.jpg",
+        "thumb":  "images/thumb/gp_20251202_234324_AF1QipO1sUPfbz-_Vu.jpg",
+        "full":  "images/full/gp_20251202_234324_AF1QipO1sUPfbz-_Vu.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:24",
+        "ms":  1764693804000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  160
+    },
+    {
+        "file":  "gp_20251202_234327_AF1QipPaXc-ANL2NRB.jpg",
+        "thumb":  "images/thumb/gp_20251202_234327_AF1QipPaXc-ANL2NRB.jpg",
+        "full":  "images/full/gp_20251202_234327_AF1QipPaXc-ANL2NRB.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:27",
+        "ms":  1764693807000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  161
+    },
+    {
+        "file":  "gp_20251202_234330_AF1QipNEbOzUvq-571.jpg",
+        "thumb":  "images/thumb/gp_20251202_234330_AF1QipNEbOzUvq-571.jpg",
+        "full":  "images/full/gp_20251202_234330_AF1QipNEbOzUvq-571.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:30",
+        "ms":  1764693810000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  162
+    },
+    {
+        "file":  "gp_20251202_234333_AF1QipMlwzcVLP-gb-.jpg",
+        "thumb":  "images/thumb/gp_20251202_234333_AF1QipMlwzcVLP-gb-.jpg",
+        "full":  "images/full/gp_20251202_234333_AF1QipMlwzcVLP-gb-.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:33",
+        "ms":  1764693813000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  163
+    },
+    {
+        "file":  "gp_20251202_234336_AF1QipNv657uY4ykvm.jpg",
+        "thumb":  "images/thumb/gp_20251202_234336_AF1QipNv657uY4ykvm.jpg",
+        "full":  "images/full/gp_20251202_234336_AF1QipNv657uY4ykvm.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:36",
+        "ms":  1764693816000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  164
+    },
+    {
+        "file":  "gp_20251202_234340_AF1QipPzjlmcVaeoA0.jpg",
+        "thumb":  "images/thumb/gp_20251202_234340_AF1QipPzjlmcVaeoA0.jpg",
+        "full":  "images/full/gp_20251202_234340_AF1QipPzjlmcVaeoA0.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:40",
+        "ms":  1764693820000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  165
+    },
+    {
+        "file":  "gp_20251202_234343_AF1QipMVCGhZv5NId2.jpg",
+        "thumb":  "images/thumb/gp_20251202_234343_AF1QipMVCGhZv5NId2.jpg",
+        "full":  "images/full/gp_20251202_234343_AF1QipMVCGhZv5NId2.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:43",
+        "ms":  1764693823000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  166
+    },
+    {
+        "file":  "gp_20251202_234355_AF1QipMiECjhHlrAdP.jpg",
+        "thumb":  "images/thumb/gp_20251202_234355_AF1QipMiECjhHlrAdP.jpg",
+        "full":  "images/full/gp_20251202_234355_AF1QipMiECjhHlrAdP.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:43:55",
+        "ms":  1764693835000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  167
+    },
+    {
+        "file":  "gp_20251202_234440_AF1QipMEA4Aad0oI5v.jpg",
+        "thumb":  "images/thumb/gp_20251202_234440_AF1QipMEA4Aad0oI5v.jpg",
+        "full":  "images/full/gp_20251202_234440_AF1QipMEA4Aad0oI5v.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:44:40",
+        "ms":  1764693880000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  168
+    },
+    {
+        "file":  "gp_20251202_234517_AF1QipPfaS3WpIwQad.jpg",
+        "thumb":  "images/thumb/gp_20251202_234517_AF1QipPfaS3WpIwQad.jpg",
+        "full":  "images/full/gp_20251202_234517_AF1QipPfaS3WpIwQad.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:45:17",
+        "ms":  1764693917000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  169
+    },
+    {
+        "file":  "gp_20251202_234533_AF1QipPrGTeRdmCZ4T.jpg",
+        "thumb":  "images/thumb/gp_20251202_234533_AF1QipPrGTeRdmCZ4T.jpg",
+        "full":  "images/full/gp_20251202_234533_AF1QipPrGTeRdmCZ4T.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:45:33",
+        "ms":  1764693933000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  170
+    },
+    {
+        "file":  "gp_20251202_234803_AF1QipMAHRAtr1Xl2T.jpg",
+        "thumb":  "images/thumb/gp_20251202_234803_AF1QipMAHRAtr1Xl2T.jpg",
+        "full":  "images/full/gp_20251202_234803_AF1QipMAHRAtr1Xl2T.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:48:03",
+        "ms":  1764694083000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  171
+    },
+    {
+        "file":  "gp_20251202_234823_AF1QipMAwnil0hVVoJ.jpg",
+        "thumb":  "images/thumb/gp_20251202_234823_AF1QipMAwnil0hVVoJ.jpg",
+        "full":  "images/full/gp_20251202_234823_AF1QipMAwnil0hVVoJ.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:48:23",
+        "ms":  1764694103000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  172
+    },
+    {
+        "file":  "gp_20251202_234842_AF1QipN-XRG9sD9jiM.jpg",
+        "thumb":  "images/thumb/gp_20251202_234842_AF1QipN-XRG9sD9jiM.jpg",
+        "full":  "images/full/gp_20251202_234842_AF1QipN-XRG9sD9jiM.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:48:42",
+        "ms":  1764694122000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  173
+    },
+    {
+        "file":  "gp_20251202_235015_AF1QipOWhVct2sB1m1.jpg",
+        "thumb":  "images/thumb/gp_20251202_235015_AF1QipOWhVct2sB1m1.jpg",
+        "full":  "images/full/gp_20251202_235015_AF1QipOWhVct2sB1m1.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:50:15",
+        "ms":  1764694215000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  174
+    },
+    {
+        "file":  "gp_20251202_235021_AF1QipNXf7fx7WgaZl.jpg",
+        "thumb":  "images/thumb/gp_20251202_235021_AF1QipNXf7fx7WgaZl.jpg",
+        "full":  "images/full/gp_20251202_235021_AF1QipNXf7fx7WgaZl.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:50:21",
+        "ms":  1764694221000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  175
+    },
+    {
+        "file":  "gp_20251202_235043_AF1QipNChsiIherXGZ.jpg",
+        "thumb":  "images/thumb/gp_20251202_235043_AF1QipNChsiIherXGZ.jpg",
+        "full":  "images/full/gp_20251202_235043_AF1QipNChsiIherXGZ.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:50:43",
+        "ms":  1764694243000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  176
+    },
+    {
+        "file":  "gp_20251202_235117_AF1QipMaWnjwPyoOfw.jpg",
+        "thumb":  "images/thumb/gp_20251202_235117_AF1QipMaWnjwPyoOfw.jpg",
+        "full":  "images/full/gp_20251202_235117_AF1QipMaWnjwPyoOfw.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:51:17",
+        "ms":  1764694277000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  177
+    },
+    {
+        "file":  "gp_20251202_235140_AF1QipMvdRFUNVq1GJ.jpg",
+        "thumb":  "images/thumb/gp_20251202_235140_AF1QipMvdRFUNVq1GJ.jpg",
+        "full":  "images/full/gp_20251202_235140_AF1QipMvdRFUNVq1GJ.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-02 23:51:40",
+        "ms":  1764694300000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  178
+    },
+    {
         "file":  "Messenger_creation_81EDDBFF-AD5A-46D9-96C8-2B1F21C2E513.jpeg",
         "thumb":  "images/thumb/Messenger_creation_81EDDBFF-AD5A-46D9-96C8-2B1F21C2E513.jpg",
         "full":  "images/full/Messenger_creation_81EDDBFF-AD5A-46D9-96C8-2B1F21C2E513.jpeg",
@@ -972,10 +2159,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-10 22:12:11",
         "ms":  1765379531000,
         "estimated":  true,
-        "driveId":  "1xlMJSw_tPFVYUBJJWAjUHBfzqFHSr3-x"
+        "source":  "drive",
+        "index":  179
     },
     {
-        "index":  81,
+        "file":  "gp_20251215_233237_AF1QipPwEUZEFk0uq0.jpg",
+        "thumb":  "images/thumb/gp_20251215_233237_AF1QipPwEUZEFk0uq0.jpg",
+        "full":  "images/full/gp_20251215_233237_AF1QipPwEUZEFk0uq0.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-15 23:32:37",
+        "ms":  1765816357000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  180
+    },
+    {
         "file":  "Screenshot_2025-12-26-22-42-43-570_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-26-22-42-43-570_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-26-22-42-43-570_com.facebook.orca.jpg",
@@ -984,10 +2183,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-26 22:42:43",
         "ms":  1766763763000,
         "estimated":  false,
-        "driveId":  "1UalEf9_6bax12ZFdrJwQXdM7cGjSdndH"
+        "source":  "drive",
+        "index":  181
     },
     {
-        "index":  82,
         "file":  "Screenshot_2025-12-26-22-43-01-606_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-26-22-43-01-606_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-26-22-43-01-606_com.facebook.orca.jpg",
@@ -996,10 +2195,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-26 22:43:01",
         "ms":  1766763781000,
         "estimated":  false,
-        "driveId":  "1ViPo827WvT8nEYwsv5kk6mxLzWKLN6Ts"
+        "source":  "drive",
+        "index":  182
     },
     {
-        "index":  83,
         "file":  "Screenshot_2025-12-26-22-43-10-486_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-26-22-43-10-486_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-26-22-43-10-486_com.facebook.orca.jpg",
@@ -1008,10 +2207,34 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-26 22:43:10",
         "ms":  1766763790000,
         "estimated":  false,
-        "driveId":  "1-D79pQIVOG0sK-D4EMnXtKl8ubfHwazC"
+        "source":  "drive",
+        "index":  183
     },
     {
-        "index":  84,
+        "file":  "gp_20251226_224402_AF1QipMkyVsHfSnVkP.jpg",
+        "thumb":  "images/thumb/gp_20251226_224402_AF1QipMkyVsHfSnVkP.jpg",
+        "full":  "images/full/gp_20251226_224402_AF1QipMkyVsHfSnVkP.jpg",
+        "w":  847,
+        "h":  804,
+        "date":  "2025-12-26 22:44:02",
+        "ms":  1766763842000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  184
+    },
+    {
+        "file":  "gp_20251226_224942_AF1QipOs9F7pW6KZjq.jpg",
+        "thumb":  "images/thumb/gp_20251226_224942_AF1QipOs9F7pW6KZjq.jpg",
+        "full":  "images/full/gp_20251226_224942_AF1QipOs9F7pW6KZjq.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2025-12-26 22:49:42",
+        "ms":  1766764182000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  185
+    },
+    {
         "file":  "Messenger_creation_69A6E53A-FD2A-42B1-9083-471E9B3A30F3.jpeg",
         "thumb":  "images/thumb/Messenger_creation_69A6E53A-FD2A-42B1-9083-471E9B3A30F3.jpg",
         "full":  "images/full/Messenger_creation_69A6E53A-FD2A-42B1-9083-471E9B3A30F3.jpeg",
@@ -1020,10 +2243,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-27 10:03:25",
         "ms":  1766804605500,
         "estimated":  true,
-        "driveId":  "1XO5YvagF3qyWiAaESXo9UXl7T8LEmpJQ"
+        "source":  "drive",
+        "index":  186
     },
     {
-        "index":  85,
+        "file":  "gp_20251227_113455_AF1QipOH4nAio5uX4j.jpg",
+        "thumb":  "images/thumb/gp_20251227_113455_AF1QipOH4nAio5uX4j.jpg",
+        "full":  "images/full/gp_20251227_113455_AF1QipOH4nAio5uX4j.jpg",
+        "w":  1080,
+        "h":  1920,
+        "date":  "2025-12-27 11:34:55",
+        "ms":  1766810095000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  187
+    },
+    {
         "file":  "Screenshot_2025-12-27-21-23-41-786_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-27-21-23-41-786_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-27-21-23-41-786_com.facebook.orca.jpg",
@@ -1032,10 +2267,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-27 21:23:41",
         "ms":  1766845421000,
         "estimated":  false,
-        "driveId":  "1i44JHEnRfRQIPtP0EY252fn3yslA1yFt"
+        "source":  "drive",
+        "index":  188
     },
     {
-        "index":  86,
         "file":  "Screenshot_2025-12-27-21-23-49-906_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-27-21-23-49-906_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-27-21-23-49-906_com.facebook.orca.jpg",
@@ -1044,10 +2279,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-27 21:23:49",
         "ms":  1766845429000,
         "estimated":  false,
-        "driveId":  "1pErQMjQn6us9OzLGecQWV6IOMuFvFAOO"
+        "source":  "drive",
+        "index":  189
     },
     {
-        "index":  87,
         "file":  "Screenshot_2025-12-27-21-23-55-188_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-27-21-23-55-188_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-27-21-23-55-188_com.facebook.orca.jpg",
@@ -1056,10 +2291,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-27 21:23:55",
         "ms":  1766845435000,
         "estimated":  false,
-        "driveId":  "1ray0MmZ00Kf-8yS2fHp_Fzj7qWXO9RVg"
+        "source":  "drive",
+        "index":  190
     },
     {
-        "index":  88,
         "file":  "Screenshot_2025-12-27-21-24-02-119_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-27-21-24-02-119_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-27-21-24-02-119_com.facebook.orca.jpg",
@@ -1068,10 +2303,22 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-27 21:24:02",
         "ms":  1766845442000,
         "estimated":  false,
-        "driveId":  "11dPNdPm8V-wOwtSD-Xy807wzfiuPQ2EM"
+        "source":  "drive",
+        "index":  191
     },
     {
-        "index":  89,
+        "file":  "gp_20251227_212406_AF1QipNrpoEQq4DRpo.jpg",
+        "thumb":  "images/thumb/gp_20251227_212406_AF1QipNrpoEQq4DRpo.jpg",
+        "full":  "images/full/gp_20251227_212406_AF1QipNrpoEQq4DRpo.jpg",
+        "w":  1166,
+        "h":  790,
+        "date":  "2025-12-27 21:24:06",
+        "ms":  1766845446000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  192
+    },
+    {
         "file":  "IMG_20251230_170651.jpg",
         "thumb":  "images/thumb/IMG_20251230_170651.jpg",
         "full":  "images/full/IMG_20251230_170651.jpg",
@@ -1080,10 +2327,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-27 21:24:14",
         "ms":  1766845454000,
         "estimated":  false,
-        "driveId":  "1uZhnwQYd0NdCDFjzBIDeKZQMA4IwE2-O"
+        "source":  "drive",
+        "index":  193
     },
     {
-        "index":  90,
         "file":  "Messenger_creation_1055B618-5A93-4674-9410-615BF4879EF6.jpeg",
         "thumb":  "images/thumb/Messenger_creation_1055B618-5A93-4674-9410-615BF4879EF6.jpg",
         "full":  "images/full/Messenger_creation_1055B618-5A93-4674-9410-615BF4879EF6.jpeg",
@@ -1092,10 +2339,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-29 08:40:39",
         "ms":  1766972439000,
         "estimated":  true,
-        "driveId":  "1WefuNwMxUcxSdZqRmhyWqlYKN8sH4dLP"
+        "source":  "drive",
+        "index":  194
     },
     {
-        "index":  91,
         "file":  "Screenshot_2025-12-30-19-56-16-428_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-30-19-56-16-428_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-30-19-56-16-428_com.facebook.orca.jpg",
@@ -1104,10 +2351,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-30 19:56:16",
         "ms":  1767099376000,
         "estimated":  false,
-        "driveId":  "1LAv8vjSux-WB7lmLRA_LxWlHm08EJoki"
+        "source":  "drive",
+        "index":  195
     },
     {
-        "index":  92,
         "file":  "Screenshot_2025-12-30-19-56-53-280_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-30-19-56-53-280_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-30-19-56-53-280_com.facebook.orca.jpg",
@@ -1116,10 +2363,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-30 19:56:53",
         "ms":  1767099413000,
         "estimated":  false,
-        "driveId":  "1sjFQ2wKE94PiuQb6S3bnBDzpW6wiItAt"
+        "source":  "drive",
+        "index":  196
     },
     {
-        "index":  93,
         "file":  "Screenshot_2025-12-30-19-56-58-787_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-30-19-56-58-787_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-30-19-56-58-787_com.facebook.orca.jpg",
@@ -1128,10 +2375,10 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-30 19:56:58",
         "ms":  1767099418000,
         "estimated":  false,
-        "driveId":  "1lCa4pZPCB7kj2Qb0np-vvLrALu_oyCWV"
+        "source":  "drive",
+        "index":  197
     },
     {
-        "index":  94,
         "file":  "Screenshot_2025-12-30-19-57-04-295_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2025-12-30-19-57-04-295_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2025-12-30-19-57-04-295_com.facebook.orca.jpg",
@@ -1140,10 +2387,58 @@ window.EIU_MEMORIES = [
         "date":  "2025-12-30 19:57:04",
         "ms":  1767099424000,
         "estimated":  false,
-        "driveId":  "1SjTJ-L-3XysRbF1qzPn-3DbDwOEBtIuB"
+        "source":  "drive",
+        "index":  198
     },
     {
-        "index":  95,
+        "file":  "gp_20260101_202007_AF1QipOlcFiKEfMW9-.jpg",
+        "thumb":  "images/thumb/gp_20260101_202007_AF1QipOlcFiKEfMW9-.jpg",
+        "full":  "images/full/gp_20260101_202007_AF1QipOlcFiKEfMW9-.jpg",
+        "w":  768,
+        "h":  1024,
+        "date":  "2026-01-01 20:20:07",
+        "ms":  1767273607000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  199
+    },
+    {
+        "file":  "gp_20260106_212546_AF1QipPD-nuny6YWJp.jpg",
+        "thumb":  "images/thumb/gp_20260106_212546_AF1QipPD-nuny6YWJp.jpg",
+        "full":  "images/full/gp_20260106_212546_AF1QipPD-nuny6YWJp.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-01-06 21:25:46",
+        "ms":  1767709546000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  200
+    },
+    {
+        "file":  "gp_20260106_212603_AF1QipMyiaeHiQ-AGS.jpg",
+        "thumb":  "images/thumb/gp_20260106_212603_AF1QipMyiaeHiQ-AGS.jpg",
+        "full":  "images/full/gp_20260106_212603_AF1QipMyiaeHiQ-AGS.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-01-06 21:26:03",
+        "ms":  1767709563000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  201
+    },
+    {
+        "file":  "gp_20260106_212611_AF1QipOGTcUxXZiGOS.jpg",
+        "thumb":  "images/thumb/gp_20260106_212611_AF1QipOGTcUxXZiGOS.jpg",
+        "full":  "images/full/gp_20260106_212611_AF1QipOGTcUxXZiGOS.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-01-06 21:26:11",
+        "ms":  1767709571000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  202
+    },
+    {
         "file":  "Messenger_creation_A561A1F1-6362-4B82-8262-63D3AEF21791.jpeg",
         "thumb":  "images/thumb/Messenger_creation_A561A1F1-6362-4B82-8262-63D3AEF21791.jpg",
         "full":  "images/full/Messenger_creation_A561A1F1-6362-4B82-8262-63D3AEF21791.jpeg",
@@ -1152,10 +2447,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-01-25 20:55:07",
         "ms":  1769349307000,
         "estimated":  true,
-        "driveId":  "1VmaTarzrzGs-c8DvmHUuGSxLcfruJ7b7"
+        "source":  "drive",
+        "index":  203
     },
     {
-        "index":  96,
         "file":  "IMG_20260220_215358_1771599553572edit.jpg",
         "thumb":  "images/thumb/IMG_20260220_215358_1771599553572edit.jpg",
         "full":  "images/full/IMG_20260220_215358_1771599553572edit.jpg",
@@ -1164,10 +2459,34 @@ window.EIU_MEMORIES = [
         "date":  "2026-02-20 21:53:58",
         "ms":  1771599238000,
         "estimated":  false,
-        "driveId":  "1f5F7GNUjkC_EPsMxB_oo3OAqsU0BxSAM"
+        "source":  "drive",
+        "index":  204
     },
     {
-        "index":  97,
+        "file":  "gp_20260220_221251_AF1QipNriWXuMLb5hl.jpg",
+        "thumb":  "images/thumb/gp_20260220_221251_AF1QipNriWXuMLb5hl.jpg",
+        "full":  "images/full/gp_20260220_221251_AF1QipNriWXuMLb5hl.jpg",
+        "w":  1132,
+        "h":  2130,
+        "date":  "2026-02-20 22:12:51",
+        "ms":  1771600371000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  205
+    },
+    {
+        "file":  "gp_20260220_231333_AF1QipM0gPY8ayIokt.jpg",
+        "thumb":  "images/thumb/gp_20260220_231333_AF1QipM0gPY8ayIokt.jpg",
+        "full":  "images/full/gp_20260220_231333_AF1QipM0gPY8ayIokt.jpg",
+        "w":  1600,
+        "h":  3065,
+        "date":  "2026-02-20 23:13:33",
+        "ms":  1771604013000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  206
+    },
+    {
         "file":  "Messenger_creation_ED45DD37-8FCC-4A62-83CF-B2B2D743CDB2.jpeg",
         "thumb":  "images/thumb/Messenger_creation_ED45DD37-8FCC-4A62-83CF-B2B2D743CDB2.jpg",
         "full":  "images/full/Messenger_creation_ED45DD37-8FCC-4A62-83CF-B2B2D743CDB2.jpeg",
@@ -1176,10 +2495,22 @@ window.EIU_MEMORIES = [
         "date":  "2026-02-22 09:44:19",
         "ms":  1771728259000,
         "estimated":  true,
-        "driveId":  "1sFK59pVAKPjxsAQeeCIusPYW3lbgrEWI"
+        "source":  "drive",
+        "index":  207
     },
     {
-        "index":  98,
+        "file":  "gp_20260223_174310_AF1QipNeVrQFfdvaHV.jpg",
+        "thumb":  "images/thumb/gp_20260223_174310_AF1QipNeVrQFfdvaHV.jpg",
+        "full":  "images/full/gp_20260223_174310_AF1QipNeVrQFfdvaHV.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2026-02-23 17:43:10",
+        "ms":  1771843390000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  208
+    },
+    {
         "file":  "Screenshot_2026-02-23-21-34-40-324_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2026-02-23-21-34-40-324_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2026-02-23-21-34-40-324_com.facebook.orca.jpg",
@@ -1188,10 +2519,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-02-23 21:34:40",
         "ms":  1771857280000,
         "estimated":  false,
-        "driveId":  "1WDKfapuIGLmj9PBMl4hrHzzURcazzqBQ"
+        "source":  "drive",
+        "index":  209
     },
     {
-        "index":  99,
         "file":  "Messenger_creation_7FCC6D6F-9F26-49E6-A131-AE370BDE9EE7.jpeg",
         "thumb":  "images/thumb/Messenger_creation_7FCC6D6F-9F26-49E6-A131-AE370BDE9EE7.jpg",
         "full":  "images/full/Messenger_creation_7FCC6D6F-9F26-49E6-A131-AE370BDE9EE7.jpeg",
@@ -1200,10 +2531,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-02-27 05:56:08",
         "ms":  1772146568667,
         "estimated":  true,
-        "driveId":  "1MThCXTU-oAyNS7EL-5XJ-sw9Wb1TeSfI"
+        "source":  "drive",
+        "index":  210
     },
     {
-        "index":  100,
         "file":  "Messenger_creation_AD775BFE-B275-45D6-9C3C-8B60EA6A6037.jpeg",
         "thumb":  "images/thumb/Messenger_creation_AD775BFE-B275-45D6-9C3C-8B60EA6A6037.jpg",
         "full":  "images/full/Messenger_creation_AD775BFE-B275-45D6-9C3C-8B60EA6A6037.jpeg",
@@ -1212,10 +2543,34 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-02 14:17:37",
         "ms":  1772435857333,
         "estimated":  true,
-        "driveId":  "1zAWGm7Vt7TusMwuw3chnb7vsRB7oBaRI"
+        "source":  "drive",
+        "index":  211
     },
     {
-        "index":  101,
+        "file":  "gp_20260305_222829_AF1QipPDB5Zu0pSrsM.jpg",
+        "thumb":  "images/thumb/gp_20260305_222829_AF1QipPDB5Zu0pSrsM.jpg",
+        "full":  "images/full/gp_20260305_222829_AF1QipPDB5Zu0pSrsM.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2026-03-05 22:28:29",
+        "ms":  1772724509000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  212
+    },
+    {
+        "file":  "gp_20260305_222832_AF1QipPcmCHlIfZQ_d.jpg",
+        "thumb":  "images/thumb/gp_20260305_222832_AF1QipPcmCHlIfZQ_d.jpg",
+        "full":  "images/full/gp_20260305_222832_AF1QipPcmCHlIfZQ_d.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2026-03-05 22:28:32",
+        "ms":  1772724512000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  213
+    },
+    {
         "file":  "IMG_20260305_223906.jpg",
         "thumb":  "images/thumb/IMG_20260305_223906.jpg",
         "full":  "images/full/IMG_20260305_223906.jpg",
@@ -1224,10 +2579,46 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-05 22:39:06",
         "ms":  1772725146000,
         "estimated":  false,
-        "driveId":  "11WUAZ1yUt-MlwoYu_cU_-AxMg2sd1u8H"
+        "source":  "drive",
+        "index":  214
     },
     {
-        "index":  102,
+        "file":  "gp_20260305_224234_AF1QipNqDj2q4kV0B-.jpg",
+        "thumb":  "images/thumb/gp_20260305_224234_AF1QipNqDj2q4kV0B-.jpg",
+        "full":  "images/full/gp_20260305_224234_AF1QipNqDj2q4kV0B-.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2026-03-05 22:42:34",
+        "ms":  1772725354000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  215
+    },
+    {
+        "file":  "gp_20260305_224743_AF1QipMh9SkzQKEEGZ.jpg",
+        "thumb":  "images/thumb/gp_20260305_224743_AF1QipMh9SkzQKEEGZ.jpg",
+        "full":  "images/full/gp_20260305_224743_AF1QipMh9SkzQKEEGZ.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2026-03-05 22:47:43",
+        "ms":  1772725663000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  216
+    },
+    {
+        "file":  "gp_20260305_231428_AF1QipMl6P6R2ah8G1.jpg",
+        "thumb":  "images/thumb/gp_20260305_231428_AF1QipMl6P6R2ah8G1.jpg",
+        "full":  "images/full/gp_20260305_231428_AF1QipMl6P6R2ah8G1.jpg",
+        "w":  1600,
+        "h":  1217,
+        "date":  "2026-03-05 23:14:28",
+        "ms":  1772727268000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  217
+    },
+    {
         "file":  "Screenshot_2026-03-07-23-22-12-839_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2026-03-07-23-22-12-839_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2026-03-07-23-22-12-839_com.facebook.orca.jpg",
@@ -1236,10 +2627,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-07 23:22:12",
         "ms":  1772900532000,
         "estimated":  false,
-        "driveId":  "1s90We7TjrpKcBAnhR99ZTQ_K_VT-VbY2"
+        "source":  "drive",
+        "index":  218
     },
     {
-        "index":  103,
         "file":  "IMG_20260308_191106.jpg",
         "thumb":  "images/thumb/IMG_20260308_191106.jpg",
         "full":  "images/full/IMG_20260308_191106.jpg",
@@ -1248,10 +2639,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-08 19:11:06",
         "ms":  1772971866000,
         "estimated":  false,
-        "driveId":  "166FkPT6Lf690C3fCbkdBMHkjWHjPrTUR"
+        "source":  "drive",
+        "index":  219
     },
     {
-        "index":  104,
         "file":  "IMG_20260308_191107.jpg",
         "thumb":  "images/thumb/IMG_20260308_191107.jpg",
         "full":  "images/full/IMG_20260308_191107.jpg",
@@ -1260,10 +2651,22 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-08 19:11:07",
         "ms":  1772971867000,
         "estimated":  false,
-        "driveId":  "1GQ9XSlpcD9SdU6DVQIOwNpGG2reTZIu4"
+        "source":  "drive",
+        "index":  220
     },
     {
-        "index":  105,
+        "file":  "gp_20260308_193101_AF1QipMAzYQTED__dC.jpg",
+        "thumb":  "images/thumb/gp_20260308_193101_AF1QipMAzYQTED__dC.jpg",
+        "full":  "images/full/gp_20260308_193101_AF1QipMAzYQTED__dC.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2026-03-08 19:31:01",
+        "ms":  1772973061000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  221
+    },
+    {
         "file":  "Messenger_creation_A7214841-A69B-4ECB-9CBC-9A35DE6362C5.jpeg",
         "thumb":  "images/thumb/Messenger_creation_A7214841-A69B-4ECB-9CBC-9A35DE6362C5.jpg",
         "full":  "images/full/Messenger_creation_A7214841-A69B-4ECB-9CBC-9A35DE6362C5.jpeg",
@@ -1272,10 +2675,22 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-08 20:46:38",
         "ms":  1772977598500,
         "estimated":  true,
-        "driveId":  "1u4N36uM2UQW0N4GUW1xCITTzUWLof_WG"
+        "source":  "drive",
+        "index":  222
     },
     {
-        "index":  106,
+        "file":  "gp_20260308_220530_AF1QipOPoKFlzxDZNn.jpg",
+        "thumb":  "images/thumb/gp_20260308_220530_AF1QipOPoKFlzxDZNn.jpg",
+        "full":  "images/full/gp_20260308_220530_AF1QipOPoKFlzxDZNn.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-03-08 22:05:30",
+        "ms":  1772982330000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  223
+    },
+    {
         "file":  "Screenshot_2026-03-08-22-22-10-614_com.ss.android.ugc.trill.jpg",
         "thumb":  "images/thumb/Screenshot_2026-03-08-22-22-10-614_com.ss.android.ugc.trill.jpg",
         "full":  "images/full/Screenshot_2026-03-08-22-22-10-614_com.ss.android.ugc.trill.jpg",
@@ -1284,10 +2699,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-08 22:22:10",
         "ms":  1772983330000,
         "estimated":  false,
-        "driveId":  "1m7Lhcd_9Qk07V9MXUNatJ89VtSZD3W4q"
+        "source":  "drive",
+        "index":  224
     },
     {
-        "index":  107,
         "file":  "1796909828620.jpg",
         "thumb":  "images/thumb/1796909828620.jpg",
         "full":  "images/full/1796909828620.jpg",
@@ -1296,10 +2711,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-27 22:26:40",
         "ms":  1774625200000,
         "estimated":  false,
-        "driveId":  "12Sl_TzGDGkl9rLAXg7YjzEurBdTRGT0H"
+        "source":  "drive",
+        "index":  225
     },
     {
-        "index":  108,
         "file":  "1796909828634.jpg",
         "thumb":  "images/thumb/1796909828634.jpg",
         "full":  "images/full/1796909828634.jpg",
@@ -1308,10 +2723,142 @@ window.EIU_MEMORIES = [
         "date":  "2026-03-27 22:26:58",
         "ms":  1774625218000,
         "estimated":  false,
-        "driveId":  "1O7fXYLlDPnOOfWN8puv0BjuYyTGWlAY-"
+        "source":  "drive",
+        "index":  226
     },
     {
-        "index":  109,
+        "file":  "gp_20260403_172740_AF1QipPkCA8wSY4qYC.jpg",
+        "thumb":  "images/thumb/gp_20260403_172740_AF1QipPkCA8wSY4qYC.jpg",
+        "full":  "images/full/gp_20260403_172740_AF1QipPkCA8wSY4qYC.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-04-03 17:27:40",
+        "ms":  1775212060000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  227
+    },
+    {
+        "file":  "gp_20260403_172743_AF1QipNXl4b92kjvN6.jpg",
+        "thumb":  "images/thumb/gp_20260403_172743_AF1QipNXl4b92kjvN6.jpg",
+        "full":  "images/full/gp_20260403_172743_AF1QipNXl4b92kjvN6.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-04-03 17:27:43",
+        "ms":  1775212063000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  228
+    },
+    {
+        "file":  "gp_20260426_214134_AF1QipPoElWEq3HqTk.jpg",
+        "thumb":  "images/thumb/gp_20260426_214134_AF1QipPoElWEq3HqTk.jpg",
+        "full":  "images/full/gp_20260426_214134_AF1QipPoElWEq3HqTk.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-04-26 21:41:34",
+        "ms":  1777214494000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  229
+    },
+    {
+        "file":  "gp_20260502_175555_AF1QipPq3ffWrlEgt0.jpg",
+        "thumb":  "images/thumb/gp_20260502_175555_AF1QipPq3ffWrlEgt0.jpg",
+        "full":  "images/full/gp_20260502_175555_AF1QipPq3ffWrlEgt0.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-05-02 17:55:55",
+        "ms":  1777719355000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  230
+    },
+    {
+        "file":  "gp_20260503_144913_AF1QipPsICPY0KQY2i.jpg",
+        "thumb":  "images/thumb/gp_20260503_144913_AF1QipPsICPY0KQY2i.jpg",
+        "full":  "images/full/gp_20260503_144913_AF1QipPsICPY0KQY2i.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-05-03 14:49:13",
+        "ms":  1777794553000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  231
+    },
+    {
+        "file":  "gp_20260503_144918_AF1QipMPDyZgvyKzic.jpg",
+        "thumb":  "images/thumb/gp_20260503_144918_AF1QipMPDyZgvyKzic.jpg",
+        "full":  "images/full/gp_20260503_144918_AF1QipMPDyZgvyKzic.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-05-03 14:49:18",
+        "ms":  1777794558000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  232
+    },
+    {
+        "file":  "gp_20260503_145019_AF1QipO8dPSRiN9NyN.jpg",
+        "thumb":  "images/thumb/gp_20260503_145019_AF1QipO8dPSRiN9NyN.jpg",
+        "full":  "images/full/gp_20260503_145019_AF1QipO8dPSRiN9NyN.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-05-03 14:50:19",
+        "ms":  1777794619000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  233
+    },
+    {
+        "file":  "gp_20260503_145028_AF1QipPmSZfb0s2hve.jpg",
+        "thumb":  "images/thumb/gp_20260503_145028_AF1QipPmSZfb0s2hve.jpg",
+        "full":  "images/full/gp_20260503_145028_AF1QipPmSZfb0s2hve.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-05-03 14:50:28",
+        "ms":  1777794628000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  234
+    },
+    {
+        "file":  "gp_20260512_172638_AF1QipNMOEXfeoS1We.jpg",
+        "thumb":  "images/thumb/gp_20260512_172638_AF1QipNMOEXfeoS1We.jpg",
+        "full":  "images/full/gp_20260512_172638_AF1QipNMOEXfeoS1We.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-05-12 17:26:38",
+        "ms":  1778581598000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  235
+    },
+    {
+        "file":  "gp_20260512_225404_AF1QipMyP1CDgTnwAT.jpg",
+        "thumb":  "images/thumb/gp_20260512_225404_AF1QipMyP1CDgTnwAT.jpg",
+        "full":  "images/full/gp_20260512_225404_AF1QipMyP1CDgTnwAT.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-05-12 22:54:04",
+        "ms":  1778601244000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  236
+    },
+    {
+        "file":  "gp_20260607_221537_AF1QipNShkU4NdkFyN.jpg",
+        "thumb":  "images/thumb/gp_20260607_221537_AF1QipNShkU4NdkFyN.jpg",
+        "full":  "images/full/gp_20260607_221537_AF1QipNShkU4NdkFyN.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-06-07 22:15:37",
+        "ms":  1780845337000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  237
+    },
+    {
         "file":  "IMG_20260607_223159.jpg",
         "thumb":  "images/thumb/IMG_20260607_223159.jpg",
         "full":  "images/full/IMG_20260607_223159.jpg",
@@ -1320,10 +2867,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-06-07 22:31:59",
         "ms":  1780846319000,
         "estimated":  false,
-        "driveId":  "1rrN86d5UFV0HLRyoPf4WUV7TOIr8VwLa"
+        "source":  "drive",
+        "index":  238
     },
     {
-        "index":  110,
         "file":  "IMG_20260607_223201.jpg",
         "thumb":  "images/thumb/IMG_20260607_223201.jpg",
         "full":  "images/full/IMG_20260607_223201.jpg",
@@ -1332,10 +2879,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-06-07 22:32:01",
         "ms":  1780846321000,
         "estimated":  false,
-        "driveId":  "1RhH_j66S3WvkI5Zq1J9xr1ryAXWYynAs"
+        "source":  "drive",
+        "index":  239
     },
     {
-        "index":  111,
         "file":  "IMG_20260607_223202.jpg",
         "thumb":  "images/thumb/IMG_20260607_223202.jpg",
         "full":  "images/full/IMG_20260607_223202.jpg",
@@ -1344,10 +2891,178 @@ window.EIU_MEMORIES = [
         "date":  "2026-06-07 22:32:02",
         "ms":  1780846322000,
         "estimated":  false,
-        "driveId":  "1TvELMTPqvuJzuLZ05IbPK5kd5z4e70Lg"
+        "source":  "drive",
+        "index":  240
     },
     {
-        "index":  112,
+        "file":  "gp_20260607_223203_AF1QipMhao6pGZ_meU.jpg",
+        "thumb":  "images/thumb/gp_20260607_223203_AF1QipMhao6pGZ_meU.jpg",
+        "full":  "images/full/gp_20260607_223203_AF1QipMhao6pGZ_meU.jpg",
+        "w":  1600,
+        "h":  2133,
+        "date":  "2026-06-07 22:32:03",
+        "ms":  1780846323000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  241
+    },
+    {
+        "file":  "gp_20260607_223204_AF1QipMSqYv3oY7IBR.jpg",
+        "thumb":  "images/thumb/gp_20260607_223204_AF1QipMSqYv3oY7IBR.jpg",
+        "full":  "images/full/gp_20260607_223204_AF1QipMSqYv3oY7IBR.jpg",
+        "w":  1080,
+        "h":  1920,
+        "date":  "2026-06-07 22:32:04",
+        "ms":  1780846324000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  242
+    },
+    {
+        "file":  "gp_20260618_131107_AF1QipOVErwjlm4Af2.jpg",
+        "thumb":  "images/thumb/gp_20260618_131107_AF1QipOVErwjlm4Af2.jpg",
+        "full":  "images/full/gp_20260618_131107_AF1QipOVErwjlm4Af2.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-06-18 13:11:07",
+        "ms":  1781763067000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  243
+    },
+    {
+        "file":  "gp_20260618_131455_AF1QipN3vI7UXICyEY.jpg",
+        "thumb":  "images/thumb/gp_20260618_131455_AF1QipN3vI7UXICyEY.jpg",
+        "full":  "images/full/gp_20260618_131455_AF1QipN3vI7UXICyEY.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-06-18 13:14:55",
+        "ms":  1781763295000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  244
+    },
+    {
+        "file":  "gp_20260619_165331_AF1QipNUNM4S0U6STC.jpg",
+        "thumb":  "images/thumb/gp_20260619_165331_AF1QipNUNM4S0U6STC.jpg",
+        "full":  "images/full/gp_20260619_165331_AF1QipNUNM4S0U6STC.jpg",
+        "w":  1600,
+        "h":  2131,
+        "date":  "2026-06-19 16:53:31",
+        "ms":  1781862811104,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  245
+    },
+    {
+        "file":  "gp_20260619_165337_AF1QipPsUNNUAbtH9f.jpg",
+        "thumb":  "images/thumb/gp_20260619_165337_AF1QipPsUNNUAbtH9f.jpg",
+        "full":  "images/full/gp_20260619_165337_AF1QipPsUNNUAbtH9f.jpg",
+        "w":  1600,
+        "h":  2131,
+        "date":  "2026-06-19 16:53:37",
+        "ms":  1781862817414,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  246
+    },
+    {
+        "file":  "gp_20260619_220302_AF1QipOrHj5b5tm4a7.jpg",
+        "thumb":  "images/thumb/gp_20260619_220302_AF1QipOrHj5b5tm4a7.jpg",
+        "full":  "images/full/gp_20260619_220302_AF1QipOrHj5b5tm4a7.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-06-19 22:03:02",
+        "ms":  1781881382000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  247
+    },
+    {
+        "file":  "gp_20260619_220407_AF1QipPEJ5A057TuDj.jpg",
+        "thumb":  "images/thumb/gp_20260619_220407_AF1QipPEJ5A057TuDj.jpg",
+        "full":  "images/full/gp_20260619_220407_AF1QipPEJ5A057TuDj.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-06-19 22:04:07",
+        "ms":  1781881447000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  248
+    },
+    {
+        "file":  "gp_20260727_221438_AF1QipMV0qFzfHEU9s.jpg",
+        "thumb":  "images/thumb/gp_20260727_221438_AF1QipMV0qFzfHEU9s.jpg",
+        "full":  "images/full/gp_20260727_221438_AF1QipMV0qFzfHEU9s.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-07-27 22:14:38",
+        "ms":  1785165278000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  249
+    },
+    {
+        "file":  "gp_20260727_221442_AF1QipOU17uJ1fOGtE.jpg",
+        "thumb":  "images/thumb/gp_20260727_221442_AF1QipOU17uJ1fOGtE.jpg",
+        "full":  "images/full/gp_20260727_221442_AF1QipOU17uJ1fOGtE.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-07-27 22:14:42",
+        "ms":  1785165282000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  250
+    },
+    {
+        "file":  "gp_20260727_221443_AF1QipPvSR_ZYzJ1iK.jpg",
+        "thumb":  "images/thumb/gp_20260727_221443_AF1QipPvSR_ZYzJ1iK.jpg",
+        "full":  "images/full/gp_20260727_221443_AF1QipPvSR_ZYzJ1iK.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-07-27 22:14:43",
+        "ms":  1785165283000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  251
+    },
+    {
+        "file":  "gp_20260727_221445_AF1QipMjPBJS6xAZPv.jpg",
+        "thumb":  "images/thumb/gp_20260727_221445_AF1QipMjPBJS6xAZPv.jpg",
+        "full":  "images/full/gp_20260727_221445_AF1QipMjPBJS6xAZPv.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-07-27 22:14:45",
+        "ms":  1785165285000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  252
+    },
+    {
+        "file":  "gp_20260728_213448_AF1QipOGDcyWHbCw57.jpg",
+        "thumb":  "images/thumb/gp_20260728_213448_AF1QipOGDcyWHbCw57.jpg",
+        "full":  "images/full/gp_20260728_213448_AF1QipOGDcyWHbCw57.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-07-28 21:34:48",
+        "ms":  1785249288000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  253
+    },
+    {
+        "file":  "gp_20260822_194532_AF1QipNulW3rS8zlj5.jpg",
+        "thumb":  "images/thumb/gp_20260822_194532_AF1QipNulW3rS8zlj5.jpg",
+        "full":  "images/full/gp_20260822_194532_AF1QipNulW3rS8zlj5.jpg",
+        "w":  1216,
+        "h":  1622,
+        "date":  "2026-08-22 19:45:32",
+        "ms":  1787402732000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  254
+    },
+    {
         "file":  "IMG_20260822_202009.jpg",
         "thumb":  "images/thumb/IMG_20260822_202009.jpg",
         "full":  "images/full/IMG_20260822_202009.jpg",
@@ -1356,10 +3071,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-08-22 20:20:09",
         "ms":  1787404809000,
         "estimated":  false,
-        "driveId":  "1l4rnAExhA8QLFx2NVYmbv5ts-hD2Wy26"
+        "source":  "drive",
+        "index":  255
     },
     {
-        "index":  113,
         "file":  "IMG_20260822_202010.jpg",
         "thumb":  "images/thumb/IMG_20260822_202010.jpg",
         "full":  "images/full/IMG_20260822_202010.jpg",
@@ -1368,10 +3083,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-08-22 20:20:10",
         "ms":  1787404810000,
         "estimated":  false,
-        "driveId":  "1K2joWitCL6FSTSzLgBrVFD2-6nUtkEnQ"
+        "source":  "drive",
+        "index":  256
     },
     {
-        "index":  114,
         "file":  "file_000000008444820eb676f533849f4999.png",
         "thumb":  "images/thumb/file_000000008444820eb676f533849f4999.jpg",
         "full":  "images/full/file_000000008444820eb676f533849f4999.png",
@@ -1380,10 +3095,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-09-02 04:57:14",
         "ms":  1788299834333,
         "estimated":  true,
-        "driveId":  "1zyiRmoXK4DwDmbrNiRgHbWVJa6BZXmp8"
+        "source":  "drive",
+        "index":  257
     },
     {
-        "index":  115,
         "file":  "file_0000000088bc81fd9cc425108f315781.png",
         "thumb":  "images/thumb/file_0000000088bc81fd9cc425108f315781.jpg",
         "full":  "images/full/file_0000000088bc81fd9cc425108f315781.png",
@@ -1392,10 +3107,46 @@ window.EIU_MEMORIES = [
         "date":  "2026-09-12 13:34:19",
         "ms":  1789194859667,
         "estimated":  true,
-        "driveId":  "1a6aXKfXUl3Yvhb1WU780yi5Fudo73ScF"
+        "source":  "drive",
+        "index":  258
     },
     {
-        "index":  116,
+        "file":  "gp_20260913_221344_AF1QipM8dFKmPnSI00.jpg",
+        "thumb":  "images/thumb/gp_20260913_221344_AF1QipM8dFKmPnSI00.jpg",
+        "full":  "images/full/gp_20260913_221344_AF1QipM8dFKmPnSI00.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-09-13 22:13:44",
+        "ms":  1789312424000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  259
+    },
+    {
+        "file":  "gp_20260913_223957_AF1QipPliGpBmjXZJz.jpg",
+        "thumb":  "images/thumb/gp_20260913_223957_AF1QipPliGpBmjXZJz.jpg",
+        "full":  "images/full/gp_20260913_223957_AF1QipPliGpBmjXZJz.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-09-13 22:39:57",
+        "ms":  1789313997000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  260
+    },
+    {
+        "file":  "gp_20260922_161159_AF1QipMutyMZHKmE-4.jpg",
+        "thumb":  "images/thumb/gp_20260922_161159_AF1QipMutyMZHKmE-4.jpg",
+        "full":  "images/full/gp_20260922_161159_AF1QipMutyMZHKmE-4.jpg",
+        "w":  1600,
+        "h":  1200,
+        "date":  "2026-09-22 16:11:59",
+        "ms":  1790068319283,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  261
+    },
+    {
         "file":  "IMG_20260922_220634.jpg",
         "thumb":  "images/thumb/IMG_20260922_220634.jpg",
         "full":  "images/full/IMG_20260922_220634.jpg",
@@ -1404,10 +3155,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-09-22 22:06:34",
         "ms":  1790089594000,
         "estimated":  false,
-        "driveId":  "1b_JNZ9um5LkMUhBwyX1j_iHziVJfcEC1"
+        "source":  "drive",
+        "index":  262
     },
     {
-        "index":  117,
         "file":  "IMG_20260922_221125.jpg",
         "thumb":  "images/thumb/IMG_20260922_221125.jpg",
         "full":  "images/full/IMG_20260922_221125.jpg",
@@ -1416,10 +3167,58 @@ window.EIU_MEMORIES = [
         "date":  "2026-09-22 22:11:25",
         "ms":  1790089885000,
         "estimated":  false,
-        "driveId":  "1PDirOFTnVVt_sYTkOXzK-vUy2RwDy3ie"
+        "source":  "drive",
+        "index":  263
     },
     {
-        "index":  118,
+        "file":  "gp_20260927_160703_AF1QipO_XHHCV1pQke.jpg",
+        "thumb":  "images/thumb/gp_20260927_160703_AF1QipO_XHHCV1pQke.jpg",
+        "full":  "images/full/gp_20260927_160703_AF1QipO_XHHCV1pQke.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-09-27 16:07:03",
+        "ms":  1790500023000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  264
+    },
+    {
+        "file":  "gp_20260927_160743_AF1QipPBc3Q3DqoytZ.jpg",
+        "thumb":  "images/thumb/gp_20260927_160743_AF1QipPBc3Q3DqoytZ.jpg",
+        "full":  "images/full/gp_20260927_160743_AF1QipPBc3Q3DqoytZ.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-09-27 16:07:43",
+        "ms":  1790500063000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  265
+    },
+    {
+        "file":  "gp_20261025_202214_AF1QipPvoXBRiX5yKM.jpg",
+        "thumb":  "images/thumb/gp_20261025_202214_AF1QipPvoXBRiX5yKM.jpg",
+        "full":  "images/full/gp_20261025_202214_AF1QipPvoXBRiX5yKM.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-10-25 20:22:14",
+        "ms":  1792934534000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  266
+    },
+    {
+        "file":  "gp_20261025_202226_AF1QipM0yX1KDCCI45.jpg",
+        "thumb":  "images/thumb/gp_20261025_202226_AF1QipM0yX1KDCCI45.jpg",
+        "full":  "images/full/gp_20261025_202226_AF1QipM0yX1KDCCI45.jpg",
+        "w":  1440,
+        "h":  3200,
+        "date":  "2026-10-25 20:22:26",
+        "ms":  1792934546000,
+        "estimated":  false,
+        "source":  "gphotos",
+        "index":  267
+    },
+    {
         "file":  "IMG_20261107_204724.jpg",
         "thumb":  "images/thumb/IMG_20261107_204724.jpg",
         "full":  "images/full/IMG_20261107_204724.jpg",
@@ -1428,10 +3227,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-11-07 20:47:24",
         "ms":  1794059244000,
         "estimated":  false,
-        "driveId":  "1ah3QR7BIFnVfVHizO8RCnGzui8y_L8fa"
+        "source":  "drive",
+        "index":  268
     },
     {
-        "index":  119,
         "file":  "IMG_20261107_212548.jpg",
         "thumb":  "images/thumb/IMG_20261107_212548.jpg",
         "full":  "images/full/IMG_20261107_212548.jpg",
@@ -1440,10 +3239,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-11-07 21:25:48",
         "ms":  1794061548000,
         "estimated":  false,
-        "driveId":  "18kyQkjoTrDtMDIpRF64Zss6ykvj95X1L"
+        "source":  "drive",
+        "index":  269
     },
     {
-        "index":  120,
         "file":  "Screenshot_2026-11-14-16-09-30-598_com.ss.android.ugc.trill.jpg",
         "thumb":  "images/thumb/Screenshot_2026-11-14-16-09-30-598_com.ss.android.ugc.trill.jpg",
         "full":  "images/full/Screenshot_2026-11-14-16-09-30-598_com.ss.android.ugc.trill.jpg",
@@ -1452,10 +3251,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-11-14 16:09:30",
         "ms":  1794647370000,
         "estimated":  false,
-        "driveId":  "1PjxtADCMR5RNpp_zFyhIKbf5jMIDU7tl"
+        "source":  "drive",
+        "index":  270
     },
     {
-        "index":  121,
         "file":  "Screenshot_2026-11-14-22-06-03-462_com.ss.android.ugc.trill.jpg",
         "thumb":  "images/thumb/Screenshot_2026-11-14-22-06-03-462_com.ss.android.ugc.trill.jpg",
         "full":  "images/full/Screenshot_2026-11-14-22-06-03-462_com.ss.android.ugc.trill.jpg",
@@ -1464,10 +3263,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-11-14 22:06:03",
         "ms":  1794668763000,
         "estimated":  false,
-        "driveId":  "1hHQ2hVE3LvebpS7pL6W-Ei4tuno2LktO"
+        "source":  "drive",
+        "index":  271
     },
     {
-        "index":  122,
         "file":  "Screenshot_2026-11-14-22-06-07-314_com.ss.android.ugc.trill_1794668928016edit.jpg",
         "thumb":  "images/thumb/Screenshot_2026-11-14-22-06-07-314_com.ss.android.ugc.trill_1794668928016edit.jpg",
         "full":  "images/full/Screenshot_2026-11-14-22-06-07-314_com.ss.android.ugc.trill_1794668928016edit.jpg",
@@ -1476,10 +3275,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-11-14 22:06:07",
         "ms":  1794668767000,
         "estimated":  false,
-        "driveId":  "1TGqlnPTAv1bR6pJtqmehVYyJTQZjWerW"
+        "source":  "drive",
+        "index":  272
     },
     {
-        "index":  123,
         "file":  "Screenshot_2026-11-17-16-41-44-270_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2026-11-17-16-41-44-270_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2026-11-17-16-41-44-270_com.facebook.orca.jpg",
@@ -1488,10 +3287,10 @@ window.EIU_MEMORIES = [
         "date":  "2026-11-17 16:41:44",
         "ms":  1794908504000,
         "estimated":  false,
-        "driveId":  "1uEUyZPDqkppY5Kmqs7W_ukcD_4ovHi9p"
+        "source":  "drive",
+        "index":  273
     },
     {
-        "index":  124,
         "file":  "Screenshot_2026-11-17-16-42-04-868_com.facebook.orca.jpg",
         "thumb":  "images/thumb/Screenshot_2026-11-17-16-42-04-868_com.facebook.orca.jpg",
         "full":  "images/full/Screenshot_2026-11-17-16-42-04-868_com.facebook.orca.jpg",
@@ -1500,6 +3299,7 @@ window.EIU_MEMORIES = [
         "date":  "2026-11-17 16:42:04",
         "ms":  1794908524000,
         "estimated":  false,
-        "driveId":  "11JrLi47WmXTfe2eQ7LnoK6jq3KrvkxlV"
+        "source":  "drive",
+        "index":  274
     }
 ];

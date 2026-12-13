@@ -382,9 +382,9 @@
     timelineLine: null,
     timelineGeo: null,
     timelineCurve: null,
-    timelineSampleCount: 520,
+    timelineSampleCount: 950,
     pulses: null,
-    pulseCount: 28,
+    pulseCount: 40,
     pulseOffsets: []
   };
 
@@ -569,12 +569,12 @@
     scene.add(constellationSystem.group);
 
     const specs = [
-      { name: "Chòm Sao Thiên Hà", az: 0.4, el: 0.48, dist: 255, color: "#7be2ff" },
-      { name: "Tinh Tú Bình Minh", az: 1.5, el: -0.32, dist: 272, color: "#ffd48a" },
-      { name: "Chòm Sao Ký Ức", az: 2.6, el: 0.36, dist: 248, color: "#d5a6ff" },
-      { name: "Vành Đai Cực Quang", az: 3.7, el: -0.45, dist: 280, color: "#80ffdb" },
-      { name: "Chòm Sao Ngân Hà", az: 4.8, el: 0.52, dist: 265, color: "#ff9ed2" },
-      { name: "Tinh Tú Hừng Đông", az: 5.7, el: -0.22, dist: 250, color: "#9ec5ff" }
+      { name: "Chòm Sao Thiên Hà", az: 0.4, el: 0.48, dist: 315, color: "#7be2ff" },
+      { name: "Tinh Tú Bình Minh", az: 1.5, el: -0.32, dist: 332, color: "#ffd48a" },
+      { name: "Chòm Sao Ký Ức", az: 2.6, el: 0.36, dist: 308, color: "#d5a6ff" },
+      { name: "Vành Đai Cực Quang", az: 3.7, el: -0.45, dist: 340, color: "#80ffdb" },
+      { name: "Chòm Sao Ngân Hà", az: 4.8, el: 0.52, dist: 325, color: "#ff9ed2" },
+      { name: "Tinh Tú Hừng Đông", az: 5.7, el: -0.22, dist: 310, color: "#9ec5ff" }
     ];
 
     specs.forEach((spec) => {
@@ -868,7 +868,9 @@
     const total = MEMORIES.length;
     if (total === 0) return;
 
-    dom.brandSub.textContent = `Drive / Eiu · ${total} vì sao ảnh · 2024 — 2026`;
+    const minYear = getYearStr(MEMORIES[0].ms) || "2023";
+    const maxYear = getYearStr(MEMORIES[total - 1].ms) || "2026";
+    dom.brandSub.textContent = `Drive & Photos · ${total} vì sao ảnh · ${minYear} — ${maxYear}`;
 
     const starPos = new Float32Array(total * 3);
     const starCol = new Float32Array(total * 3);
@@ -882,8 +884,8 @@
       const t = total > 1 ? idx / (total - 1) : 0;
       // Wide 3D cosmic spiral orbiting outside the Black Hole with generous spacing
       const angle = idx * 0.78 - Math.PI * 0.35;
-      const radius = 65 + t * 210 + Math.sin(idx * 0.9) * 14;
-      const y = (t - 0.5) * 165 + Math.cos(idx * 0.65) * 24;
+      const radius = 65 + t * 245 + Math.sin(idx * 0.9) * 14;
+      const y = (t - 0.5) * 195 + Math.cos(idx * 0.65) * 26;
       const x = Math.cos(angle) * radius;
       const z = Math.sin(angle) * radius;
 
@@ -920,7 +922,7 @@
       imgEl.className = "photo-node-img";
       imgEl.src = item.thumb;
       imgEl.alt = formatDateVN(item.ms);
-      imgEl.loading = idx < 40 ? "eager" : "lazy";
+      imgEl.loading = idx < 25 ? "eager" : "lazy";
       imgEl.decoding = "async";
 
       const dateEl = document.createElement("span");
