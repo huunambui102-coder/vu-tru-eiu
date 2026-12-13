@@ -3,7 +3,7 @@
 
   const IS_MOBILE = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 720;
   function getDefaultCamRadius() {
-    return window.innerWidth < window.innerHeight ? 275 : 215;
+    return window.innerWidth < window.innerHeight ? 210 : 198;
   }
   const DEFAULT_CAM_RADIUS = getDefaultCamRadius();
 
@@ -628,7 +628,8 @@
     scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x03040b, 0.00078);
 
-    camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.5, 2600);
+    const initFov = window.innerWidth < window.innerHeight ? 62 : 56;
+    camera = new THREE.PerspectiveCamera(initFov, window.innerWidth / window.innerHeight, 0.5, 2600);
     updateCameraFromOrbit(1);
 
     buildStarfield();
@@ -1268,8 +1269,8 @@
       cardEl.className = "photo-node-card";
 
       const aspect = item.w && item.h ? item.w / item.h : 0.75;
-      const baseH = IS_MOBILE ? 56 : 84;
-      const baseW = clamp(Math.round(baseH * aspect), IS_MOBILE ? 38 : 54, IS_MOBILE ? 84 : 122);
+      const baseH = IS_MOBILE ? 94 : 112;
+      const baseW = clamp(Math.round(baseH * aspect), IS_MOBILE ? 64 : 74, IS_MOBILE ? 140 : 168);
       cardEl.style.width = `${baseW}px`;
       cardEl.style.height = `${baseH}px`;
 
@@ -1828,10 +1829,10 @@
     if (withChime) audio.playSelectChime(clampedIdx);
 
     if (flyCamera && state.phase === "cosmos") {
-      camCtrl.targetLookAt.copy(node.basePos).multiplyScalar(0.84);
-      camCtrl.targetTheta = Math.atan2(node.basePos.z, node.basePos.x) + 0.18;
+      camCtrl.targetLookAt.copy(node.basePos).multiplyScalar(0.86);
+      camCtrl.targetTheta = Math.atan2(node.basePos.z, node.basePos.x) + 0.16;
       camCtrl.targetPhi = clamp(1.22 - node.basePos.y * 0.003, 0.72, 1.85);
-      camCtrl.targetRadius = clamp(node.basePos.length() * 0.16 + (IS_MOBILE ? 64 : 54), 52, 98);
+      camCtrl.targetRadius = clamp(node.basePos.length() * 0.12 + (IS_MOBILE ? 44 : 46), 42, 76);
       camCtrl.userInteractedRecently = performance.now();
     }
 
@@ -2095,7 +2096,7 @@
       const yearMatches = state.yearFilter === "all" || n.yearStr === state.yearFilter;
       if (!yearMatches && !isActive) continue;
 
-      const scale = clamp((IS_MOBILE ? 64 : 88) / Math.max(dist, 22), 0.34, 1.22);
+      const scale = clamp((IS_MOBILE ? 108 : 118) / Math.max(dist, 26), 0.54, 1.38);
       const halfW = (n.cardW * scale) * 0.5;
       const halfH = ((n.cardH + 14) * scale) * 0.5;
 
@@ -2118,25 +2119,29 @@
     });
 
     const maxCards = IS_MOBILE ? 70 : 95;
-    const overlapFactor = IS_MOBILE ? 0.54 : 0.72;
-    const pad = IS_MOBILE ? 2 : 8;
     const placed = [];
 
     for (let k = 0; k < candidates.length && placed.length < maxCards; k++) {
       const c = candidates[k];
 
       // Keep top HUD and bottom timeline bar zones clear on mobile
-      if (IS_MOBILE && (c.sy < 98 || c.sy > h - 88)) {
+      if (IS_MOBILE && (c.sy < 92 || c.sy > h - 108)) {
         if (!c.isActive) continue;
       }
+
+      // Tier 1 (nearest 16 foreground cards): clear non-overlapping breathing room
+      // Tier 2 (remaining up to 70 cards): compact depth clustering so all remain visible
+      const isTier1 = placed.length < (IS_MOBILE ? 14 : 22);
+      const factor = isTier1 ? (IS_MOBILE ? 0.62 : 0.72) : (IS_MOBILE ? 0.36 : 0.48);
+      const pad = isTier1 ? (IS_MOBILE ? 8 : 12) : 0;
 
       let overlaps = false;
       if (!c.isActive) {
         for (let p = 0; p < placed.length; p++) {
           const other = placed[p];
           if (
-            Math.abs(c.sx - other.sx) < (c.halfW + other.halfW) * overlapFactor + pad &&
-            Math.abs(c.sy - other.sy) < (c.halfH + other.halfH) * overlapFactor + pad
+            Math.abs(c.sx - other.sx) < (c.halfW + other.halfW) * factor + pad &&
+            Math.abs(c.sy - other.sy) < (c.halfH + other.halfH) * factor + pad
           ) {
             overlaps = true;
             break;
@@ -2146,13 +2151,13 @@
       if (overlaps) continue;
 
       placed.push(c);
-      const fadeStart = IS_MOBILE ? 185 : 250;
+      const fadeStart = IS_MOBILE ? 165 : 235;
       const opacity = c.isActive ? 1 : distOpacity(c.dist, fadeStart);
       c.n.el.classList.remove("is-dimmed");
       c.n.el.style.display = "flex";
       c.n.el.style.opacity = opacity.toFixed(3);
       c.n.el.style.zIndex = String(c.isActive ? 9999 : Math.max(1, Math.round(9000 - c.dist * 10)));
-      c.n.dateEl.style.display = (c.dist < (IS_MOBILE ? 142 : 182) || c.isActive) ? "block" : "none";
+      c.n.dateEl.style.display = (c.dist < (IS_MOBILE ? 128 : 175) || c.isActive) ? "block" : "none";
       c.n.el.style.transform = `translate3d(${c.sx.toFixed(1)}px, ${c.sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${c.scale.toFixed(3)})`;
     }
   }
@@ -2500,6 +2505,7 @@
   function bindEvents() {
     window.addEventListener("resize", () => {
       if (camera && renderer) {
+        camera.fov = window.innerWidth < window.innerHeight ? 62 : 56;
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);

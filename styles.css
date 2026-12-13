@@ -278,9 +278,26 @@ body.phase-white {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   pointer-events: none;
   transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.hud-brand-row {
+  display: contents;
+}
+
+.hud-quick-mobile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  order: 3;
+  pointer-events: auto;
+}
+
+.hud-actions {
+  order: 2;
+  margin-left: auto;
 }
 
 body.phase-collapsing .cosmic-hud-top,
@@ -1014,10 +1031,18 @@ body.phase-white .toast {
     gap: 6px;
   }
 
+  .hud-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+
   .hud-brand {
-    align-self: flex-start;
     padding: 5px 11px;
     gap: 8px;
+    min-width: 0;
   }
 
   .brand-halo {
@@ -1027,13 +1052,25 @@ body.phase-white .toast {
 
   .brand-title {
     font-size: 12px;
+    white-space: nowrap;
   }
 
   .brand-sub {
     font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-quick-mobile {
+    order: initial;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .hud-actions {
+    order: initial;
+    margin-left: 0;
     flex-wrap: nowrap;
     justify-content: flex-start;
     overflow-x: auto;
@@ -1052,20 +1089,23 @@ body.phase-white .toast {
   }
 
   .year-pill {
-    font-size: 11px;
-    padding: 5px 9px;
+    font-size: 11.5px;
+    padding: 5px 10px;
   }
 
   .hud-btn {
     flex-shrink: 0;
     height: 32px;
-    padding: 0 10px;
-    font-size: 11px;
+    padding: 0 11px;
+    font-size: 11.5px;
     white-space: nowrap;
   }
 
-  .hud-btn.icon-only {
+  .hud-btn.icon-only,
+  #btn-reset-view {
     width: 32px;
+    padding: 0;
+    justify-content: center;
   }
 
   .cosmos-telemetry {
@@ -1078,50 +1118,76 @@ body.phase-white .toast {
 
   .timeline-dock {
     bottom: max(10px, env(safe-area-inset-bottom));
-    width: calc(100vw - 16px);
-    padding: 7px 10px;
-    gap: 7px;
+    width: calc(100vw - 18px);
+    padding: 8px 12px 10px;
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas:
+      "track track track track"
+      "prev play readout next";
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .timeline-track-wrap {
+    grid-area: track;
+    width: 100%;
+    padding: 8px 2px 6px;
+  }
+
+  .timeline-scrubber {
+    height: 8px;
+  }
+
+  .timeline-thumb {
+    width: 18px;
+    height: 18px;
+  }
+
+  #btn-prev {
+    grid-area: prev;
+  }
+
+  #btn-voyage {
+    grid-area: play;
+  }
+
+  .timeline-readout {
+    grid-area: readout;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  #btn-next {
+    grid-area: next;
   }
 
   .dock-btn,
   .dock-play-btn {
-    width: 32px;
-    height: 32px;
-  }
-
-  .timeline-track-wrap {
-    min-width: 52px;
-    padding: 12px 0;
-  }
-
-  .timeline-thumb {
-    width: 16px;
-    height: 16px;
-  }
-
-  .timeline-readout {
-    gap: 5px;
-    font-size: 11px;
+    width: 36px;
+    height: 36px;
   }
 
   .dock-date {
-    padding: 3px 7px;
+    padding: 3px 9px;
   }
 
   .dock-index {
-    min-width: 40px;
+    min-width: auto;
   }
 
   .modal-card {
-    max-width: 94vw;
-    max-height: 82dvh;
+    max-width: 96vw;
+    max-height: 86dvh;
     gap: 10px;
   }
 
   #modal-img,
   #modal-video {
-    max-width: 90vw;
-    max-height: 62dvh;
+    max-width: 95vw;
+    max-height: 75dvh;
   }
 
   .modal-caption {
@@ -1130,21 +1196,25 @@ body.phase-white .toast {
     gap: 8px;
   }
 
+  .modal-name {
+    display: none;
+  }
+
   .modal-prev,
   .modal-next {
     top: auto;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    bottom: max(14px, env(safe-area-inset-bottom));
     transform: none;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
   }
 
   .modal-prev {
-    left: 20px;
+    left: 16px;
   }
 
   .modal-next {
-    right: 20px;
+    right: 16px;
   }
 
   .modal-prev:hover,
@@ -1155,8 +1225,8 @@ body.phase-white .toast {
   .modal-close {
     top: max(12px, env(safe-area-inset-top));
     right: 12px;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
   }
 
   .scroll-viewport {
