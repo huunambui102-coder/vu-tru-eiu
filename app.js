@@ -53,6 +53,7 @@
     modalPrev: document.getElementById("modal-prev"),
     modalNext: document.getElementById("modal-next"),
     modalImg: document.getElementById("modal-img"),
+    modalVideo: document.getElementById("modal-video"),
     modalDate: document.getElementById("modal-date"),
     modalSeq: document.getElementById("modal-seq"),
     modalName: document.getElementById("modal-name"),
@@ -155,6 +156,13 @@
     return Number.isNaN(d.getTime()) ? "" : String(d.getFullYear());
   }
 
+  function formatDuration(sec) {
+    const s = Math.max(1, Math.round(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${pad2(r)}`;
+  }
+
   function showToast(msg, duration = 2600) {
     clearTimeout(state.toastTimer);
     dom.toast.textContent = msg;
@@ -165,22 +173,78 @@
   }
 
   // ===========================
-  // Synthesized Cosmic Audio Engine
+  // Synthesized Cosmic Spatial Audio Engine
   // ===========================
   const audio = {
     ctx: null,
     enabled: false,
+    ducked: false,
     master: null,
+    dryBus: null,
+    reverbBus: null,
+    padBus: null,
+    padFilter: null,
+    padLfo: null,
     droneOscs: [],
+    sparkleTimer: null,
+    noiseBuffer: null,
 
     ensureContext() {
       if (this.ctx) return this.ctx;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
+
       this.master = this.ctx.createGain();
       this.master.gain.value = 0.0001;
-      this.master.connect(this.ctx.destination);
+
+      // Soft studio limiter/compressor to prevent clipping during Big Bang / Supernovas
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -14;
+      comp.knee.value = 18;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.25;
+      this.master.connect(comp);
+      comp.connect(this.ctx.destination);
+
+      this.dryBus = this.ctx.createGain();
+      this.dryBus.gain.value = 0.78;
+      this.dryBus.connect(this.master);
+
+      this.padBus = this.ctx.createGain();
+      this.padBus.gain.value = 0.85;
+      this.padBus.connect(this.dryBus);
+
+      // Synthesize lush 3.2s stereo space reverb impulse response
+      const rate = this.ctx.sampleRate;
+      const len = Math.floor(rate * 3.2);
+      const ir = this.ctx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = ir.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const decay = Math.pow(1 - i / len, 2.6);
+          const white = (Math.random() * 2 - 1) * decay;
+          lp = lp * 0.72 + white * 0.28;
+          data[i] = lp;
+        }
+      }
+      const convolver = this.ctx.createConvolver();
+      convolver.buffer = ir;
+      const wetGain = this.ctx.createGain();
+      wetGain.gain.value = 0.56;
+      convolver.connect(wetGain);
+      wetGain.connect(this.master);
+      this.reverbBus = convolver;
+
+      // Also build reusable filtered white-noise buffer for plasma/shockwave effects
+      const nLen = Math.floor(rate * 2.5);
+      const nBuf = this.ctx.createBuffer(1, nLen, rate);
+      const nData = nBuf.getChannelData(0);
+      for (let i = 0; i < nLen; i++) nData[i] = Math.random() * 2 - 1;
+      this.noiseBuffer = nBuf;
+
       return this.ctx;
     },
 
@@ -196,116 +260,229 @@
 
       if (this.enabled) {
         this.startAmbientPad();
+        this.startStarlightSparkles();
         this.master.gain.cancelScheduledValues(now);
-        this.master.gain.setTargetAtTime(0.28, now, 0.45);
-        showToast("Đã bật âm thanh vũ trụ");
+        this.master.gain.setTargetAtTime(0.36, now, 0.5);
+        showToast("Đã bật âm thanh không gian HD");
       } else {
         this.master.gain.cancelScheduledValues(now);
-        this.master.gain.setTargetAtTime(0.0001, now, 0.25);
+        this.master.gain.setTargetAtTime(0.0001, now, 0.28);
         showToast("Đã tắt âm thanh");
       }
       return this.enabled;
     },
 
+    duck(isDucked) {
+      if (!this.ctx || !this.padBus || !this.enabled) return;
+      this.ducked = isDucked;
+      const now = this.ctx.currentTime;
+      this.padBus.gain.cancelScheduledValues(now);
+      this.padBus.gain.setTargetAtTime(isDucked ? 0.1 : 0.85, now, 0.35);
+    },
+
     startAmbientPad() {
       if (this.droneOscs.length || !this.ctx) return;
-      const freqs = [65.41, 98.0, 146.83, 196.0]; // C2, G2, D3, G3
-      freqs.forEach((f, idx) => {
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 460;
+      filter.Q.value = 1.4;
+      filter.connect(this.padBus);
+      filter.connect(this.reverbBus);
+      this.padFilter = filter;
+
+      // Slow breathing LFO modulating the pad filter cutoff
+      const lfo = this.ctx.createOscillator();
+      const lfoGain = this.ctx.createGain();
+      lfo.type = "sine";
+      lfo.frequency.value = 0.085;
+      lfoGain.gain.value = 230;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      lfo.start();
+      this.padLfo = lfo;
+
+      // Rich Cmaj9 stereo-detuned pad voices (sub + fifth + ninth + major third)
+      const voices = [
+        { f: 65.41, detune: -4, type: "sine", gain: 0.16 },
+        { f: 65.41, detune: 5, type: "triangle", gain: 0.07 },
+        { f: 98.0, detune: -6, type: "triangle", gain: 0.08 },
+        { f: 146.83, detune: 6, type: "sine", gain: 0.075 },
+        { f: 164.81, detune: -5, type: "sine", gain: 0.06 },
+        { f: 246.94, detune: 7, type: "sine", gain: 0.045 }
+      ];
+
+      voices.forEach((v) => {
         const osc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
         const g = this.ctx.createGain();
-        osc.type = idx % 2 === 0 ? "sine" : "triangle";
-        osc.frequency.value = f;
-        filter.type = "lowpass";
-        filter.frequency.value = 340 + idx * 80;
-        g.gain.value = 0.075 / (idx + 1);
-        osc.connect(filter);
-        filter.connect(g);
-        g.connect(this.master);
+        osc.type = v.type;
+        osc.frequency.value = v.f;
+        osc.detune.value = v.detune;
+        g.gain.value = v.gain;
+        osc.connect(g);
+        g.connect(filter);
         osc.start();
         this.droneOscs.push({ osc, g });
       });
     },
 
-    playSupernova(intensity = 1) {
+    startStarlightSparkles() {
+      if (this.sparkleTimer) return;
+      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77, 1174.66];
+      this.sparkleTimer = setInterval(() => {
+        if (!this.enabled || !this.ctx || this.ducked || state.phase !== "cosmos") return;
+        const freq = scale[Math.floor(Math.random() * scale.length)];
+        this.playBellNote(freq, 0.032, 2.2);
+      }, 2600);
+    },
+
+    playBellNote(freq, peak = 0.045, dur = 1.6) {
       if (!this.enabled || !this.ctx) return;
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(160 * intensity, now);
-      osc.frequency.exponentialRampToValueAtTime(34, now + 0.85);
-      gain.gain.setValueAtTime(0.22 * clamp(intensity, 0.5, 1.4), now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       osc.connect(gain);
-      gain.connect(this.master);
+      gain.connect(this.dryBus);
+      gain.connect(this.reverbBus);
       osc.start(now);
-      osc.stop(now + 0.95);
+      osc.stop(now + dur + 0.05);
+    },
 
-      // Crystalline harmonic shimmer
-      const shimmer = this.ctx.createOscillator();
-      const sGain = this.ctx.createGain();
-      shimmer.type = "triangle";
-      shimmer.frequency.setValueAtTime(523.25 + Math.random() * 240, now);
-      shimmer.frequency.exponentialRampToValueAtTime(880, now + 0.55);
-      sGain.gain.setValueAtTime(0.06, now);
-      sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
-      shimmer.connect(sGain);
-      sGain.connect(this.master);
-      shimmer.start(now);
-      shimmer.stop(now + 0.65);
+    playSelectChime(idx) {
+      if (!this.enabled || !this.ctx) return;
+      const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      this.playBellNote(pentatonic[idx % pentatonic.length], 0.048, 1.3);
+    },
+
+    playSupernova(intensity = 1) {
+      if (!this.enabled || !this.ctx) return;
+      const now = this.ctx.currentTime;
+
+      // 1. Sub-bass impact
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(150 * intensity, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 1.15);
+      gain.gain.setValueAtTime(0.32 * clamp(intensity, 0.6, 1.35), now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
+      osc.connect(gain);
+      gain.connect(this.dryBus);
+      gain.connect(this.reverbBus);
+      osc.start(now);
+      osc.stop(now + 1.3);
+
+      // 2. Filtered plasma shockwave noise whoosh
+      if (this.noiseBuffer) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(900, now);
+        bp.frequency.exponentialRampToValueAtTime(180, now + 1.3);
+        bp.Q.value = 1.6;
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.18 * clamp(intensity, 0.6, 1.3), now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+        src.connect(bp);
+        bp.connect(nGain);
+        nGain.connect(this.reverbBus);
+        src.start(now);
+        src.stop(now + 1.4);
+      }
+
+      // 3. Crystalline harmonic shimmer chord
+      [523.25, 659.25, 987.77].forEach((f, k) => {
+        this.playBellNote(f * (0.98 + Math.random() * 0.04), 0.055 / (k * 0.4 + 1), 1.9);
+      });
     },
 
     playCollapseRumble() {
       if (!this.enabled || !this.ctx) return;
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(42, now);
-      osc.frequency.exponentialRampToValueAtTime(140, now + 3.6);
+      osc2.type = "triangle";
+      osc.frequency.setValueAtTime(38, now);
+      osc.frequency.exponentialRampToValueAtTime(145, now + 3.7);
+      osc2.frequency.setValueAtTime(57, now);
+      osc2.frequency.exponentialRampToValueAtTime(220, now + 3.7);
+
       const filter = this.ctx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(120, now);
-      filter.frequency.exponentialRampToValueAtTime(680, now + 3.6);
+      filter.Q.value = 4.2;
+      filter.frequency.setValueAtTime(110, now);
+      filter.frequency.exponentialRampToValueAtTime(920, now + 3.7);
+
       gain.gain.setValueAtTime(0.01, now);
-      gain.gain.linearRampToValueAtTime(0.3, now + 3.2);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 4.1);
+      gain.gain.linearRampToValueAtTime(0.32, now + 3.3);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 4.15);
+
       osc.connect(filter);
+      osc2.connect(filter);
       filter.connect(gain);
-      gain.connect(this.master);
+      gain.connect(this.dryBus);
+      gain.connect(this.reverbBus);
       osc.start(now);
+      osc2.start(now);
       osc.stop(now + 4.2);
+      osc2.stop(now + 4.2);
     },
 
     playBigBang() {
       if (!this.enabled || !this.ctx) return;
       const now = this.ctx.currentTime;
+
       const boom = this.ctx.createOscillator();
       const bGain = this.ctx.createGain();
       boom.type = "sine";
-      boom.frequency.setValueAtTime(140, now);
-      boom.frequency.exponentialRampToValueAtTime(24, now + 2.4);
-      bGain.gain.setValueAtTime(0.55, now);
-      bGain.gain.exponentialRampToValueAtTime(0.001, now + 2.6);
+      boom.frequency.setValueAtTime(155, now);
+      boom.frequency.exponentialRampToValueAtTime(22, now + 2.8);
+      bGain.gain.setValueAtTime(0.65, now);
+      bGain.gain.exponentialRampToValueAtTime(0.001, now + 2.95);
       boom.connect(bGain);
-      bGain.connect(this.master);
+      bGain.connect(this.dryBus);
+      bGain.connect(this.reverbBus);
       boom.start(now);
-      boom.stop(now + 2.7);
+      boom.stop(now + 3.0);
 
-      // Luminous chord on white rebirth
-      [261.63, 329.63, 392.0, 523.25].forEach((freq, i) => {
+      if (this.noiseBuffer) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(2800, now);
+        lp.frequency.exponentialRampToValueAtTime(220, now + 2.2);
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.38, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+        src.connect(lp);
+        lp.connect(nGain);
+        nGain.connect(this.reverbBus);
+        src.start(now);
+        src.stop(now + 2.4);
+      }
+
+      // Luminous ethereal major-9th choir/piano chord blooming into the white phase
+      [261.63, 329.63, 392.0, 493.88, 587.33, 783.99].forEach((freq, i) => {
         const chordOsc = this.ctx.createOscillator();
         const cGain = this.ctx.createGain();
-        chordOsc.type = "sine";
+        chordOsc.type = i % 2 === 0 ? "sine" : "triangle";
         chordOsc.frequency.value = freq;
-        cGain.gain.setValueAtTime(0.001, now + 0.5);
-        cGain.gain.linearRampToValueAtTime(0.075 / (i * 0.4 + 1), now + 1.4);
-        cGain.gain.exponentialRampToValueAtTime(0.001, now + 5.0);
+        cGain.gain.setValueAtTime(0.001, now + 0.45);
+        cGain.gain.linearRampToValueAtTime(0.085 / (i * 0.32 + 1), now + 1.55);
+        cGain.gain.exponentialRampToValueAtTime(0.001, now + 6.2);
         chordOsc.connect(cGain);
-        cGain.connect(this.master);
-        chordOsc.start(now + 0.45);
-        chordOsc.stop(now + 5.1);
+        cGain.connect(this.reverbBus);
+        chordOsc.start(now + 0.42);
+        chordOsc.stop(now + 6.3);
       });
     }
   };
@@ -359,14 +536,26 @@
     points: null,
     basePos: null,
     pos: null,
-    count: IS_MOBILE ? 2800 : 5200
+    uniforms: { uTime: { value: 0 } },
+    count: IS_MOBILE ? 3200 : 5600
+  };
+
+  const milkyWaySystem = {
+    points: null,
+    basePos: null,
+    pos: null,
+    count: IS_MOBILE ? 1400 : 2600
+  };
+
+  const shootingStarSystem = {
+    items: [] // { line, pos, dir, speed, life, maxLife }
   };
 
   const nebulaSystem = {
     points: null,
     basePos: null,
     pos: null,
-    count: 320
+    count: 360
   };
 
   const constellationSystem = {
@@ -376,15 +565,17 @@
   };
 
   const photoSystem = {
-    nodes: [], // { index, item, basePos, pos, el, imgEl, dateEl, scale, yearStr }
+    nodes: [], // { index, item, basePos, pos, el, dateEl, cardW, cardH, yearStr }
     starCores: null,
     starCoreGeo: null,
     timelineLine: null,
     timelineGeo: null,
+    timelineBeads: null,
+    timelineBeadGeo: null,
     timelineCurve: null,
-    timelineSampleCount: 950,
+    timelineSampleCount: 1100,
     pulses: null,
-    pulseCount: 40,
+    pulseCount: 44,
     pulseOffsets: []
   };
 
@@ -427,51 +618,57 @@
 
     renderer = new THREE.WebGLRenderer({
       canvas: dom.canvas,
-      antialias: !IS_MOBILE,
+      antialias: true,
       powerPreference: "high-performance"
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.85 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x03040b, 1);
 
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x03040b, 0.00095);
+    scene.fog = new THREE.FogExp2(0x03040b, 0.00078);
 
-    camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.5, 2400);
+    camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.5, 2600);
     updateCameraFromOrbit(1);
 
     buildStarfield();
+    buildMilkyWayBand();
     buildNebulaClouds();
     buildInteractiveConstellations();
     buildBlackHole();
     buildPhotoTimelineConstellation();
     buildAutonomousBodies();
     buildBigBangParticles();
+    buildShootingStars();
   }
 
   // ===========================
-  // 1. 3D Starfield & Nebulae
+  // 1. 3D Twinkling Starfield, Milky Way & Nebulae
   // ===========================
   function buildStarfield() {
     const n = starSystem.count;
     const basePos = new Float32Array(n * 3);
     const pos = new Float32Array(n * 3);
     const colors = new Float32Array(n * 3);
+    const sizes = new Float32Array(n);
+    const phases = new Float32Array(n);
+    const speeds = new Float32Array(n);
 
     const palette = [
       new THREE.Color("#ffffff"),
-      new THREE.Color("#b8e1ff"),
-      new THREE.Color("#ffdca8"),
-      new THREE.Color("#d9c2ff"),
-      new THREE.Color("#ffb8d2")
+      new THREE.Color("#b8e4ff"),
+      new THREE.Color("#ffe2b5"),
+      new THREE.Color("#dcc6ff"),
+      new THREE.Color("#ffc2da"),
+      new THREE.Color("#9fe8ff")
     ];
 
     for (let i = 0; i < n; i++) {
-      const r = 165 + Math.pow(Math.random(), 0.7) * 560;
+      const r = 165 + Math.pow(Math.random(), 0.72) * 620;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       const x = r * Math.sin(phi) * Math.cos(theta);
-      const y = r * Math.cos(phi) * 0.78;
+      const y = r * Math.cos(phi) * 0.8;
       const z = r * Math.sin(phi) * Math.sin(theta);
 
       basePos[i * 3] = x;
@@ -482,24 +679,59 @@
       pos[i * 3 + 2] = z;
 
       const c = palette[Math.floor(Math.random() * palette.length)];
-      const bright = 0.55 + Math.random() * 0.45;
+      const bright = 0.65 + Math.random() * 0.35;
       colors[i * 3] = c.r * bright;
       colors[i * 3 + 1] = c.g * bright;
       colors[i * 3 + 2] = c.b * bright;
+
+      sizes[i] = Math.random() < 0.08 ? 4.4 + Math.random() * 4.2 : 1.4 + Math.random() * 2.5;
+      phases[i] = Math.random() * Math.PI * 2;
+      speeds[i] = 1.2 + Math.random() * 3.0;
     }
 
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geo.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    geo.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
+    geo.setAttribute("aSpeed", new THREE.BufferAttribute(speeds, 1));
 
-    const mat = new THREE.PointsMaterial({
-      size: 2.35,
-      map: textures.star,
-      vertexColors: true,
+    const mat = new THREE.ShaderMaterial({
+      uniforms: starSystem.uniforms,
       transparent: true,
-      opacity: 0.94,
       depthWrite: false,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        attribute vec3 aColor;
+        attribute float aSize;
+        attribute float aPhase;
+        attribute float aSpeed;
+        uniform float uTime;
+        varying vec3 vColor;
+        varying float vTwinkle;
+        void main() {
+          vColor = aColor;
+          vTwinkle = 0.7 + 0.3 * sin(uTime * aSpeed + aPhase);
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = aSize * vTwinkle * (320.0 / max(-mvPosition.z, 20.0));
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vTwinkle;
+        void main() {
+          vec2 uv = gl_PointCoord - vec2(0.5);
+          float d = length(uv);
+          if (d > 0.5) discard;
+          float core = exp(-d * 10.0);
+          float halo = smoothstep(0.5, 0.0, d) * 0.55;
+          float crossSpike = (exp(-abs(uv.x) * 26.0) + exp(-abs(uv.y) * 26.0)) * smoothstep(0.48, 0.0, d) * 0.28;
+          float alpha = clamp((core + halo + crossSpike) * vTwinkle, 0.0, 1.0);
+          vec3 finalCol = mix(vColor, vec3(1.0), core * 0.72);
+          gl_FragColor = vec4(finalCol, alpha);
+        }
+      `
     });
 
     const pts = new THREE.Points(geo, mat);
@@ -507,6 +739,97 @@
     starSystem.points = pts;
     starSystem.basePos = basePos;
     starSystem.pos = pos;
+  }
+
+  function buildMilkyWayBand() {
+    const n = milkyWaySystem.count;
+    const basePos = new Float32Array(n * 3);
+    const pos = new Float32Array(n * 3);
+    const colors = new Float32Array(n * 3);
+
+    const cCore = new THREE.Color("#ffdba6");
+    const cArm = new THREE.Color("#7bc5ff");
+    const cOuter = new THREE.Color("#b488ff");
+
+    const tiltX = 0.48;
+    const tiltZ = -0.32;
+    const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+    const cosZ = Math.cos(tiltZ), sinZ = Math.sin(tiltZ);
+
+    for (let i = 0; i < n; i++) {
+      const arm = i % 2;
+      const dist = 120 + Math.pow(Math.random(), 0.85) * 420;
+      const armAngle = arm * Math.PI + dist * 0.012 + (Math.random() - 0.5) * 0.95;
+      const spreadY = (Math.random() - 0.5) * (24 + dist * 0.08);
+
+      let x = Math.cos(armAngle) * dist;
+      let y = spreadY;
+      let z = Math.sin(armAngle) * dist;
+
+      // Tilt galaxy plane dramatically across the sky
+      const y1 = y * cosX - z * sinX;
+      const z1 = y * sinX + z * cosX;
+      const x2 = x * cosZ - y1 * sinZ;
+      const y2 = x * sinZ + y1 * cosZ;
+
+      basePos[i * 3] = x2;
+      basePos[i * 3 + 1] = y2;
+      basePos[i * 3 + 2] = z1;
+      pos[i * 3] = x2;
+      pos[i * 3 + 1] = y2;
+      pos[i * 3 + 2] = z1;
+
+      const t = clamp((dist - 120) / 420, 0, 1);
+      const col = t < 0.4 ? cCore.clone().lerp(cArm, t / 0.4) : cArm.clone().lerp(cOuter, (t - 0.4) / 0.6);
+      colors[i * 3] = col.r;
+      colors[i * 3 + 1] = col.g;
+      colors[i * 3 + 2] = col.b;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    const mat = new THREE.PointsMaterial({
+      size: 4.8,
+      map: textures.star,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.48,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const pts = new THREE.Points(geo, mat);
+    scene.add(pts);
+    milkyWaySystem.points = pts;
+    milkyWaySystem.basePos = basePos;
+    milkyWaySystem.pos = pos;
+  }
+
+  function buildShootingStars() {
+    for (let i = 0; i < 3; i++) {
+      const geo = new THREE.BufferGeometry();
+      const arr = new Float32Array(6);
+      geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+      const mat = new THREE.LineBasicMaterial({
+        color: i === 0 ? 0xffffff : i === 1 ? 0x9be7ff : 0xffdfab,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending
+      });
+      const line = new THREE.Line(geo, mat);
+      scene.add(line);
+      shootingStarSystem.items.push({
+        line,
+        mat,
+        arr,
+        pos: new THREE.Vector3(),
+        dir: new THREE.Vector3(),
+        speed: 220,
+        life: -Math.random() * 4,
+        maxLife: 1.15,
+        cooldown: 2 + Math.random() * 5
+      });
+    }
   }
 
   function buildNebulaClouds() {
@@ -723,12 +1046,12 @@
     blackHole.photonRing = new THREE.Mesh(photonGeo, photonMat);
     blackHole.group.add(blackHole.photonRing);
 
-    // 3. Swirling Accretion Disk Shader
+    // 3. Swirling Doppler-Beamed Accretion Disk Shader
     blackHole.diskUniforms = {
       uTime: { value: 0 },
       uBoost: { value: 1.0 }
     };
-    const diskGeo = new THREE.RingGeometry(7.2, 24.5, 128, 10);
+    const diskGeo = new THREE.RingGeometry(7.2, 26.5, 144, 14);
     const diskMat = new THREE.ShaderMaterial({
       uniforms: blackHole.diskUniforms,
       transparent: true,
@@ -762,27 +1085,41 @@
           return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
         }
 
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          for (int i = 0; i < 3; i++) {
+            v += a * noise(p);
+            p *= 2.04;
+            a *= 0.5;
+          }
+          return v;
+        }
+
         void main() {
           float r = length(vPos);
-          float normR = clamp((r - 7.2) / 17.3, 0.0, 1.0);
+          float normR = clamp((r - 7.2) / 19.3, 0.0, 1.0);
           float ang = atan(vPos.y, vPos.x);
 
-          float spin = uTime * (1.55 - normR * 0.85) * uBoost;
-          float swirl = ang + 11.0 / (r * 0.35) - spin;
+          float spin = uTime * (1.75 - normR * 0.95) * uBoost;
+          float swirl = ang + 12.0 / (r * 0.34) - spin;
 
-          float bands = 0.5 + 0.5 * sin(swirl * 3.0 + noise(vec2(r * 0.8, swirl)) * 4.5);
-          float fine = noise(vec2(r * 1.6 - uTime * 1.4, ang * 4.0 + spin));
+          float bands = 0.5 + 0.5 * sin(swirl * 3.0 + fbm(vec2(r * 0.75, swirl)) * 5.2);
+          float fine = fbm(vec2(r * 1.5 - uTime * 1.5, ang * 4.0 + spin));
+          float doppler = 0.78 + 0.42 * cos(ang - 0.55);
 
-          float radialMask = smoothstep(0.0, 0.08, normR) * (1.0 - smoothstep(0.32, 1.0, normR));
-          float intensity = radialMask * (0.45 + 0.55 * bands) * (0.62 + 0.48 * fine) * uBoost;
+          float radialMask = smoothstep(0.0, 0.06, normR) * (1.0 - smoothstep(0.28, 1.0, normR));
+          float intensity = radialMask * (0.42 + 0.58 * bands) * (0.58 + 0.52 * fine) * doppler * uBoost;
 
-          vec3 hotInner = vec3(1.0, 0.96, 0.86);
-          vec3 fieryMid = vec3(1.0, 0.55, 0.18);
-          vec3 cosmicOuter = vec3(0.42, 0.65, 1.0);
-          vec3 col = mix(hotInner, fieryMid, smoothstep(0.04, 0.45, normR));
-          col = mix(col, cosmicOuter, smoothstep(0.55, 0.96, normR));
+          vec3 hotInner = vec3(1.0, 0.97, 0.88);
+          vec3 fieryMid = vec3(1.0, 0.56, 0.18);
+          vec3 magentaRim = vec3(0.75, 0.42, 1.0);
+          vec3 cosmicOuter = vec3(0.38, 0.72, 1.0);
+          vec3 col = mix(hotInner, fieryMid, smoothstep(0.03, 0.38, normR));
+          col = mix(col, magentaRim, smoothstep(0.45, 0.72, normR));
+          col = mix(col, cosmicOuter, smoothstep(0.72, 0.98, normR));
 
-          gl_FragColor = vec4(col * intensity * 1.35, clamp(intensity * 1.15, 0.0, 1.0));
+          gl_FragColor = vec4(col * intensity * 1.45, clamp(intensity * 1.2, 0.0, 1.0));
         }
       `
     });
@@ -790,6 +1127,20 @@
     blackHole.disk.rotation.x = Math.PI * 0.42;
     blackHole.disk.rotation.y = 0.2;
     blackHole.group.add(blackHole.disk);
+
+    // Outer soft volumetric halo corona around Black Hole
+    const bhCorona = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: textures.spark,
+        color: 0xffaa55,
+        transparent: true,
+        opacity: 0.38,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    bhCorona.scale.set(44, 44, 1);
+    blackHole.group.add(bhCorona);
 
     // 4. Vertical Gravitational Lensing Halo (orthogonal bent light arch)
     const archGeo = new THREE.RingGeometry(7.4, 15.5, 96, 4);
@@ -868,9 +1219,13 @@
     const total = MEMORIES.length;
     if (total === 0) return;
 
+    const imgCount = MEMORIES.filter((m) => m.type !== "video").length;
+    const vidCount = total - imgCount;
     const minYear = getYearStr(MEMORIES[0].ms) || "2023";
     const maxYear = getYearStr(MEMORIES[total - 1].ms) || "2026";
-    dom.brandSub.textContent = `Drive & Photos · ${total} vì sao ảnh · ${minYear} — ${maxYear}`;
+    dom.brandSub.textContent = vidCount > 0
+      ? `Drive & Photos · ${imgCount} ảnh & ${vidCount} video · ${minYear} — ${maxYear}`
+      : `Drive & Photos · ${total} vì sao ảnh · ${minYear} — ${maxYear}`;
 
     const starPos = new Float32Array(total * 3);
     const starCol = new Float32Array(total * 3);
@@ -913,8 +1268,8 @@
       cardEl.className = "photo-node-card";
 
       const aspect = item.w && item.h ? item.w / item.h : 0.75;
-      const baseH = IS_MOBILE ? 78 : 88;
-      const baseW = clamp(Math.round(baseH * aspect), IS_MOBILE ? 48 : 54, IS_MOBILE ? 108 : 124);
+      const baseH = IS_MOBILE ? 56 : 84;
+      const baseW = clamp(Math.round(baseH * aspect), IS_MOBILE ? 38 : 54, IS_MOBILE ? 84 : 122);
       cardEl.style.width = `${baseW}px`;
       cardEl.style.height = `${baseH}px`;
 
@@ -930,13 +1285,19 @@
       dateEl.textContent = formatDateVN(item.ms);
 
       cardEl.appendChild(imgEl);
+      if (item.type === "video") {
+        const badge = document.createElement("span");
+        badge.className = "photo-node-video-badge";
+        badge.textContent = `▶ ${formatDuration(item.duration)}`;
+        cardEl.appendChild(badge);
+      }
       nodeEl.appendChild(cardEl);
       nodeEl.appendChild(dateEl);
       dom.photoLayer.appendChild(nodeEl);
 
       nodeEl.addEventListener("click", () => {
         if (state.phase !== "cosmos" || state.pointer.dragDist > 8) return;
-        selectMemory(idx, true);
+        selectMemory(idx, true, true);
         openPhotoModal(idx);
       });
 
@@ -999,12 +1360,29 @@
     const lineMat = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.58,
+      opacity: 0.72,
       blending: THREE.AdditiveBlending
     });
     photoSystem.timelineLine = new THREE.Line(lineGeo, lineMat);
     photoSystem.timelineGeo = lineGeo;
     scene.add(photoSystem.timelineLine);
+
+    // Secondary glowing particle ribbon along the timeline filament
+    const beadGeo = new THREE.BufferGeometry();
+    beadGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(linePos), 3));
+    beadGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(lineCol), 3));
+    const beadMat = new THREE.PointsMaterial({
+      size: 2.8,
+      map: textures.star,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    photoSystem.timelineBeads = new THREE.Points(beadGeo, beadMat);
+    photoSystem.timelineBeadGeo = beadGeo;
+    scene.add(photoSystem.timelineBeads);
 
     // Traveling Timeline Light Pulses gliding from oldest -> newest
     const pulseCount = photoSystem.pulseCount;
@@ -1318,16 +1696,10 @@
     dom.singularityFlash.style.opacity = "0";
     dom.singularityFlash.style.transition = "none";
 
-    // Restore starfield, nebulae, constellations, photo nodes, and black hole
-    const sPos = starSystem.pos;
-    const sBase = starSystem.basePos;
-    for (let i = 0; i < sPos.length; i++) sPos[i] = sBase[i];
-    starSystem.points.geometry.attributes.position.needsUpdate = true;
-
-    const nPos = nebulaSystem.pos;
-    const nBase = nebulaSystem.basePos;
-    for (let i = 0; i < nPos.length; i++) nPos[i] = nBase[i];
-    nebulaSystem.points.geometry.attributes.position.needsUpdate = true;
+    // Restore starfield, Milky Way, nebulae, constellations, photo nodes, and black hole
+    restoreParticleBuffer(starSystem);
+    restoreParticleBuffer(milkyWaySystem);
+    restoreParticleBuffer(nebulaSystem);
 
     constellationSystem.clusters.forEach((cl) => {
       cl.stars.forEach((s) => s.pos.copy(s.basePos));
@@ -1364,6 +1736,27 @@
   // ===========================
   // Buffer Sync Helpers
   // ===========================
+  function restoreParticleBuffer(sys) {
+    if (!sys.points) return;
+    for (let i = 0; i < sys.pos.length; i++) sys.pos[i] = sys.basePos[i];
+    sys.points.geometry.attributes.position.needsUpdate = true;
+  }
+
+  function collapseParticleBuffer(sys, cosA, sinA, shrink) {
+    if (!sys.points) return;
+    const pos = sys.pos;
+    const base = sys.basePos;
+    for (let i = 0; i < sys.count; i++) {
+      const bx = base[i * 3];
+      const by = base[i * 3 + 1];
+      const bz = base[i * 3 + 2];
+      pos[i * 3] = (bx * cosA - bz * sinA) * shrink;
+      pos[i * 3 + 1] = by * shrink;
+      pos[i * 3 + 2] = (bx * sinA + bz * cosA) * shrink;
+    }
+    sys.points.geometry.attributes.position.needsUpdate = true;
+  }
+
   function syncConstellationClusterBuffers(cl) {
     const ptAttr = cl.ptGeo.attributes.position;
     for (let i = 0; i < cl.stars.length; i++) {
@@ -1398,18 +1791,25 @@
 
     const sampled = photoSystem.timelineCurve.getPoints(photoSystem.timelineSampleCount - 1);
     const lineAttr = photoSystem.timelineGeo.attributes.position;
+    const beadAttr = photoSystem.timelineBeadGeo ? photoSystem.timelineBeadGeo.attributes.position : null;
     for (let i = 0; i < sampled.length; i++) {
       lineAttr.array[i * 3] = sampled[i].x;
       lineAttr.array[i * 3 + 1] = sampled[i].y;
       lineAttr.array[i * 3 + 2] = sampled[i].z;
+      if (beadAttr) {
+        beadAttr.array[i * 3] = sampled[i].x;
+        beadAttr.array[i * 3 + 1] = sampled[i].y;
+        beadAttr.array[i * 3 + 2] = sampled[i].z;
+      }
     }
     lineAttr.needsUpdate = true;
+    if (beadAttr) beadAttr.needsUpdate = true;
   }
 
   // ===========================
   // Timeline Selection & Camera Fly-To
   // ===========================
-  function selectMemory(idx, flyCamera = true) {
+  function selectMemory(idx, flyCamera = true, withChime = false) {
     if (!photoSystem.nodes.length) return;
     const clampedIdx = ((idx % photoSystem.nodes.length) + photoSystem.nodes.length) % photoSystem.nodes.length;
     state.activeIndex = clampedIdx;
@@ -1424,6 +1824,8 @@
     dom.timelineThumb.style.left = `${(ratio * 100).toFixed(2)}%`;
     dom.dockDate.textContent = formatDateVN(node.item.ms);
     dom.dockIndex.textContent = `${clampedIdx + 1} / ${photoSystem.nodes.length}`;
+
+    if (withChime) audio.playSelectChime(clampedIdx);
 
     if (flyCamera && state.phase === "cosmos") {
       camCtrl.targetLookAt.copy(node.basePos).multiplyScalar(0.84);
@@ -1481,14 +1883,38 @@
   function updateModalContent() {
     const node = photoSystem.nodes[state.activeIndex];
     if (!node) return;
-    dom.modalImg.src = node.item.full;
-    dom.modalDate.textContent = formatDateVN(node.item.ms, true);
-    dom.modalSeq.textContent = `Mốc #${state.activeIndex + 1} / ${photoSystem.nodes.length}`;
-    dom.modalName.textContent = node.item.file;
+    const item = node.item;
+
+    if (item.type === "video") {
+      dom.modalImg.classList.add("hidden");
+      dom.modalImg.removeAttribute("src");
+      dom.modalVideo.classList.remove("hidden");
+      dom.modalVideo.poster = item.thumb;
+      dom.modalVideo.src = item.video;
+      dom.modalVideo.play().catch(() => {});
+      audio.duck(true);
+    } else {
+      dom.modalVideo.pause();
+      dom.modalVideo.classList.add("hidden");
+      dom.modalVideo.removeAttribute("src");
+      dom.modalImg.classList.remove("hidden");
+      dom.modalImg.src = item.full;
+      audio.duck(false);
+    }
+
+    dom.modalDate.textContent = formatDateVN(item.ms, true);
+    dom.modalSeq.textContent = item.type === "video"
+      ? `Video #${state.activeIndex + 1} / ${photoSystem.nodes.length} · ${formatDuration(item.duration)}`
+      : `Mốc #${state.activeIndex + 1} / ${photoSystem.nodes.length}`;
+    dom.modalName.textContent = item.file;
   }
 
   function closePhotoModal() {
     state.modalOpen = false;
+    dom.modalVideo.pause();
+    dom.modalVideo.removeAttribute("src");
+    dom.modalVideo.load();
+    audio.duck(false);
     dom.photoModal.classList.remove("is-open");
     dom.photoModal.setAttribute("aria-hidden", "true");
   }
@@ -1669,9 +2095,9 @@
       const yearMatches = state.yearFilter === "all" || n.yearStr === state.yearFilter;
       if (!yearMatches && !isActive) continue;
 
-      const scale = clamp((IS_MOBILE ? 78 : 94) / Math.max(dist, 20), 0.44, 1.24);
+      const scale = clamp((IS_MOBILE ? 64 : 88) / Math.max(dist, 22), 0.34, 1.22);
       const halfW = (n.cardW * scale) * 0.5;
-      const halfH = ((n.cardH + 18) * scale) * 0.5;
+      const halfH = ((n.cardH + 14) * scale) * 0.5;
 
       candidates.push({
         n,
@@ -1691,15 +2117,16 @@
       return a.dist - b.dist;
     });
 
-    const maxCards = IS_MOBILE ? 14 : 26;
-    const pad = IS_MOBILE ? 18 : 22;
+    const maxCards = IS_MOBILE ? 70 : 95;
+    const overlapFactor = IS_MOBILE ? 0.54 : 0.72;
+    const pad = IS_MOBILE ? 2 : 8;
     const placed = [];
 
     for (let k = 0; k < candidates.length && placed.length < maxCards; k++) {
       const c = candidates[k];
 
       // Keep top HUD and bottom timeline bar zones clear on mobile
-      if (IS_MOBILE && (c.sy < 110 || c.sy > h - 102)) {
+      if (IS_MOBILE && (c.sy < 98 || c.sy > h - 88)) {
         if (!c.isActive) continue;
       }
 
@@ -1708,8 +2135,8 @@
         for (let p = 0; p < placed.length; p++) {
           const other = placed[p];
           if (
-            Math.abs(c.sx - other.sx) < c.halfW + other.halfW + pad &&
-            Math.abs(c.sy - other.sy) < c.halfH + other.halfH + pad
+            Math.abs(c.sx - other.sx) < (c.halfW + other.halfW) * overlapFactor + pad &&
+            Math.abs(c.sy - other.sy) < (c.halfH + other.halfH) * overlapFactor + pad
           ) {
             overlaps = true;
             break;
@@ -1719,13 +2146,13 @@
       if (overlaps) continue;
 
       placed.push(c);
-      const fadeStart = IS_MOBILE ? 190 : 250;
+      const fadeStart = IS_MOBILE ? 185 : 250;
       const opacity = c.isActive ? 1 : distOpacity(c.dist, fadeStart);
       c.n.el.classList.remove("is-dimmed");
       c.n.el.style.display = "flex";
       c.n.el.style.opacity = opacity.toFixed(3);
       c.n.el.style.zIndex = String(c.isActive ? 9999 : Math.max(1, Math.round(9000 - c.dist * 10)));
-      c.n.dateEl.style.display = (c.dist < (IS_MOBILE ? 135 : 175) || c.isActive) ? "block" : "none";
+      c.n.dateEl.style.display = (c.dist < (IS_MOBILE ? 142 : 182) || c.isActive) ? "block" : "none";
       c.n.el.style.transform = `translate3d(${c.sx.toFixed(1)}px, ${c.sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${c.scale.toFixed(3)})`;
     }
   }
@@ -1792,10 +2219,12 @@
     }
     updateCameraFromOrbit(state.phase === "collapsing" ? 0.055 : 0.085);
 
-    // Animate Black Hole accretion disk & infall dust
+    // Animate Starfield twinkling, Black Hole accretion disk & infall dust
+    starSystem.uniforms.uTime.value = tSec;
     blackHole.diskUniforms.uTime.value = tSec;
     blackHole.photonUniforms.uTime.value = tSec;
     blackHole.lensingArch.lookAt(camera.position);
+    if (milkyWaySystem.points) milkyWaySystem.points.rotation.y += dt * 0.008;
 
     const dustAttr = blackHole.infallDust.geometry.attributes.position;
     for (let i = 0; i < blackHole.infallRadii.length; i++) {
@@ -1827,8 +2256,8 @@
         pAttr.needsUpdate = true;
       }
 
-      // Update wandering celestial bodies & check real 3D collisions
-      updateAutonomousBodiesAndCollisions(dt);
+      // Update ambient distant shooting stars
+      updateShootingStars(dt);
 
       // Black Hole Hover Detection
       updateBlackHoleHover();
@@ -1844,32 +2273,14 @@
       blackHole.photonUniforms.uIntensity.value = 1.0 + k * 2.5;
       state.cameraShake = 0.25 + k * 0.85;
 
-      // Suck all 5,200 background stars inward in spiral vortex
-      const sPos = starSystem.pos;
-      const sBase = starSystem.basePos;
+      // Suck background stars, Milky Way & nebulae inward in spiral vortex
       const swirlAngle = k * 5.2;
       const cosA = Math.cos(swirlAngle);
       const sinA = Math.sin(swirlAngle);
       const shrink = Math.max(0, 1 - easeIn);
-      for (let i = 0; i < starSystem.count; i++) {
-        const bx = sBase[i * 3];
-        const by = sBase[i * 3 + 1];
-        const bz = sBase[i * 3 + 2];
-        sPos[i * 3] = (bx * cosA - bz * sinA) * shrink;
-        sPos[i * 3 + 1] = by * shrink;
-        sPos[i * 3 + 2] = (bx * sinA + bz * cosA) * shrink;
-      }
-      starSystem.points.geometry.attributes.position.needsUpdate = true;
-
-      // Suck nebulae inward
-      const nPos = nebulaSystem.pos;
-      const nBase = nebulaSystem.basePos;
-      for (let i = 0; i < nebulaSystem.count; i++) {
-        nPos[i * 3] = (nBase[i * 3] * cosA - nBase[i * 3 + 2] * sinA) * shrink;
-        nPos[i * 3 + 1] = nBase[i * 3 + 1] * shrink;
-        nPos[i * 3 + 2] = (nBase[i * 3] * sinA + nBase[i * 3 + 2] * cosA) * shrink;
-      }
-      nebulaSystem.points.geometry.attributes.position.needsUpdate = true;
+      collapseParticleBuffer(starSystem, cosA, sinA, shrink);
+      collapseParticleBuffer(milkyWaySystem, cosA, sinA, shrink);
+      collapseParticleBuffer(nebulaSystem, cosA, sinA, shrink);
 
       // Suck constellations inward
       constellationSystem.clusters.forEach((cl) => {
@@ -1968,8 +2379,39 @@
     renderer.render(scene, camera);
   }
 
-  function updateAutonomousBodiesAndCollisions() {
-    // Auto-collisions removed per user preference
+  function updateShootingStars(dt) {
+    for (const s of shootingStarSystem.items) {
+      if (s.life < 0) {
+        s.life += dt;
+        if (s.life >= 0) {
+          const r = 340 + Math.random() * 180;
+          const a = Math.random() * Math.PI * 2;
+          const y = (Math.random() - 0.5) * 260;
+          s.pos.set(Math.cos(a) * r, y, Math.sin(a) * r);
+          s.dir.set((Math.random() - 0.5), (Math.random() - 0.5) * 0.4, (Math.random() - 0.5)).normalize();
+          s.speed = 240 + Math.random() * 140;
+          s.maxLife = 0.75 + Math.random() * 0.55;
+        }
+        continue;
+      }
+      s.life += dt;
+      if (s.life >= s.maxLife) {
+        s.mat.opacity = 0;
+        s.life = -(2.5 + Math.random() * 6.5);
+        continue;
+      }
+      s.pos.addScaledVector(s.dir, s.speed * dt);
+      const tailLen = 28;
+      s.arr[0] = s.pos.x;
+      s.arr[1] = s.pos.y;
+      s.arr[2] = s.pos.z;
+      s.arr[3] = s.pos.x - s.dir.x * tailLen;
+      s.arr[4] = s.pos.y - s.dir.y * tailLen;
+      s.arr[5] = s.pos.z - s.dir.z * tailLen;
+      s.line.geometry.attributes.position.needsUpdate = true;
+      const p = s.life / s.maxLife;
+      s.mat.opacity = Math.sin(p * Math.PI) * 0.85;
+    }
   }
 
   function updateExplosionsAndComets(dt) {
@@ -2242,8 +2684,8 @@
     });
 
     // Timeline Scrubber Controls
-    dom.btnPrev.addEventListener("click", () => selectMemory(state.activeIndex - 1, true));
-    dom.btnNext.addEventListener("click", () => selectMemory(state.activeIndex + 1, true));
+    dom.btnPrev.addEventListener("click", () => selectMemory(state.activeIndex - 1, true, true));
+    dom.btnNext.addEventListener("click", () => selectMemory(state.activeIndex + 1, true, true));
     dom.btnVoyage.addEventListener("click", () => setVoyaging(!state.isVoyaging));
 
     let scrubbing = false;
@@ -2265,11 +2707,15 @@
     dom.scrubber.addEventListener("pointerup", () => { scrubbing = false; });
     dom.scrubber.addEventListener("pointercancel", () => { scrubbing = false; });
 
-    // Modal Controls + Mobile Swipe
+    // Modal Controls + Mobile Swipe + Video Audio Ducking
     dom.modalClose.addEventListener("click", closePhotoModal);
     dom.modalBackdrop.addEventListener("click", closePhotoModal);
-    dom.modalPrev.addEventListener("click", () => selectMemory(state.activeIndex - 1, true));
-    dom.modalNext.addEventListener("click", () => selectMemory(state.activeIndex + 1, true));
+    dom.modalPrev.addEventListener("click", () => selectMemory(state.activeIndex - 1, true, true));
+    dom.modalNext.addEventListener("click", () => selectMemory(state.activeIndex + 1, true, true));
+
+    dom.modalVideo.addEventListener("play", () => audio.duck(true));
+    dom.modalVideo.addEventListener("pause", () => audio.duck(false));
+    dom.modalVideo.addEventListener("ended", () => audio.duck(false));
 
     let modalSwipeX = null;
     dom.photoModal.addEventListener("touchstart", (e) => {
@@ -2280,7 +2726,7 @@
       const dx = e.changedTouches[0].clientX - modalSwipeX;
       modalSwipeX = null;
       if (Math.abs(dx) > 42) {
-        selectMemory(state.activeIndex + (dx < 0 ? 1 : -1), true);
+        selectMemory(state.activeIndex + (dx < 0 ? 1 : -1), true, true);
       }
     }, { passive: true });
 
@@ -2325,10 +2771,10 @@
       if (state.phase === "cosmos") {
         if (e.key === "ArrowRight") {
           e.preventDefault();
-          selectMemory(state.activeIndex + 1, true);
+          selectMemory(state.activeIndex + 1, true, true);
         } else if (e.key === "ArrowLeft") {
           e.preventDefault();
-          selectMemory(state.activeIndex - 1, true);
+          selectMemory(state.activeIndex - 1, true, true);
         } else if (e.key === " ") {
           e.preventDefault();
           setVoyaging(!state.isVoyaging);

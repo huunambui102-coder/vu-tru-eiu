@@ -7,7 +7,7 @@ window.BIG_BANG_TEXT_CONFIG = {
   // Tiêu đề xuất hiện đầu tiên khi nền trắng vừa mở ra
   eyebrow: "SAU VỤ NỔ BIG BANG · KÝ ỨC TÁI SINH",
   title: "Những Vì Sao Mang Tên Eiu",
-  subtitle: "2023 — 2026 · 275 Khoảnh Khắc",
+  subtitle: "2023 — 2026 · 289 Khoảnh Khắc",
 
   // Bảng text sẽ chạy từ dưới lên trên nền trắng (mỗi phần tử là 1 đoạn)
   // Dùng "" để tạo khoảng trống nhịp nghỉ giữa các đoạn.

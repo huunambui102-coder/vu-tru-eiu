@@ -135,6 +135,26 @@ body.phase-white {
   pointer-events: none;
 }
 
+.photo-node-video-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(6, 10, 26, 0.82);
+  border: 1px solid rgba(123, 226, 255, 0.55);
+  color: #dff6ff;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
 .photo-node-date {
   font-family: var(--font-ui);
   font-size: 10px;
@@ -162,7 +182,27 @@ body.phase-white {
   border-color: rgba(255, 212, 138, 0.85);
 }
 
-.photo-node.is-active .photo-node-date {
+.photo-node.is-active .photo-node-video-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(6, 10, 26, 0.82);
+  border: 1px solid rgba(123, 226, 255, 0.55);
+  color: #dff6ff;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.photo-node-date {
   background: rgba(255, 212, 138, 0.18);
   border-color: rgba(255, 212, 138, 0.65);
   color: #fff3d6;
@@ -590,7 +630,8 @@ body.phase-white .timeline-dock {
   box-shadow: 0 24px 68px rgba(0, 0, 0, 0.78), 0 0 42px rgba(123, 226, 255, 0.18);
 }
 
-#modal-img {
+#modal-img,
+#modal-video {
   display: block;
   max-width: min(84vw, 920px);
   max-height: 75vh;
@@ -1077,7 +1118,8 @@ body.phase-white .toast {
     gap: 10px;
   }
 
-  #modal-img {
+  #modal-img,
+  #modal-video {
     max-width: 90vw;
     max-height: 62dvh;
   }
