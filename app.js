@@ -2,7 +2,10 @@
   "use strict";
 
   const IS_MOBILE = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 720;
-  const DEFAULT_CAM_RADIUS = window.innerWidth < window.innerHeight ? 188 : 158;
+  function getDefaultCamRadius() {
+    return window.innerWidth < window.innerHeight ? 248 : 198;
+  }
+  const DEFAULT_CAM_RADIUS = getDefaultCamRadius();
 
   const MEMORIES = Array.isArray(window.EIU_MEMORIES) ? window.EIU_MEMORIES : [];
   const DEFAULT_TEXT_CONFIG = window.BIG_BANG_TEXT_CONFIG || {
@@ -432,9 +435,9 @@
     renderer.setClearColor(0x03040b, 1);
 
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x03040b, 0.0014);
+    scene.fog = new THREE.FogExp2(0x03040b, 0.00095);
 
-    camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.5, 1600);
+    camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.5, 2400);
     updateCameraFromOrbit(1);
 
     buildStarfield();
@@ -464,7 +467,7 @@
     ];
 
     for (let i = 0; i < n; i++) {
-      const r = 105 + Math.pow(Math.random(), 0.7) * 440;
+      const r = 165 + Math.pow(Math.random(), 0.7) * 560;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       const x = r * Math.sin(phi) * Math.cos(theta);
@@ -520,9 +523,9 @@
     ];
 
     for (let i = 0; i < n; i++) {
-      const r = 65 + Math.random() * 230;
+      const r = 90 + Math.random() * 290;
       const ang = Math.random() * Math.PI * 2;
-      const y = (Math.random() - 0.5) * 95;
+      const y = (Math.random() - 0.5) * 140;
       const x = Math.cos(ang) * r;
       const z = Math.sin(ang) * r;
       basePos[i * 3] = x;
@@ -566,12 +569,12 @@
     scene.add(constellationSystem.group);
 
     const specs = [
-      { name: "Chòm Sao Thiên Hà", az: 0.4, el: 0.48, dist: 150, color: "#7be2ff" },
-      { name: "Tinh Tú Bình Minh", az: 1.5, el: -0.32, dist: 162, color: "#ffd48a" },
-      { name: "Chòm Sao Ký Ức", az: 2.6, el: 0.36, dist: 148, color: "#d5a6ff" },
-      { name: "Vành Đai Cực Quang", az: 3.7, el: -0.45, dist: 166, color: "#80ffdb" },
-      { name: "Chòm Sao Ngân Hà", az: 4.8, el: 0.52, dist: 158, color: "#ff9ed2" },
-      { name: "Tinh Tú Hừng Đông", az: 5.7, el: -0.22, dist: 146, color: "#9ec5ff" }
+      { name: "Chòm Sao Thiên Hà", az: 0.4, el: 0.48, dist: 255, color: "#7be2ff" },
+      { name: "Tinh Tú Bình Minh", az: 1.5, el: -0.32, dist: 272, color: "#ffd48a" },
+      { name: "Chòm Sao Ký Ức", az: 2.6, el: 0.36, dist: 248, color: "#d5a6ff" },
+      { name: "Vành Đai Cực Quang", az: 3.7, el: -0.45, dist: 280, color: "#80ffdb" },
+      { name: "Chòm Sao Ngân Hà", az: 4.8, el: 0.52, dist: 265, color: "#ff9ed2" },
+      { name: "Tinh Tú Hừng Đông", az: 5.7, el: -0.22, dist: 250, color: "#9ec5ff" }
     ];
 
     specs.forEach((spec) => {
@@ -584,9 +587,9 @@
       const stars = [];
       for (let i = 0; i < starCount; i++) {
         const offset = new THREE.Vector3(
-          (Math.random() - 0.5) * 34,
-          (Math.random() - 0.5) * 28,
-          (Math.random() - 0.5) * 34
+          (Math.random() - 0.5) * 48,
+          (Math.random() - 0.5) * 38,
+          (Math.random() - 0.5) * 48
         );
         const p = center.clone().add(offset);
         stars.push({
@@ -877,10 +880,10 @@
 
     MEMORIES.forEach((item, idx) => {
       const t = total > 1 ? idx / (total - 1) : 0;
-      // 3D golden cosmic spiral orbiting safely outside the Black Hole accretion disk
-      const angle = idx * 0.44 - Math.PI * 0.35;
-      const radius = 38 + t * 88 + Math.sin(idx * 0.7) * 4.5;
-      const y = (t - 0.5) * 58 + Math.sin(idx * 0.52) * 8.5;
+      // Wide 3D cosmic spiral orbiting outside the Black Hole with airy spacing
+      const angle = idx * 0.62 - Math.PI * 0.35;
+      const radius = 54 + t * 185 + Math.sin(idx * 0.72) * 9.5;
+      const y = (t - 0.5) * 114 + Math.sin(idx * 0.55) * 16;
       const x = Math.cos(angle) * radius;
       const z = Math.sin(angle) * radius;
 
@@ -908,8 +911,8 @@
       cardEl.className = "photo-node-card";
 
       const aspect = item.w && item.h ? item.w / item.h : 0.75;
-      const baseH = 92;
-      const baseW = clamp(Math.round(baseH * aspect), 54, 128);
+      const baseH = IS_MOBILE ? 66 : 86;
+      const baseW = clamp(Math.round(baseH * aspect), IS_MOBILE ? 42 : 54, IS_MOBILE ? 92 : 122);
       cardEl.style.width = `${baseW}px`;
       cardEl.style.height = `${baseH}px`;
 
@@ -1071,23 +1074,23 @@
   }
 
   function randomOrbitalPos() {
-    const r = 46 + Math.random() * 76;
+    const r = 68 + Math.random() * 145;
     const ang = Math.random() * Math.PI * 2;
-    const y = (Math.random() - 0.5) * 46;
+    const y = (Math.random() - 0.5) * 86;
     return new THREE.Vector3(Math.cos(ang) * r, y, Math.sin(ang) * r);
   }
 
   function randomOrbitalVelocity(pos) {
-    // Tangential + slight inward/vertical drift so natural collisions happen regularly!
-    const tangent = new THREE.Vector3(-pos.z, (Math.random() - 0.5) * 14, pos.x).normalize();
-    return tangent.multiplyScalar(14 + Math.random() * 14);
+    // Gentle peaceful orbital drift
+    const tangent = new THREE.Vector3(-pos.z, (Math.random() - 0.5) * 12, pos.x).normalize();
+    return tangent.multiplyScalar(11 + Math.random() * 11);
   }
 
   function spawnSupernova(origin, colorA, colorB, scale = 1.0) {
     if (state.phase !== "cosmos") return;
 
     state.collisionCount += 1;
-    dom.novaCounter.textContent = `Va chạm: ${state.collisionCount}`;
+    dom.novaCounter.textContent = `Siêu tân tinh: ${state.collisionCount}`;
     state.cameraShake = Math.max(state.cameraShake, 0.75 * scale);
     audio.playSupernova(scale);
 
@@ -1408,7 +1411,7 @@
     bigBangSystem.shockwaveSphere.visible = false;
 
     camCtrl.targetLookAt.set(0, 0, 0);
-    camCtrl.targetRadius = window.innerWidth < window.innerHeight ? 188 : 158;
+    camCtrl.targetRadius = getDefaultCamRadius();
     camCtrl.targetPhi = 1.24;
     showToast("✦ Vũ trụ đã tái sinh");
   }
@@ -1478,10 +1481,10 @@
     dom.dockIndex.textContent = `${clampedIdx + 1} / ${photoSystem.nodes.length}`;
 
     if (flyCamera && state.phase === "cosmos") {
-      camCtrl.targetLookAt.copy(node.basePos).multiplyScalar(0.68);
-      camCtrl.targetTheta = Math.atan2(node.basePos.z, node.basePos.x) + 0.16;
-      camCtrl.targetPhi = clamp(1.22 - node.basePos.y * 0.004, 0.72, 1.85);
-      camCtrl.targetRadius = clamp(node.basePos.length() * 0.62 + 34, 52, 118);
+      camCtrl.targetLookAt.copy(node.basePos).multiplyScalar(0.84);
+      camCtrl.targetTheta = Math.atan2(node.basePos.z, node.basePos.x) + 0.18;
+      camCtrl.targetPhi = clamp(1.22 - node.basePos.y * 0.003, 0.72, 1.85);
+      camCtrl.targetRadius = clamp(node.basePos.length() * 0.16 + (IS_MOBILE ? 64 : 54), 52, 98);
       camCtrl.userInteractedRecently = performance.now();
     }
 
@@ -1497,7 +1500,7 @@
       if (firstIdx !== -1) selectMemory(firstIdx, true);
     } else {
       camCtrl.targetLookAt.set(0, 0, 0);
-      camCtrl.targetRadius = 158;
+      camCtrl.targetRadius = getDefaultCamRadius();
     }
   }
 
@@ -1686,11 +1689,12 @@
         continue;
       }
 
-      let scale = clamp(80 / Math.max(dist, 12), 0.24, 1.35);
+      let scale = clamp((IS_MOBILE ? 64 : 84) / Math.max(dist, 16), 0.18, 1.24);
       let stretchX = 1;
       let stretchY = 1;
       let rotDeg = 0;
-      let opacity = dist > 185 ? clamp(1 - (dist - 185) / 85, 0.16, 0.72) : 1;
+      const fadeStart = IS_MOBILE ? 155 : 225;
+      let opacity = dist > fadeStart ? clamp(1 - (dist - fadeStart) / 95, 0.12, 0.72) : 1;
 
       if (state.yearFilter !== "all" && n.yearStr !== state.yearFilter && state.phase === "cosmos") {
         opacity *= 0.16;
@@ -1713,7 +1717,7 @@
       n.el.style.display = opacity < 0.02 ? "none" : "flex";
       n.el.style.opacity = opacity.toFixed(3);
       n.el.style.zIndex = String(Math.max(1, Math.round(10000 - dist * 12)));
-      n.dateEl.style.display = dist < 138 && collapseRatio < 0.2 ? "block" : "none";
+      n.dateEl.style.display = (dist < (IS_MOBILE ? 105 : 148) || i === state.activeIndex) && collapseRatio < 0.2 ? "block" : "none";
 
       n.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(1)}deg) scale(${(scale * stretchX).toFixed(3)}, ${(scale * stretchY).toFixed(3)})`;
     }
@@ -1957,47 +1961,21 @@
     const bodies = collisionSystem.bodies;
     for (let i = 0; i < bodies.length; i++) {
       const b = bodies[i];
-      if (b.cooldown > 0) b.cooldown -= dt;
-
-      // Gentle orbital gravity toward center + slight perturbation so paths cross
       const dist = b.pos.length();
-      if (dist > 150 || dist < 30) {
-        const pullDir = b.pos.clone().normalize().multiplyScalar(dist > 150 ? -24 : 28);
+      if (dist > 220 || dist < 50) {
+        const pullDir = b.pos.clone().normalize().multiplyScalar(dist > 220 ? -20 : 24);
         b.vel.addScaledVector(pullDir, dt);
       } else {
-        const centerPull = b.pos.clone().normalize().multiplyScalar(-9.5);
+        const centerPull = b.pos.clone().normalize().multiplyScalar(-6.5);
         b.vel.addScaledVector(centerPull, dt);
       }
 
-      // Clamp speed
       const sp = b.vel.length();
-      if (sp > 32) b.vel.multiplyScalar(32 / sp);
-      if (sp < 10) b.vel.multiplyScalar(12 / Math.max(sp, 0.1));
+      if (sp > 24) b.vel.multiplyScalar(24 / sp);
+      if (sp < 8) b.vel.multiplyScalar(10 / Math.max(sp, 0.1));
 
       b.pos.addScaledVector(b.vel, dt);
       b.mesh.position.copy(b.pos);
-    }
-
-    // Pairwise collision check
-    for (let i = 0; i < bodies.length; i++) {
-      const a = bodies[i];
-      if (a.cooldown > 0) continue;
-      for (let j = i + 1; j < bodies.length; j++) {
-        const b = bodies[j];
-        if (b.cooldown > 0) continue;
-        const d = a.pos.distanceTo(b.pos);
-        if (d < a.radius + b.radius + 3.2) {
-          const mid = a.pos.clone().add(b.pos).multiplyScalar(0.5);
-          spawnSupernova(mid, a.color, b.color, 1.05);
-
-          // Elastic-like bounce + cooldown so they drift apart cleanly
-          const normal = a.pos.clone().sub(b.pos).normalize();
-          a.vel.addScaledVector(normal, 18);
-          b.vel.addScaledVector(normal, -18);
-          a.cooldown = 3.2;
-          b.cooldown = 3.2;
-        }
-      }
     }
   }
 
@@ -2139,7 +2117,7 @@
         const curDist = getPinchDist();
         if (curDist !== null && state.pointer.lastPinchDist !== null) {
           const delta = state.pointer.lastPinchDist - curDist;
-          camCtrl.targetRadius = clamp(camCtrl.targetRadius + delta * 0.42, 26, 275);
+          camCtrl.targetRadius = clamp(camCtrl.targetRadius + delta * 0.55, 28, 380);
           camCtrl.userInteractedRecently = performance.now();
         }
         state.pointer.lastPinchDist = curDist;
@@ -2153,7 +2131,7 @@
         state.pointer.lastX = e.clientX;
         state.pointer.lastY = e.clientY;
 
-        camCtrl.targetTheta -= dx * 0.0052;
+        camCtrl.targetTheta += dx * 0.0054;
         camCtrl.targetPhi = clamp(camCtrl.targetPhi - dy * 0.0046, 0.28, Math.PI - 0.28);
         camCtrl.userInteractedRecently = performance.now();
       }
@@ -2226,7 +2204,7 @@
       (e) => {
         if (state.phase !== "cosmos") return;
         e.preventDefault();
-        camCtrl.targetRadius = clamp(camCtrl.targetRadius + e.deltaY * 0.09, 26, 265);
+        camCtrl.targetRadius = clamp(camCtrl.targetRadius + e.deltaY * 0.11, 28, 380);
         camCtrl.userInteractedRecently = performance.now();
       },
       { passive: false }
@@ -2253,7 +2231,7 @@
       if (state.phase !== "cosmos") return;
       stopVoyage();
       camCtrl.targetLookAt.set(0, 0, 0);
-      camCtrl.targetRadius = window.innerWidth < window.innerHeight ? 188 : 158;
+      camCtrl.targetRadius = getDefaultCamRadius();
       camCtrl.targetPhi = 1.24;
     });
 
@@ -2274,13 +2252,24 @@
     dom.btnNext.addEventListener("click", () => selectMemory(state.activeIndex + 1, true));
     dom.btnVoyage.addEventListener("click", () => setVoyaging(!state.isVoyaging));
 
-    dom.scrubber.addEventListener("click", (e) => {
+    let scrubbing = false;
+    const scrubToClientX = (clientX) => {
       if (!photoSystem.nodes.length) return;
       const rect = dom.scrubber.getBoundingClientRect();
-      const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+      const ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
       const targetIdx = Math.round(ratio * (photoSystem.nodes.length - 1));
       selectMemory(targetIdx, true);
+    };
+    dom.scrubber.addEventListener("pointerdown", (e) => {
+      scrubbing = true;
+      dom.scrubber.setPointerCapture?.(e.pointerId);
+      scrubToClientX(e.clientX);
     });
+    dom.scrubber.addEventListener("pointermove", (e) => {
+      if (scrubbing) scrubToClientX(e.clientX);
+    });
+    dom.scrubber.addEventListener("pointerup", () => { scrubbing = false; });
+    dom.scrubber.addEventListener("pointercancel", () => { scrubbing = false; });
 
     // Modal Controls + Mobile Swipe
     dom.modalClose.addEventListener("click", closePhotoModal);

@@ -37,14 +37,7 @@
     </div>
 
     <div class="hud-actions">
-      <div class="year-pills" id="year-pills" role="group" aria-label="Lọc mốc năm">
-        <button class="year-pill is-active" type="button" data-year="all">Tất cả</button>
-        <button class="year-pill" type="button" data-year="2024">2024</button>
-        <button class="year-pill" type="button" data-year="2025">2025</button>
-        <button class="year-pill" type="button" data-year="2026">2026</button>
-      </div>
-
-      <button id="btn-supernova" class="hud-btn hud-btn-nova" type="button" title="Kích hoạt va chạm &amp; nổ siêu tân tinh (N)">
+      <button id="btn-supernova" class="hud-btn hud-btn-nova" type="button" title="Kích hoạt nổ siêu tân tinh (N)">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
           <circle cx="12" cy="12" r="3" />
@@ -59,6 +52,13 @@
         </svg>
         <span>Hố Đen</span>
       </button>
+
+      <div class="year-pills" id="year-pills" role="group" aria-label="Lọc mốc năm">
+        <button class="year-pill is-active" type="button" data-year="all">Tất cả</button>
+        <button class="year-pill" type="button" data-year="2024">2024</button>
+        <button class="year-pill" type="button" data-year="2025">2025</button>
+        <button class="year-pill" type="button" data-year="2026">2026</button>
+      </div>
 
       <button id="btn-reset-view" class="hud-btn" type="button" title="Toàn cảnh dải ngân hà (R)">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -81,7 +81,7 @@
         </svg>
       </button>
 
-      <button id="btn-fullscreen" class="hud-btn icon-only" type="button" title="Toàn màn hình (F)">
+      <button id="btn-fullscreen" class="hud-btn icon-only hide-sm" type="button" title="Toàn màn hình (F)">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
         </svg>
@@ -91,9 +91,9 @@
 
   <!-- Subtle Interactive Guide & Telemetry Pill -->
   <div id="cosmos-telemetry" class="cosmos-telemetry">
-    <span class="telemetry-item">Kéo xoay 3D · Chụm 2 ngón hoặc cuộn để thu phóng · Nhấp đúp khoảng không bắn sao · Chạm ảnh hoặc Hố Đen</span>
+    <span class="telemetry-item">Kéo xoay 3D · Chụm 2 ngón hoặc cuộn thu phóng · Nhấp đúp khoảng không bắn sao · Chạm ảnh hoặc Hố Đen</span>
     <span class="telemetry-sep">·</span>
-    <span class="telemetry-item" id="nova-counter">Va chạm: 0</span>
+    <span class="telemetry-item" id="nova-counter">Siêu tân tinh: 0</span>
   </div>
 
   <!-- Timeline Scrubber Dock (Connected Chronologically across all 125 Drive photos) -->
