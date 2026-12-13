@@ -3,7 +3,7 @@
 
   const IS_MOBILE = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 720;
   function getDefaultCamRadius() {
-    return window.innerWidth < window.innerHeight ? 248 : 198;
+    return window.innerWidth < window.innerHeight ? 275 : 215;
   }
   const DEFAULT_CAM_RADIUS = getDefaultCamRadius();
 
@@ -328,7 +328,7 @@
     targetRadius: DEFAULT_CAM_RADIUS,
     lookAt: new THREE.Vector3(0, 0, 0),
     targetLookAt: new THREE.Vector3(0, 0, 0),
-    autoDriftSpeed: 0.032,
+    autoDriftSpeed: 0.015,
     userInteractedRecently: 0
   };
 
@@ -880,10 +880,10 @@
 
     MEMORIES.forEach((item, idx) => {
       const t = total > 1 ? idx / (total - 1) : 0;
-      // Wide 3D cosmic spiral orbiting outside the Black Hole with airy spacing
-      const angle = idx * 0.62 - Math.PI * 0.35;
-      const radius = 54 + t * 185 + Math.sin(idx * 0.72) * 9.5;
-      const y = (t - 0.5) * 114 + Math.sin(idx * 0.55) * 16;
+      // Wide 3D cosmic spiral orbiting outside the Black Hole with generous spacing
+      const angle = idx * 0.78 - Math.PI * 0.35;
+      const radius = 65 + t * 210 + Math.sin(idx * 0.9) * 14;
+      const y = (t - 0.5) * 165 + Math.cos(idx * 0.65) * 24;
       const x = Math.cos(angle) * radius;
       const z = Math.sin(angle) * radius;
 
@@ -911,8 +911,8 @@
       cardEl.className = "photo-node-card";
 
       const aspect = item.w && item.h ? item.w / item.h : 0.75;
-      const baseH = IS_MOBILE ? 66 : 86;
-      const baseW = clamp(Math.round(baseH * aspect), IS_MOBILE ? 42 : 54, IS_MOBILE ? 92 : 122);
+      const baseH = IS_MOBILE ? 78 : 88;
+      const baseW = clamp(Math.round(baseH * aspect), IS_MOBILE ? 48 : 54, IS_MOBILE ? 108 : 124);
       cardEl.style.width = `${baseW}px`;
       cardEl.style.height = `${baseH}px`;
 
@@ -946,6 +946,8 @@
         pos,
         el: nodeEl,
         dateEl,
+        cardW: baseW,
+        cardH: baseH,
         collapseAngle: 0,
         collapseRadius: basePos.length()
       });
@@ -1024,66 +1026,10 @@
   }
 
   // ===========================
-  // 5. Autonomous Collisions & Supernova Explosions
+  // 5. Manual Supernova Explosions (No Auto-Collisions)
   // ===========================
   function buildAutonomousBodies() {
-    const bodyColors = [
-      "#7be2ff",
-      "#ff8bc8",
-      "#ffd48a",
-      "#b794ff",
-      "#80ffdb",
-      "#ff9d6e"
-    ];
-
-    for (let i = 0; i < 20; i++) {
-      const col = new THREE.Color(bodyColors[i % bodyColors.length]);
-      const radius = 1.15 + Math.random() * 1.1;
-      const mesh = new THREE.Mesh(
-        new THREE.SphereGeometry(radius, 14, 14),
-        new THREE.MeshBasicMaterial({ color: col })
-      );
-
-      // Halo sprite on each wandering star
-      const haloMat = new THREE.SpriteMaterial({
-        map: textures.star,
-        color: col,
-        transparent: true,
-        opacity: 0.9,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      });
-      const halo = new THREE.Sprite(haloMat);
-      halo.scale.set(radius * 7.5, radius * 7.5, 1);
-      mesh.add(halo);
-
-      const pos = randomOrbitalPos();
-      const vel = randomOrbitalVelocity(pos);
-      mesh.position.copy(pos);
-      scene.add(mesh);
-
-      collisionSystem.bodies.push({
-        mesh,
-        pos,
-        vel,
-        radius: radius + 1.4,
-        color: col,
-        cooldown: 0
-      });
-    }
-  }
-
-  function randomOrbitalPos() {
-    const r = 68 + Math.random() * 145;
-    const ang = Math.random() * Math.PI * 2;
-    const y = (Math.random() - 0.5) * 86;
-    return new THREE.Vector3(Math.cos(ang) * r, y, Math.sin(ang) * r);
-  }
-
-  function randomOrbitalVelocity(pos) {
-    // Gentle peaceful orbital drift
-    const tangent = new THREE.Vector3(-pos.z, (Math.random() - 0.5) * 12, pos.x).normalize();
-    return tangent.multiplyScalar(11 + Math.random() * 11);
+    // Intentionally empty: automatic roaming asteroids & auto-collisions removed per user preference
   }
 
   function spawnSupernova(origin, colorA, colorB, scale = 1.0) {
@@ -1241,21 +1187,25 @@
 
   function triggerRandomSupernovaPair() {
     if (state.phase !== "cosmos") return;
-    const bodies = collisionSystem.bodies;
-    if (bodies.length >= 2) {
-      const i = Math.floor(Math.random() * bodies.length);
-      const j = (i + 1 + Math.floor(Math.random() * (bodies.length - 1))) % bodies.length;
-      const a = bodies[i];
-      const b = bodies[j];
-      const mid = a.pos.clone().add(b.pos).multiplyScalar(0.5);
-      // Force b to slam into a visually
-      b.pos.copy(mid.clone().add(new THREE.Vector3(2, 1, -2)));
-      a.pos.copy(mid.clone().add(new THREE.Vector3(-2, -1, 2)));
-      spawnSupernova(mid, a.color, b.color, 1.35);
-      showToast("✦ Siêu tân tinh vừa bùng nổ!");
-    } else {
-      spawnSupernova(new THREE.Vector3(24, 8, 24), new THREE.Color("#7be2ff"), new THREE.Color("#ff8bc8"), 1.35);
-    }
+    // Spawn a dramatic supernova right in front of the current camera view
+    const forward = new THREE.Vector3();
+    camera.getWorldDirection(forward);
+    const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
+    const up = camera.up.clone().normalize();
+    const origin = camera.position
+      .clone()
+      .addScaledVector(forward, 95 + Math.random() * 35)
+      .addScaledVector(right, (Math.random() - 0.5) * 48)
+      .addScaledVector(up, (Math.random() - 0.5) * 32);
+
+    const colors = [
+      [new THREE.Color("#7be2ff"), new THREE.Color("#ff8bc8")],
+      [new THREE.Color("#ffd48a"), new THREE.Color("#b794ff")],
+      [new THREE.Color("#80ffdb"), new THREE.Color("#ff9d6e")]
+    ];
+    const pair = colors[Math.floor(Math.random() * colors.length)];
+    spawnSupernova(origin, pair[0], pair[1], 1.35);
+    showToast("✦ Siêu tân tinh vừa bùng nổ!");
   }
 
   // ===========================
@@ -1390,13 +1340,6 @@
       n.el.style.opacity = "1";
     });
     syncPhotoTimelineBuffers();
-
-    collisionSystem.bodies.forEach((b) => {
-      b.pos.copy(randomOrbitalPos());
-      b.vel.copy(randomOrbitalVelocity(b.pos));
-      b.mesh.visible = true;
-      b.mesh.scale.set(1, 1, 1);
-    });
 
     blackHole.group.visible = true;
     blackHole.horizon.scale.set(1, 1, 1);
@@ -1667,60 +1610,126 @@
     const focalPx = h / (2 * Math.tan((camera.fov * Math.PI) / 360));
     const horizonPx = (7.2 / Math.max(bhDist, 1)) * focalPx;
 
+    // During Black Hole collapse, show all spiraling cards shrinking into the singularity
+    if (collapseRatio > 0) {
+      for (let i = 0; i < photoSystem.nodes.length; i++) {
+        const n = photoSystem.nodes[i];
+        tmpVec.copy(n.pos);
+        const dist = camera.position.distanceTo(tmpVec);
+        tmpVec.project(camera);
+        if (tmpVec.z > 1 || tmpVec.z < -1 || Math.abs(tmpVec.x) > 1.32 || Math.abs(tmpVec.y) > 1.32) {
+          n.el.style.display = "none";
+          continue;
+        }
+        const sx = (tmpVec.x * 0.5 + 0.5) * w;
+        const sy = (-tmpVec.y * 0.5 + 0.5) * h;
+        const dx = bhPx - sx;
+        const dy = bhPy - sy;
+        const rotDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const scale = clamp((IS_MOBILE ? 74 : 90) / Math.max(dist, 18), 0.25, 1.25) * Math.max(0.02, 1 - collapseRatio * 0.92);
+        const stretchX = 1 + collapseRatio * 1.4;
+        const stretchY = Math.max(0.22, 1 - collapseRatio * 0.65);
+        const opacity = Math.max(0, 1 - Math.pow(collapseRatio, 1.8));
+
+        n.el.style.display = opacity < 0.02 ? "none" : "flex";
+        n.el.style.opacity = opacity.toFixed(3);
+        n.el.style.zIndex = String(Math.max(1, Math.round(10000 - dist * 12)));
+        n.dateEl.style.display = "none";
+        n.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(1)}deg) scale(${(scale * stretchX).toFixed(3)}, ${(scale * stretchY).toFixed(3)})`;
+      }
+      return;
+    }
+
+    // Normal Cosmos: collect visible nodes and apply screen-space de-overlapping so mobile & desktop stay airy
+    const candidates = [];
     for (let i = 0; i < photoSystem.nodes.length; i++) {
       const n = photoSystem.nodes[i];
-      tmpVec.copy(n.pos);
+      n.el.style.display = "none";
 
+      tmpVec.copy(n.pos);
       const dist = camera.position.distanceTo(tmpVec);
       tmpVec.project(camera);
 
-      if (tmpVec.z > 1 || tmpVec.z < -1 || Math.abs(tmpVec.x) > 1.32 || Math.abs(tmpVec.y) > 1.32) {
-        n.el.style.display = "none";
+      if (tmpVec.z > 1 || tmpVec.z < -1 || Math.abs(tmpVec.x) > 1.06 || Math.abs(tmpVec.y) > 1.04) {
         continue;
       }
 
       const sx = (tmpVec.x * 0.5 + 0.5) * w;
       const sy = (-tmpVec.y * 0.5 + 0.5) * h;
 
-      // Occlude photos passing behind the Black Hole's Event Horizon
+      // Avoid covering the Black Hole core / accretion disk center
       const pixelDistToBH = Math.hypot(sx - bhPx, sy - bhPy);
-      if (dist > bhDist && bhScreen.z < 1 && pixelDistToBH < horizonPx * 1.18) {
-        n.el.style.display = "none";
+      if (bhScreen.z < 1 && dist > bhDist * 0.72 && pixelDistToBH < horizonPx * 2.05) {
         continue;
       }
 
-      let scale = clamp((IS_MOBILE ? 64 : 84) / Math.max(dist, 16), 0.18, 1.24);
-      let stretchX = 1;
-      let stretchY = 1;
-      let rotDeg = 0;
-      const fadeStart = IS_MOBILE ? 155 : 225;
-      let opacity = dist > fadeStart ? clamp(1 - (dist - fadeStart) / 95, 0.12, 0.72) : 1;
+      const isActive = i === state.activeIndex;
+      const yearMatches = state.yearFilter === "all" || n.yearStr === state.yearFilter;
+      if (!yearMatches && !isActive) continue;
 
-      if (state.yearFilter !== "all" && n.yearStr !== state.yearFilter && state.phase === "cosmos") {
-        opacity *= 0.16;
-        n.el.classList.add("is-dimmed");
-      } else {
-        n.el.classList.remove("is-dimmed");
-      }
+      const scale = clamp((IS_MOBILE ? 78 : 94) / Math.max(dist, 20), 0.44, 1.24);
+      const halfW = (n.cardW * scale) * 0.5;
+      const halfH = ((n.cardH + 18) * scale) * 0.5;
 
-      if (collapseRatio > 0) {
-        // Spaghettification stretch toward the Black Hole during suction!
-        const dx = bhPx - sx;
-        const dy = bhPy - sy;
-        rotDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-        stretchX = 1 + collapseRatio * 1.4;
-        stretchY = Math.max(0.22, 1 - collapseRatio * 0.65);
-        scale *= Math.max(0.02, 1 - collapseRatio * 0.92);
-        opacity *= Math.max(0, 1 - Math.pow(collapseRatio, 1.8));
-      }
-
-      n.el.style.display = opacity < 0.02 ? "none" : "flex";
-      n.el.style.opacity = opacity.toFixed(3);
-      n.el.style.zIndex = String(Math.max(1, Math.round(10000 - dist * 12)));
-      n.dateEl.style.display = (dist < (IS_MOBILE ? 105 : 148) || i === state.activeIndex) && collapseRatio < 0.2 ? "block" : "none";
-
-      n.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(1)}deg) scale(${(scale * stretchX).toFixed(3)}, ${(scale * stretchY).toFixed(3)})`;
+      candidates.push({
+        n,
+        i,
+        isActive,
+        dist,
+        sx,
+        sy,
+        scale,
+        halfW,
+        halfH
+      });
     }
+
+    candidates.sort((a, b) => {
+      if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
+      return a.dist - b.dist;
+    });
+
+    const maxCards = IS_MOBILE ? 14 : 26;
+    const pad = IS_MOBILE ? 18 : 22;
+    const placed = [];
+
+    for (let k = 0; k < candidates.length && placed.length < maxCards; k++) {
+      const c = candidates[k];
+
+      // Keep top HUD and bottom timeline bar zones clear on mobile
+      if (IS_MOBILE && (c.sy < 110 || c.sy > h - 102)) {
+        if (!c.isActive) continue;
+      }
+
+      let overlaps = false;
+      if (!c.isActive) {
+        for (let p = 0; p < placed.length; p++) {
+          const other = placed[p];
+          if (
+            Math.abs(c.sx - other.sx) < c.halfW + other.halfW + pad &&
+            Math.abs(c.sy - other.sy) < c.halfH + other.halfH + pad
+          ) {
+            overlaps = true;
+            break;
+          }
+        }
+      }
+      if (overlaps) continue;
+
+      placed.push(c);
+      const fadeStart = IS_MOBILE ? 190 : 250;
+      const opacity = c.isActive ? 1 : distOpacity(c.dist, fadeStart);
+      c.n.el.classList.remove("is-dimmed");
+      c.n.el.style.display = "flex";
+      c.n.el.style.opacity = opacity.toFixed(3);
+      c.n.el.style.zIndex = String(c.isActive ? 9999 : Math.max(1, Math.round(9000 - c.dist * 10)));
+      c.n.dateEl.style.display = (c.dist < (IS_MOBILE ? 135 : 175) || c.isActive) ? "block" : "none";
+      c.n.el.style.transform = `translate3d(${c.sx.toFixed(1)}px, ${c.sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${c.scale.toFixed(3)})`;
+    }
+  }
+
+  function distOpacity(dist, fadeStart) {
+    return dist > fadeStart ? clamp(1 - (dist - fadeStart) / 110, 0.35, 0.85) : 1;
   }
 
   let lastFrameAt = performance.now();
@@ -1957,26 +1966,8 @@
     renderer.render(scene, camera);
   }
 
-  function updateAutonomousBodiesAndCollisions(dt) {
-    const bodies = collisionSystem.bodies;
-    for (let i = 0; i < bodies.length; i++) {
-      const b = bodies[i];
-      const dist = b.pos.length();
-      if (dist > 220 || dist < 50) {
-        const pullDir = b.pos.clone().normalize().multiplyScalar(dist > 220 ? -20 : 24);
-        b.vel.addScaledVector(pullDir, dt);
-      } else {
-        const centerPull = b.pos.clone().normalize().multiplyScalar(-6.5);
-        b.vel.addScaledVector(centerPull, dt);
-      }
-
-      const sp = b.vel.length();
-      if (sp > 24) b.vel.multiplyScalar(24 / sp);
-      if (sp < 8) b.vel.multiplyScalar(10 / Math.max(sp, 0.1));
-
-      b.pos.addScaledVector(b.vel, dt);
-      b.mesh.position.copy(b.pos);
-    }
+  function updateAutonomousBodiesAndCollisions() {
+    // Auto-collisions removed per user preference
   }
 
   function updateExplosionsAndComets(dt) {
@@ -2169,12 +2160,13 @@
         return;
       }
 
-      // 2. Check Interactive 3D Constellation click
+      // 2. Check Interactive 3D Constellation click (gentle glow toast without auto-explosion)
       const constHits = raycaster.intersectObjects(constellationSystem.hitMeshes, false);
       if (constHits.length > 0) {
         const hitObj = constHits[0].object;
         const cl = hitObj.userData;
-        spawnSupernova(hitObj.position.clone(), new THREE.Color(cl.color), new THREE.Color("#ffffff"), 1.0);
+        cl.lineMat.opacity = 0.9;
+        setTimeout(() => { cl.lineMat.opacity = 0.42; }, 900);
         showToast(`✦ ${cl.name}`);
         return;
       }
