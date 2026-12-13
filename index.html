@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261213-6" />
+  <link rel="stylesheet" href="styles.css?v=20261213-7" />
 </head>
 <body class="phase-cosmos">
   <!-- 3D WebGL Cosmos Canvas (Stars, Constellations, Timeline Filament, Collisions, Supernovas, Black Hole, Big Bang) -->
@@ -191,33 +191,15 @@
       <button id="btn-text-play" class="white-ctrl-btn" type="button">Tạm dừng chữ</button>
       <button id="btn-text-speed" class="white-ctrl-btn" type="button">Tốc độ: 1x</button>
       <button id="btn-text-restart" class="white-ctrl-btn" type="button">Chạy lại từ đầu</button>
-      <button id="btn-text-edit" class="white-ctrl-btn accent" type="button">Nhập bảng text</button>
       <button id="btn-return-cosmos" class="white-ctrl-btn primary" type="button">Quay lại Vũ Trụ</button>
-    </div>
-
-    <!-- Live Text Preview / Editor Drawer so user can paste their text immediately -->
-    <div id="text-editor-modal" class="text-editor-modal hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-      <div class="text-editor-card">
-        <div class="text-editor-head">
-          <h3 id="editor-title">Chỉnh sửa bảng text sau vụ nổ Big Bang</h3>
-          <button id="btn-editor-close" class="editor-close-btn" type="button" aria-label="Đóng">✕</button>
-        </div>
-        <label class="editor-label" for="editor-title-input">Tiêu đề</label>
-        <input id="editor-title-input" class="editor-input" type="text" />
-        <label class="editor-label" for="editor-body-input">Nội dung chạy chữ (mỗi dòng là 1 đoạn)</label>
-        <textarea id="editor-body-input" class="editor-textarea" rows="9" placeholder="Dán bảng text của bạn vào đây..."></textarea>
-        <div class="text-editor-foot">
-          <button id="btn-editor-apply" class="white-ctrl-btn primary" type="button">Áp dụng &amp; Chạy chữ ngay</button>
-        </div>
-      </div>
     </div>
   </section>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="vendor/three.min.js?v=20261213-6"></script>
-  <script src="memories-data.js?v=20261213-6"></script>
-  <script src="text-config.js?v=20261213-6"></script>
-  <script src="app.js?v=20261213-6"></script>
+  <script src="vendor/three.min.js?v=20261213-7"></script>
+  <script src="memories-data.js?v=20261213-7"></script>
+  <script src="text-config.js?v=20261213-7"></script>
+  <script src="app.js?v=20261213-7"></script>
 </body>
 </html>

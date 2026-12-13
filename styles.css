@@ -835,27 +835,16 @@ body.phase-white .white-stage {
 }
 
 .white-line.is-spacer {
-  height: 18px;
-}
-
-.white-line.is-placeholder-note {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: #566480;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(20, 24, 36, 0.045);
-  border: 1px dashed rgba(20, 24, 36, 0.16);
-  align-self: center;
+  height: 16px;
 }
 
 .white-closing {
   margin: 56px auto 0;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.8vw, 28px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #8f3d5c;
 }
 
 .white-controls {
@@ -896,12 +885,6 @@ body.phase-white .white-stage {
   transform: translateY(-1px);
 }
 
-.white-ctrl-btn.accent {
-  border-color: rgba(54, 96, 194, 0.35);
-  color: #21479c;
-  background: rgba(54, 96, 194, 0.06);
-}
-
 .white-ctrl-btn.primary {
   background: #141824;
   border-color: #141824;
@@ -910,83 +893,6 @@ body.phase-white .white-stage {
 
 .white-ctrl-btn.primary:hover {
   background: #232a40;
-}
-
-/* Text Editor Modal on White Stage */
-.text-editor-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 25;
-  display: grid;
-  place-items: center;
-  background: rgba(18, 22, 34, 0.28);
-  backdrop-filter: blur(8px);
-}
-
-.text-editor-card {
-  width: min(560px, calc(100vw - 32px));
-  background: #ffffff;
-  color: #141824;
-  border-radius: 18px;
-  padding: 20px 22px;
-  border: 1px solid rgba(20, 24, 36, 0.12);
-  box-shadow: 0 24px 64px rgba(15, 22, 42, 0.18);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.text-editor-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.text-editor-head h3 {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 16px;
-}
-
-.editor-close-btn {
-  appearance: none;
-  border: none;
-  background: rgba(20, 24, 36, 0.06);
-  color: #141824;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.editor-label {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  color: #556079;
-}
-
-.editor-input,
-.editor-textarea {
-  width: 100%;
-  border-radius: 10px;
-  border: 1px solid rgba(20, 24, 36, 0.16);
-  padding: 10px 12px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: #141824;
-  background: #fbfcff;
-  outline: none;
-}
-
-.editor-input:focus,
-.editor-textarea:focus {
-  border-color: #3660c2;
-}
-
-.text-editor-foot {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 6px;
 }
 
 /* ===========================

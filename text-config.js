@@ -1,41 +1,42 @@
 /**
- * CẤU HÌNH BẢNG TEXT SAU VỤ NỔ BIG BANG
- * Bạn chỉ cần dán nội dung thật của mình vào mảng `lines` bên dưới
- * (hoặc sửa trực tiếp trên web bằng nút "Nhập bảng text" ở góc dưới màn hình trắng).
+ * NỘI DUNG CỐ ĐỊNH SAU VỤ NỔ BIG BANG
  */
 window.BIG_BANG_TEXT_CONFIG = {
-  // Tiêu đề xuất hiện đầu tiên khi nền trắng vừa mở ra
-  eyebrow: "SAU VỤ NỔ BIG BANG · KÝ ỨC TÁI SINH",
+  eyebrow: "SAU VỤ NỔ BIG BANG · GỬI EIU",
   title: "Những Vì Sao Mang Tên Eiu",
   subtitle: "2023 — 2026 · 289 Khoảnh Khắc",
 
-  // Bảng text sẽ chạy từ dưới lên trên nền trắng (mỗi phần tử là 1 đoạn)
-  // Dùng "" để tạo khoảng trống nhịp nghỉ giữa các đoạn.
   lines: [
-    "[ ĐÂY LÀ BẢNG TEXT MẪU — BẠN CÓ THỂ GỬI NỘI DUNG THẬT SAU ]",
+    "anh yêu em nhiều lắm, yêu em rất nhiều.",
     "",
-    "Từ một điểm kỳ dị nhỏ bé giữa vũ trụ bao la,",
-    "mọi ngôi sao, mọi dải ngân hà và tất cả những khoảnh khắc của chúng ta",
-    "đã cùng xoay quanh nhau theo dòng chảy của thời gian.",
+    "Trải qua 2 năm cùng nhau,",
+    "vui có, hạnh phúc có, đau có, thương có,...",
+    "mọi cung bật cảm xúc mình đều đã từng trãi qua cùng nhau.",
     "",
-    "Mỗi bức ảnh là một vì tinh tú mang theo ngày tháng riêng,",
-    "nối lại thành một chòm sao ký ức lấp lánh suốt từ 2023 đến 2026.",
+    "2 năm vẫn chưa phải là 1 khoảng thời gian dài",
+    "nhưng cũng đủ để mình hiểu nhau hơn",
+    "và có vô vàng những kỉ niệm cùng nhau.",
     "",
-    "Dù hố đen có cuốn tất cả vào hư vô,",
-    "thì vụ nổ Big Bang vẫn luôn bắt đầu một thế giới mới —",
-    "nơi mọi điều dịu dàng nhất lại hiện lên thật rõ ràng trên nền sáng tinh khôi.",
+    "anh tiếc là mình chỉ ở gần nhau 1 khoảng thời gian ngắn,",
+    "còn lại thì phải gặp nhau qua màn hình điện thoại,",
+    "nhưng tình cảm của chúng mình vẫn rất bền vững,",
+    "anh rất trân trong điều đó và cũng rất trân trong em.",
     "",
-    "Cảm ơn vì đã là một phần đẹp nhất trong bầu trời này.",
+    "Trong suốt thời gian qua anh gây ra không ít lỗi lầm,",
+    "anh cũng mong em tha thứ cho những thiếu sót của anh.",
     "",
-    "— Sẵn sàng cập nhật bảng text của bạn —"
+    "Anh không ở đây để thú tội",
+    "hay để làm em tổn thương hết lần này đến lần khác,",
+    "anh ở đây là để thương em và để yêu em.",
+    "",
+    "Anh mong rằng là chúng mình sẽ phát triển cùng nhau,",
+    "cùng nhau làm những điều mình thích,",
+    "anh muốn mọi khoảng khắc trong đời anh luôn có hình bóng của em.",
+    "",
+    "anh yêu em nhiều lắm, anh mãi mãi yêu em"
   ],
 
-  // Lời kết hiển thị cố định sau khi chạy hết chữ (hoặc lặp lại)
-  closingSignature: "✦ Hết dòng chạy chữ · Chọn 'Quay lại Vũ Trụ' để khám phá lại các vì sao ✦",
-
-  // Tốc độ chạy chữ mặc định (pixel / giây)
-  scrollSpeedPxPerSec: 46,
-
-  // Tự động lặp lại sau khi chạy hết hay dừng ở lời kết
+  closingSignature: "♥ Mãi mãi yêu em ♥",
+  scrollSpeedPxPerSec: 38,
   loop: false
 };

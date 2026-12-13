@@ -69,13 +69,7 @@
     btnTextPlay: document.getElementById("btn-text-play"),
     btnTextSpeed: document.getElementById("btn-text-speed"),
     btnTextRestart: document.getElementById("btn-text-restart"),
-    btnTextEdit: document.getElementById("btn-text-edit"),
     btnReturnCosmos: document.getElementById("btn-return-cosmos"),
-    editorModal: document.getElementById("text-editor-modal"),
-    btnEditorClose: document.getElementById("btn-editor-close"),
-    editorTitleInput: document.getElementById("editor-title-input"),
-    editorBodyInput: document.getElementById("editor-body-input"),
-    btnEditorApply: document.getElementById("btn-editor-apply"),
     toast: document.getElementById("toast")
   };
 
@@ -1962,9 +1956,6 @@
       const p = document.createElement("p");
       if (!line || !line.trim()) {
         p.className = "white-line is-spacer";
-      } else if (line.trim().startsWith("[") && line.trim().endsWith("]")) {
-        p.className = "white-line is-placeholder-note";
-        p.textContent = line;
       } else {
         p.className = "white-line";
         p.textContent = line;
@@ -2198,7 +2189,7 @@
       if (state.whiteScroll.playing) {
         const speed = state.textConfig.scrollSpeedPxPerSec * state.whiteScroll.speedMult;
         state.whiteScroll.offsetY -= speed * dt;
-        const endY = -state.whiteScroll.totalHeight + state.whiteScroll.viewportHeight * 0.45;
+        const endY = -state.whiteScroll.totalHeight + state.whiteScroll.viewportHeight * 0.58;
         if (state.whiteScroll.offsetY < endY) {
           if (state.textConfig.loop) {
             state.whiteScroll.offsetY = state.whiteScroll.viewportHeight * 0.85;
@@ -2752,24 +2743,6 @@
 
     dom.btnTextRestart.addEventListener("click", restartWhiteScroll);
     dom.btnReturnCosmos.addEventListener("click", resetCosmosFromWhite);
-
-    dom.btnTextEdit.addEventListener("click", () => {
-      dom.editorTitleInput.value = state.textConfig.title || "";
-      dom.editorBodyInput.value = (state.textConfig.lines || []).join("\n");
-      dom.editorModal.classList.remove("hidden");
-    });
-
-    dom.btnEditorClose.addEventListener("click", () => {
-      dom.editorModal.classList.add("hidden");
-    });
-
-    dom.btnEditorApply.addEventListener("click", () => {
-      state.textConfig.title = dom.editorTitleInput.value.trim() || "Lời Nhắn Vũ Trụ";
-      state.textConfig.lines = dom.editorBodyInput.value.split(/\r?\n/);
-      dom.editorModal.classList.add("hidden");
-      renderWhiteTextContent();
-      showToast("Đã cập nhật bảng text & chạy lại");
-    });
 
     // Keyboard Shortcuts
     window.addEventListener("keydown", (e) => {
