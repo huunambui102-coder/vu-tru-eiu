@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Vũ Trụ Ký Ức Eiu · 3D Cosmos &amp; Big Bang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="phase-cosmos">
+  <!-- 3D WebGL Cosmos Canvas (Stars, Constellations, Timeline Filament, Collisions, Supernovas, Black Hole, Big Bang) -->
+  <canvas id="cosmos-canvas"></canvas>
+
+  <!-- Projected 3D Photo Star-Nodes Layer (Synced to Three.js Camera) -->
+  <div id="photo-nodes-layer" class="photo-nodes-layer" aria-label="Các vì sao ảnh theo mốc thời gian"></div>
+
+  <!-- Gravitational Lensing / Shockwave / Big Bang Flash Overlays -->
+  <div id="singularity-flash" class="singularity-flash" aria-hidden="true"></div>
+  <div id="blackhole-hover-badge" class="blackhole-hover-badge" aria-hidden="true">
+    <span class="bh-badge-dot"></span>
+    <span>Hố Đen Kỳ Dị · Nhấp để hút mọi thứ &amp; nổ Big Bang</span>
+  </div>
+
+  <!-- Minimalist Cosmic HUD (Fades out during Black Hole collapse & Big Bang) -->
+  <header id="cosmic-hud-top" class="cosmic-hud-top">
+    <div class="hud-brand">
+      <div class="brand-halo" aria-hidden="true"></div>
+      <div class="brand-meta">
+        <h1 class="brand-title">Vũ Trụ Ký Ức · Eiu</h1>
+        <p class="brand-sub" id="brand-sub">Drive / Eiu · 125 vì sao ảnh · 2024 — 2026</p>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <div class="year-pills" id="year-pills" role="group" aria-label="Lọc mốc năm">
+        <button class="year-pill is-active" type="button" data-year="all">Tất cả</button>
+        <button class="year-pill" type="button" data-year="2024">2024</button>
+        <button class="year-pill" type="button" data-year="2025">2025</button>
+        <button class="year-pill" type="button" data-year="2026">2026</button>
+      </div>
+
+      <button id="btn-supernova" class="hud-btn hud-btn-nova" type="button" title="Kích hoạt va chạm &amp; nổ siêu tân tinh (N)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span>Siêu Tân Tinh</span>
+      </button>
+
+      <button id="btn-focus-bh" class="hud-btn hud-btn-bh" type="button" title="Bay về tâm Hố Đen (B)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3.5" fill="currentColor" />
+          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-20 12 12)" />
+        </svg>
+        <span>Hố Đen</span>
+      </button>
+
+      <button id="btn-reset-view" class="hud-btn" type="button" title="Toàn cảnh dải ngân hà (R)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3.6 9h16.8M3.6 15h16.8" />
+        </svg>
+        <span class="hide-sm">Toàn cảnh</span>
+      </button>
+
+      <button id="btn-audio" class="hud-btn icon-only" type="button" title="Âm thanh vũ trụ (M)">
+        <svg id="icon-audio-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <svg id="icon-audio-on" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </button>
+
+      <button id="btn-fullscreen" class="hud-btn icon-only" type="button" title="Toàn màn hình (F)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle Interactive Guide & Telemetry Pill -->
+  <div id="cosmos-telemetry" class="cosmos-telemetry">
+    <span class="telemetry-item">Kéo xoay 3D · Chụm 2 ngón hoặc cuộn để thu phóng · Nhấp đúp khoảng không bắn sao · Chạm ảnh hoặc Hố Đen</span>
+    <span class="telemetry-sep">·</span>
+    <span class="telemetry-item" id="nova-counter">Va chạm: 0</span>
+  </div>
+
+  <!-- Timeline Scrubber Dock (Connected Chronologically across all 125 Drive photos) -->
+  <footer id="timeline-dock" class="timeline-dock">
+    <button id="btn-prev" class="dock-btn" type="button" title="Mốc trước (←)">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+
+    <button id="btn-voyage" class="dock-play-btn" type="button" title="Tự động du hành theo dòng thời gian (Space)">
+      <svg id="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+        <polygon points="6 4 20 12 6 20 6 4" />
+      </svg>
+      <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+      </svg>
+    </button>
+
+    <div class="timeline-track-wrap">
+      <div class="timeline-scrubber" id="timeline-scrubber" role="slider" aria-label="Dòng thời gian ảnh" tabindex="0">
+        <div class="timeline-fill" id="timeline-fill"></div>
+        <div class="timeline-thumb" id="timeline-thumb"></div>
+      </div>
+    </div>
+
+    <div class="timeline-readout">
+      <span id="dock-date" class="dock-date">09/09/2024</span>
+      <span id="dock-index" class="dock-index">1 / 125</span>
+    </div>
+
+    <button id="btn-next" class="dock-btn" type="button" title="Mốc tiếp (→)">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+  </footer>
+
+  <!-- Full-Resolution Photo Star Lightbox -->
+  <div id="photo-modal" class="photo-modal" aria-hidden="true">
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <button id="modal-close" class="modal-close" type="button" aria-label="Đóng ảnh">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+    <button id="modal-prev" class="modal-nav modal-prev" type="button" aria-label="Ảnh trước theo thời gian">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <figure class="modal-card">
+      <div class="modal-img-wrap">
+        <img id="modal-img" alt="Khoảnh khắc Eiu" />
+      </div>
+      <figcaption class="modal-caption">
+        <span id="modal-date" class="modal-date"></span>
+        <span id="modal-seq" class="modal-seq"></span>
+        <span id="modal-name" class="modal-name"></span>
+      </figcaption>
+    </figure>
+    <button id="modal-next" class="modal-nav modal-next" type="button" aria-label="Ảnh tiếp theo theo thời gian">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- POST-BIG-BANG WHITE UNIVERSE & SCROLLING TEXT STAGE -->
+  <section id="white-stage" class="white-stage" aria-hidden="true">
+    <canvas id="white-motes-canvas" class="white-motes-canvas" aria-hidden="true"></canvas>
+
+    <div id="scroll-viewport" class="scroll-viewport">
+      <div id="scroll-track" class="scroll-track">
+        <div class="scroll-header">
+          <p id="white-eyebrow" class="white-eyebrow"></p>
+          <h2 id="white-title" class="white-title"></h2>
+          <p id="white-subtitle" class="white-subtitle"></p>
+          <div class="white-divider"></div>
+        </div>
+        <div id="white-lines" class="white-lines"></div>
+        <p id="white-closing" class="white-closing"></p>
+      </div>
+    </div>
+
+    <div class="white-controls">
+      <button id="btn-text-play" class="white-ctrl-btn" type="button">Tạm dừng chữ</button>
+      <button id="btn-text-speed" class="white-ctrl-btn" type="button">Tốc độ: 1x</button>
+      <button id="btn-text-restart" class="white-ctrl-btn" type="button">Chạy lại từ đầu</button>
+      <button id="btn-text-edit" class="white-ctrl-btn accent" type="button">Nhập bảng text</button>
+      <button id="btn-return-cosmos" class="white-ctrl-btn primary" type="button">Quay lại Vũ Trụ</button>
+    </div>
+
+    <!-- Live Text Preview / Editor Drawer so user can paste their text immediately -->
+    <div id="text-editor-modal" class="text-editor-modal hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="text-editor-card">
+        <div class="text-editor-head">
+          <h3 id="editor-title">Chỉnh sửa bảng text sau vụ nổ Big Bang</h3>
+          <button id="btn-editor-close" class="editor-close-btn" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <label class="editor-label" for="editor-title-input">Tiêu đề</label>
+        <input id="editor-title-input" class="editor-input" type="text" />
+        <label class="editor-label" for="editor-body-input">Nội dung chạy chữ (mỗi dòng là 1 đoạn)</label>
+        <textarea id="editor-body-input" class="editor-textarea" rows="9" placeholder="Dán bảng text của bạn vào đây..."></textarea>
+        <div class="text-editor-foot">
+          <button id="btn-editor-apply" class="white-ctrl-btn primary" type="button">Áp dụng &amp; Chạy chữ ngay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="memories-data.js"></script>
+  <script src="text-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
